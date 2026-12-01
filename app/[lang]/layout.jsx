@@ -21,8 +21,14 @@ export default async function Layout({ children, params }) {
   if (!esIdioma(lang)) notFound();
 
   const config = await cargarConfig(lang);
-  const menu = config.menu.map((m) => ({ nombre: m.nombre, ruta: enlace(m.link, lang) }));
-  const secundario = config.secundario.map((m) => ({ nombre: m.nombre, ruta: enlace(m.link, lang) }));
+  const aMenu = (lista) =>
+    lista.map((m) => ({
+      nombre: m.nombre,
+      ruta: enlace(m.link, lang),
+      hijos: (m.hijos || []).map((h) => ({ nombre: h.nombre, ruta: enlace(h.link, lang) })),
+    }));
+  const menu = aMenu(config.menu);
+  const secundario = aMenu(config.secundario);
 
   return (
     <html lang={lang}>

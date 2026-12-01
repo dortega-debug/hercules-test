@@ -1,0 +1,250 @@
+{
+  "_uid": "page-facturacion",
+  "component": "page",
+  "seo_title": "Facturación | Compañía Cervecera Hércules",
+  "seo_title__i18n__en": "Billing | Compañía Cervecera Hércules",
+  "seo_description": "Cómo pedir tu factura de una compra en Compañía Cervecera Hércules.",
+  "seo_description__i18n__en": "How to request an invoice for a purchase at Compañía Cervecera Hércules.",
+  "body": [
+    {
+      "_uid": "hero-facturacion",
+      "component": "hero",
+      "size": "media",
+      "title": "Facturación",
+      "title__i18n__en": "Billing",
+      "subtitle": "Cómo pedir tu factura.",
+      "subtitle__i18n__en": "How to request your invoice.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/almacen.jpg",
+        "alt": "Almacén Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "images": []
+    },
+    {
+      "_uid": "texto-facturacion",
+      "component": "text_block",
+      "style": "centrado",
+      "title": "Cómo facturar",
+      "title__i18n__en": "How to invoice",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: aquí va el procedimiento para pedir factura, en pocas líneas."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Qué necesitas"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: ticket de compra, constancia de situación fiscal, correo."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Plazo"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: cuántos días hay para solicitarla."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Cómo pedirla"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: a qué correo escribir o a qué portal entrar."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Dudas"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: a quién acudir si algo sale mal."
+              }
+            ]
+          }
+        ]
+      },
+      "body__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: the invoicing procedure, in a few lines."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What you need"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: receipt, tax details, email address."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Deadline"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: how many days you have to request it."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "How to request it"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: which email to write to or which portal to use."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Questions"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: who to contact if something goes wrong."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_uid": "cta-facturacion",
+      "component": "cta",
+      "background": "carbon",
+      "title": "¿Necesitas ayuda?",
+      "title__i18n__en": "Need help?",
+      "text": "Escríbenos con los datos de tu compra.",
+      "text__i18n__en": "Write to us with your purchase details.",
+      "button_label": "Contacto",
+      "button_label__i18n__en": "Contact",
+      "link": {
+        "id": "",
+        "url": "/contacto",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/contacto"
+      }
+    }
+  ]
+}

@@ -7,9 +7,13 @@ const meses = {
   en: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
 };
 
-// Un evento de la cartelera. En laptop: fecha, foto, texto y botón en una
-// misma fila; en celular se apilan. La fecha se guarda en Storyblok como
-// "2026-12-05 21:00" y aquí se parte en día y mes para mostrarla grande.
+// Un evento de la cartelera, en forma de ficha: flyer 4:3 arriba, la fecha
+// grande y debajo el nombre, el lugar y la hora. La cartelera las acomoda en
+// dos columnas o en carrusel.
+//
+// La fecha se guarda en Storyblok como "2026-12-05 21:00" y aquí se parte en
+// día y mes. Si falta cualquier campo, esa parte simplemente no se dibuja y
+// la ficha se acomoda sola.
 export default function Evento({ blok }) {
   const lang = blok._idioma || "es";
   const fecha = typeof blok.date === "string" ? blok.date.slice(0, 10).split("-") : null;
@@ -17,57 +21,49 @@ export default function Evento({ blok }) {
   const mes = fecha ? meses[lang]?.[Number(fecha[1]) - 1] : null;
   const href = enlace(blok.link, lang);
   const conFoto = Boolean(blok.image?.filename);
+  const apunte = [blok.place, blok.time].filter(Boolean).join(" · ");
 
   const contenido = (
-    <div
-      className={`grid items-center gap-x-6 gap-y-4 py-4 sm:py-5 ${
-        conFoto
-          ? "sm:grid-cols-[4.5rem_8rem_1fr_auto]"
-          : "sm:grid-cols-[4.5rem_1fr_auto]"
-      }`}
-    >
-      {/* Fecha: en celular en una línea, en laptop apilada */}
-      {dia && (
-        <p className="flex items-baseline gap-2 sm:block">
-          <span className="titulo-2 leading-none">{dia}</span>
-          <span className="etiqueta text-tenue">{mes}</span>
-        </p>
-      )}
-
+    <div className="flex h-full flex-col">
       {conFoto && (
-        <div className="pieza aspect-[3/4] w-32 sm:w-full">
+        <div className="pieza aspect-[4/3] w-full overflow-hidden">
           <img
-            src={foto(blok.image, 500)}
-            srcSet={srcSet(blok.image, [300, 500, 700])}
-            sizes="(min-width: 640px) 9rem, 100vw"
+            src={foto(blok.image, 800)}
+            srcSet={srcSet(blok.image, [400, 800, 1200])}
+            sizes="(min-width: 640px) 46vw, 92vw"
             alt={blok.image.alt || ""}
             style={{ objectPosition: encuadre(blok.image) }}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/evento:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/evento:scale-[1.04]"
           />
         </div>
       )}
 
-      <div className="min-w-0">
-        <h3 className="titulo-3">{blok.title}</h3>
-        {(blok.place || blok.time) && (
-          <p className="etiqueta mt-2 text-tenue">
-            {[blok.place, blok.time].filter(Boolean).join(" · ")}
+      <div className={`flex flex-1 flex-col ${conFoto ? "pt-4" : ""}`}>
+        {dia && (
+          <p className="flex items-baseline gap-2">
+            <span className="titulo-2 leading-none">{dia}</span>
+            <span className="etiqueta text-tenue">{mes}</span>
           </p>
         )}
-        {blok.text && <p className="mt-2 max-w-[52ch] text-tenue">{blok.text}</p>}
-      </div>
 
-      {href && blok.link_label && (
-        <span className="boton w-full justify-self-start sm:w-auto">{blok.link_label}</span>
-      )}
+        {blok.title && <h3 className={`titulo-3 ${dia ? "mt-3" : ""}`}>{blok.title}</h3>}
+        {apunte && <p className="etiqueta mt-2 text-tenue">{apunte}</p>}
+        {blok.text && <p className="mt-2 max-w-[52ch] text-tenue">{blok.text}</p>}
+
+        {href && blok.link_label && (
+          <span className="mt-auto pt-5">
+            <span className="boton">{blok.link_label}</span>
+          </span>
+        )}
+      </div>
     </div>
   );
 
   return (
-    <li {...storyblokEditable(blok)} className="border-t border-linea px-5 first:border-t-0 md:px-8 lg:px-12">
+    <li {...storyblokEditable(blok)} className="celda-tarjeta h-full">
       {href ? (
-        <Link href={href} className="group/evento block">
+        <Link href={href} className="group/evento block h-full">
           {contenido}
         </Link>
       ) : (

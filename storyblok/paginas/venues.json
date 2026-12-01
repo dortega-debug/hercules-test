@@ -1,236 +1,495 @@
 {
-  "_uid": "page-54",
+  "_uid": "page-venues",
   "component": "page",
   "seo_title": "Venues | Compañía Cervecera Hércules",
   "seo_title__i18n__en": "Venues | Compañía Cervecera Hércules",
-  "seo_description": "Bodas, eventos privados y corporativos en una fábrica de 1846 en Querétaro.",
-  "seo_description__i18n__en": "Weddings, private and corporate events in an 1846 mill in Querétaro.",
+  "seo_description": "Los ocho espacios de la Compañía Cervecera Hércules en la antigua fábrica textil de Querétaro.",
+  "seo_description__i18n__en": "The eight spaces of Compañía Cervecera Hércules in the old Querétaro textile mill.",
   "body": [
     {
-      "_uid": "hero-43",
+      "_uid": "hero-venues",
       "component": "hero",
+      "size": "media",
+      "title": "Venues",
+      "title__i18n__en": "Venues",
+      "subtitle": "Ocho espacios dentro de la misma fábrica.",
+      "subtitle__i18n__en": "Eight spaces inside the same mill.",
       "image": {
         "id": null,
-        "filename": "/fotos/almacen.jpg",
-        "alt": "Almacén Hércules iluminado de noche",
+        "filename": "/fotos/edificio.jpg",
+        "alt": "Fachada de la fábrica Hércules",
         "fieldtype": "asset",
         "name": "",
         "title": "",
         "focus": ""
       },
-      "size": "media",
-      "title": "Venues",
-      "title__i18n__en": "Venues",
-      "subtitle": "Bodas, eventos privados y corporativos dentro de la fábrica.",
-      "subtitle__i18n__en": "Weddings, private and corporate events inside the mill."
+      "images": []
     },
     {
-      "_uid": "text-44",
-      "component": "text_block",
-      "style": "destacado",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto de ejemplo: los espacios de la fábrica y el tipo de eventos que reciben."
-              }
-            ]
-          }
-        ]
+      "_uid": "venue-jardin",
+      "component": "venue_section",
+      "anchor": "jardin",
+      "name": "Jardín Hércules",
+      "name__i18n__en": "Jardín Hércules",
+      "tagline": "Cerveza fresca, comida y la fábrica de fondo.",
+      "tagline__i18n__en": "Cerveza fresca, comida y la fábrica de fondo.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/jardin-noche.jpg",
+        "alt": "Jardín Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
       },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample text: the mill's spaces and the kind of events they host."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "_uid": "carousel-r37",
-      "component": "carousel",
-      "items": [
-        {
-          "_uid": "slide-r33",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/letrero.jpg",
-            "alt": "Letrero antiguo de la fábrica",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r34",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/jardin-noche.jpg",
-            "alt": "Jardín de cerveza",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r35",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/fabrica.jpg",
-            "alt": "Interior de la fábrica",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r36",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/muro.jpg",
-            "alt": "Muro de la fábrica",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        }
-      ],
-      "title": "Los espacios",
-      "title__i18n__en": "The spaces"
-    },
-    {
-      "_uid": "cards-48",
-      "component": "cards",
-      "items": [
-        {
-          "_uid": "card-45",
-          "component": "card",
-          "image": {
-            "id": null,
-            "filename": "/fotos/jardin-noche.jpg",
-            "alt": "Jardín de cerveza de noche",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
-          "title": "Jardín de cerveza",
-          "title__i18n__en": "Beer garden",
-          "detail": "Capacidad por confirmar",
-          "detail__i18n__en": "Capacity to be confirmed",
-          "text": "Texto de ejemplo: aquí va la descripción que escriba Hércules.",
-          "text__i18n__en": "Sample text: Hércules's own description goes here."
-        },
-        {
-          "_uid": "card-46",
-          "component": "card",
-          "image": {
-            "id": null,
-            "filename": "/fotos/muro.jpg",
-            "alt": "Foto de ejemplo",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
-          "title": "Espacio de ejemplo",
-          "title__i18n__en": "Sample space",
-          "detail": "Capacidad por confirmar",
-          "detail__i18n__en": "Capacity to be confirmed",
-          "text": "Texto de ejemplo: aquí va la descripción que escriba Hércules.",
-          "text__i18n__en": "Sample text: Hércules's own description goes here."
-        },
-        {
-          "_uid": "card-47",
-          "component": "card",
-          "image": {
-            "id": null,
-            "filename": "/fotos/fabrica.jpg",
-            "alt": "Foto de ejemplo",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
-          "title": "Espacio de ejemplo",
-          "title__i18n__en": "Sample space",
-          "detail": "Capacidad por confirmar",
-          "detail__i18n__en": "Capacity to be confirmed",
-          "text": "Texto de ejemplo: aquí va la descripción que escriba Hércules.",
-          "text__i18n__en": "Sample text: Hércules's own description goes here."
-        }
-      ],
-      "title": "Espacios",
-      "title__i18n__en": "Spaces"
-    },
-    {
-      "_uid": "details-52",
-      "component": "details",
+      "text": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
+      "text__i18n__en": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
+      "invert": false,
       "rows": [
         {
-          "_uid": "row-49",
+          "_uid": "row-jardin-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-jardin-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-jardin-capacidad",
           "component": "detail_row",
           "label": "Capacidad",
           "label__i18n__en": "Capacity",
           "value": "Por confirmar",
           "value__i18n__en": "To be confirmed"
-        },
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-almacen",
+      "component": "venue_section",
+      "anchor": "almacen",
+      "name": "Almacén Hércules",
+      "name__i18n__en": "Almacén Hércules",
+      "tagline": "Cerveza y artículos de la marca, para llevar a casa.",
+      "tagline__i18n__en": "Cerveza y artículos de la marca, para llevar a casa.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/almacen.jpg",
+        "alt": "Almacén Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
+      "text__i18n__en": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
+      "invert": true,
+      "rows": [
         {
-          "_uid": "row-50",
+          "_uid": "row-almacen-horario",
           "component": "detail_row",
-          "label": "Comida y bebida",
-          "label__i18n__en": "Food and drinks",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
           "value": "Por confirmar",
           "value__i18n__en": "To be confirmed"
         },
         {
-          "_uid": "row-51",
+          "_uid": "row-almacen-direccion",
           "component": "detail_row",
-          "label": "Fechas disponibles",
-          "label__i18n__en": "Available dates",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-almacen-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
           "value": "Por confirmar",
           "value__i18n__en": "To be confirmed"
         }
       ],
-      "title": "Qué incluye",
-      "title__i18n__en": "What's included"
-    },
-    {
-      "_uid": "cta-53",
-      "component": "cta",
-      "background": "arena",
-      "link": {
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
         "id": "",
-        "url": "#cotizar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "#cotizar"
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-taberna",
+      "component": "venue_section",
+      "anchor": "taberna",
+      "name": "Taberna Hércules",
+      "name__i18n__en": "Taberna Hércules",
+      "tagline": "Cerveza de barril y cocina dentro de la fábrica.",
+      "tagline__i18n__en": "Cerveza de barril y cocina dentro de la fábrica.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/fabrica.jpg",
+        "alt": "Taberna Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
       },
-      "title": "Cotiza tu evento",
-      "title__i18n__en": "Request a quote",
-      "text": "Cuéntanos la fecha, el número de invitados y el tipo de evento.",
-      "text__i18n__en": "Tell us the date, the number of guests and the kind of event.",
-      "button_label": "Escríbenos",
-      "button_label__i18n__en": "Get in touch"
+      "text": "Texto de ejemplo: qué es la Taberna, qué se come y qué se bebe.",
+      "text__i18n__en": "Texto de ejemplo: qué es la Taberna, qué se come y qué se bebe.",
+      "invert": false,
+      "rows": [
+        {
+          "_uid": "row-taberna-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-taberna-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-taberna-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-lagerbar",
+      "component": "venue_section",
+      "anchor": "lagerbar",
+      "name": "Lagerbar",
+      "name__i18n__en": "Lagerbar",
+      "tagline": "Lagers de la casa, servidas como se deben.",
+      "tagline__i18n__en": "Lagers de la casa, servidas como se deben.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/cerveza-grifo.jpg",
+        "alt": "Lagerbar",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué es el Lagerbar y qué lo hace distinto de los otros espacios.",
+      "text__i18n__en": "Texto de ejemplo: qué es el Lagerbar y qué lo hace distinto de los otros espacios.",
+      "invert": true,
+      "rows": [
+        {
+          "_uid": "row-lagerbar-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-lagerbar-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-lagerbar-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-tienda-de-cerveza",
+      "component": "venue_section",
+      "anchor": "tienda-de-cerveza",
+      "name": "Tienda de Cerveza Hércules",
+      "name__i18n__en": "Tienda de Cerveza Hércules",
+      "tagline": "Cerveza para llevar. Dos ubicaciones.",
+      "tagline__i18n__en": "Cerveza para llevar. Dos ubicaciones.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/botellas.jpg",
+        "alt": "Tienda de Cerveza Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
+      "text__i18n__en": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
+      "invert": false,
+      "rows": [
+        {
+          "_uid": "row-tienda-de-cerveza-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-tienda-de-cerveza-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-tienda-de-cerveza-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-salon-salvaje",
+      "component": "venue_section",
+      "anchor": "salon-salvaje",
+      "name": "Salón Salvaje",
+      "name__i18n__en": "Salón Salvaje",
+      "tagline": "Las cervezas salvajes y su casa.",
+      "tagline__i18n__en": "Las cervezas salvajes y su casa.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/muro.jpg",
+        "alt": "Salón Salvaje",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
+      "text__i18n__en": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
+      "invert": true,
+      "rows": [
+        {
+          "_uid": "row-salon-salvaje-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-salon-salvaje-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-salon-salvaje-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-buenavista",
+      "component": "venue_section",
+      "anchor": "buenavista",
+      "name": "Buenavista",
+      "name__i18n__en": "Buenavista",
+      "tagline": "La vista de Querétaro desde la fábrica.",
+      "tagline__i18n__en": "La vista de Querétaro desde la fábrica.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/vista-aerea.jpg",
+        "alt": "Buenavista",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
+      "text__i18n__en": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
+      "invert": false,
+      "rows": [
+        {
+          "_uid": "row-buenavista-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-buenavista-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-buenavista-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "venue-barra-hercules",
+      "component": "venue_section",
+      "anchor": "barra-hercules",
+      "name": "Barra Hércules",
+      "name__i18n__en": "Barra Hércules",
+      "tagline": "La barra central de la fábrica.",
+      "tagline__i18n__en": "La barra central de la fábrica.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/cerveza-vaso.jpg",
+        "alt": "Barra Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
+      "text__i18n__en": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
+      "invert": true,
+      "rows": [
+        {
+          "_uid": "row-barra-hercules-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-barra-hercules-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-barra-hercules-capacidad",
+          "component": "detail_row",
+          "label": "Capacidad",
+          "label__i18n__en": "Capacity",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "cta-venues",
+      "component": "cta",
+      "background": "carbon",
+      "title": "¿Celebras algo?",
+      "title__i18n__en": "Celebrating something?",
+      "text": "Texto de ejemplo: una línea sobre rentar los espacios de la fábrica.",
+      "text__i18n__en": "Sample text: one line about renting the spaces at the mill.",
+      "button_label": "Cotizar evento",
+      "button_label__i18n__en": "Request a quote",
+      "link": {
+        "id": "",
+        "url": "/contacto",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/contacto"
+      }
     }
   ]
 }

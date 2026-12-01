@@ -24,7 +24,7 @@ export default async function BeerList({ blok }) {
         )}
 
         {/* Cuadrícula de producto con líneas finas, como una tienda */}
-        <ul className="bajo-cabecera a-rieles grid grid-cols-2 gap-px border-y border-linea bg-linea sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="bajo-cabecera a-rieles grid grid-cols-2 gap-px bg-linea sm:grid-cols-3 lg:grid-cols-4">
           {cervezas.map(({ slug, content: c }) => {
             const color = colorSrm(c.srm);
             return (
@@ -55,7 +55,7 @@ export default async function BeerList({ blok }) {
                     {c.description && <p className="mt-2 line-clamp-2 text-sm text-tenue">{c.description}</p>}
                     {blok.link_label && (
                       <span className="etiqueta mt-auto pt-4 underline-offset-4 group-hover/cerveza:underline">
-                        {blok.link_label} →
+                        {blok.link_label}
                       </span>
                     )}
                   </div>

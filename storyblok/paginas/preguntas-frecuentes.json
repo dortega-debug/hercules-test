@@ -1,0 +1,400 @@
+{
+  "_uid": "page-faq",
+  "component": "page",
+  "seo_title": "Preguntas frecuentes | Compañía Cervecera Hércules",
+  "seo_title__i18n__en": "FAQ | Compañía Cervecera Hércules",
+  "seo_description": "Lo que más nos preguntan sobre el jardín, el hotel, los tours y los eventos.",
+  "seo_description__i18n__en": "The questions we get most about the garden, the hotel, tours and events.",
+  "body": [
+    {
+      "_uid": "hero-faq",
+      "component": "hero",
+      "size": "media",
+      "title": "Preguntas frecuentes",
+      "title__i18n__en": "FAQ",
+      "subtitle": "Lo que más nos preguntan antes de venir.",
+      "subtitle__i18n__en": "What people ask us most before visiting.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/fabrica.jpg",
+        "alt": "Interior de la fábrica Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "images": []
+    },
+    {
+      "_uid": "texto-faq",
+      "component": "text_block",
+      "style": "centrado",
+      "title": "Antes de venir",
+      "title__i18n__en": "Before you come",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Necesito reservación?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo: marketing escribe aquí si hace falta reservar en el jardín, la taberna y el hotel."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Hay estacionamiento?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Puedo llevar a mi perro?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Entran menores de edad?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Se puede llevar comida de fuera?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Hacen visitas a la cervecería?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo, con el enlace a la página de Tours."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Puedo rentar un espacio para mi evento?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo, con el enlace a la página de Venues."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "¿Venden cerveza para llevar?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Respuesta de ejemplo."
+              }
+            ]
+          }
+        ]
+      },
+      "body__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Do I need a reservation?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer: marketing writes here whether the garden, the tavern and the hotel need booking."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Is there parking?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Can I bring my dog?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Are minors allowed?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Can I bring outside food?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Do you run brewery tours?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer, linking to the Tours page."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Can I rent a space for my event?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer, linking to the Venues page."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Do you sell beer to go?"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample answer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_uid": "cta-faq",
+      "component": "cta",
+      "background": "carbon",
+      "title": "¿No encontraste tu respuesta?",
+      "title__i18n__en": "Didn't find your answer?",
+      "text": "Escríbenos y te contestamos.",
+      "text__i18n__en": "Write to us and we'll get back to you.",
+      "button_label": "Contacto",
+      "button_label__i18n__en": "Contact",
+      "link": {
+        "id": "",
+        "url": "/contacto",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/contacto"
+      }
+    }
+  ]
+}

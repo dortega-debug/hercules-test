@@ -40,18 +40,150 @@ function Rayitas({ abierto }) {
   );
 }
 
+// Signo + que gira hasta volverse − cuando la subsección está abierta
+function Mas({ abierto }) {
+  return (
+    <span aria-hidden="true" className="relative block size-3.5 shrink-0">
+      <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 bg-current" />
+      <span
+        className={`absolute left-1/2 top-0 h-full w-[1.5px] -translate-x-1/2 bg-current transition-transform duration-300 ${
+          abierto ? "scale-y-0" : ""
+        }`}
+      />
+    </span>
+  );
+}
+
+// Una entrada del menú de laptop. Si trae subsecciones, se despliegan al
+// pasar el cursor y también al llegar con el tabulador: el panel existe
+// siempre en la página y solo se esconde con opacidad, así el teclado puede
+// entrar en él.
+function EntradaEscritorio({ item, ruta }) {
+  const activo = ruta === item.ruta || item.hijos.some((h) => h.ruta === ruta);
+  const clase = "underline-offset-4 hover:underline aria-[current=page]:underline";
+
+  if (!item.hijos.length) {
+    return (
+      <li>
+        <Link href={item.ruta || "#"} aria-current={activo ? "page" : undefined} className={clase}>
+          {item.nombre}
+        </Link>
+      </li>
+    );
+  }
+
+  return (
+    <li className="group/sub relative">
+      {item.ruta ? (
+        <Link href={item.ruta} aria-current={activo ? "page" : undefined} className={clase}>
+          {item.nombre}
+        </Link>
+      ) : (
+        <span className={activo ? "underline underline-offset-4" : ""}>{item.nombre}</span>
+      )}
+
+      {/* Panel: se asoma debajo, pegado a la izquierda de su entrada */}
+      <div className="invisible absolute left-0 top-full z-50 pt-4 opacity-0 transition-opacity duration-200 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
+        <ul className="min-w-56 border border-linea bg-crema py-2 shadow-[0_12px_32px_rgb(26_26_24/0.12)]">
+          {item.hijos.map((h) => (
+            <li key={`${h.nombre}-${h.ruta}`}>
+              <Link
+                href={h.ruta || "#"}
+                aria-current={ruta === h.ruta ? "page" : undefined}
+                className="block px-4 py-2 hover:bg-arena aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+              >
+                {h.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+// Una entrada del menú de celular. Con subsecciones se vuelve acordeón: el
+// nombre sigue llevando a su página y el signo + abre la lista de abajo.
+function EntradaCelular({ item, ruta, cerrar }) {
+  const [abierto, setAbierto] = useState(false);
+  const id = `sub-${item.nombre.replace(/\s+/g, "-").toLowerCase()}`;
+
+  if (!item.hijos.length) {
+    return (
+      <li className="border-b border-linea last:border-b-0">
+        <Link href={item.ruta || "#"} onClick={cerrar} className="titulo-3 block py-4">
+          {item.nombre}
+        </Link>
+      </li>
+    );
+  }
+
+  return (
+    <li className="border-b border-linea last:border-b-0">
+      <div className="flex items-center justify-between gap-4">
+        {item.ruta ? (
+          <Link href={item.ruta} onClick={cerrar} className="titulo-3 flex-1 py-4">
+            {item.nombre}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setAbierto(!abierto)}
+            className="titulo-3 flex-1 cursor-pointer py-4 text-left"
+          >
+            {item.nombre}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setAbierto(!abierto)}
+          aria-expanded={abierto}
+          aria-controls={id}
+          aria-label={item.nombre}
+          className="-mr-2 flex size-11 cursor-pointer items-center justify-center"
+        >
+          <Mas abierto={abierto} />
+        </button>
+      </div>
+
+      <div
+        id={id}
+        inert={!abierto}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+          abierto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <ul className="pb-3 pl-4">
+            {item.hijos.map((h) => (
+              <li key={`${h.nombre}-${h.ruta}`}>
+                {/* Los enlaces con ancla (/venues#lagerbar) no cambian de
+                    página, así que el panel se cierra a mano al tocarlos. */}
+                <Link href={h.ruta || "#"} onClick={cerrar} className="block py-2.5 text-tenue">
+                  {h.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 // Menú fijo arriba, con el logo al centro.
 // Celular: ES/EN a la izquierda, logo al centro, menú hamburguesa a la derecha.
 // Laptop: enlaces a la izquierda, logo al centro, ES/EN a la derecha.
 export default function Nav({ lang, menu, t }) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
+  const entradas = menu.map((m) => ({ ...m, hijos: m.hijos || [] }));
 
   useEffect(() => setAbierto(false), [ruta]);
   useEffect(() => {
     if (!abierto) return;
     const conTecla = (e) => e.key === "Escape" && setAbierto(false);
-    const ancho = window.matchMedia("(min-width: 64rem)");
+    const ancho = window.matchMedia("(min-width: 80rem)");
     const conAncho = () => ancho.matches && setAbierto(false);
     window.addEventListener("keydown", conTecla);
     ancho.addEventListener("change", conAncho);
@@ -63,25 +195,24 @@ export default function Nav({ lang, menu, t }) {
 
   return (
     <header className="linea-pasante sticky top-0 z-40 bg-crema text-carbon">
-      {/* Tres columnas iguales: así el logo queda centrado de verdad */}
-      <div className="contenedor grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <div className="justify-self-start">
-          <nav aria-label="Principal" className="hidden lg:block">
-            <ul className="etiqueta flex gap-7">
-              {menu.map((m) => (
-                <li key={m.ruta}>
-                  <Link
-                    href={m.ruta}
-                    aria-current={ruta === m.ruta ? "page" : undefined}
-                    className="underline-offset-4 hover:underline aria-[current=page]:underline"
-                  >
-                    {m.nombre}
-                  </Link>
-                </li>
+      {/* El logo va centrado de forma absoluta, no como columna: así el menú
+          puede ocupar el ancho que necesite sin empujarlo ni partirse en
+          sílabas cuando hay muchas secciones. */}
+      <div className="contenedor relative flex h-16 items-center justify-between gap-4">
+        <div>
+          <nav aria-label="Principal" className="hidden xl:block">
+            {/* Sin guiones ni saltos: cada sección va en una sola línea.
+                Con el logo al centro, el menú solo dispone de la mitad
+                izquierda: hoy son 6 secciones y sobran 67 px a 1280. Si se
+                agregan más, hay que acortar nombres o moverlas al submenú.
+                No se puede recortar aquí: eso taparía los desplegables. */}
+            <ul className="etiqueta flex gap-5 whitespace-nowrap [hyphens:none] 2xl:gap-7">
+              {entradas.map((m) => (
+                <EntradaEscritorio key={`${m.nombre}-${m.ruta}`} item={m} ruta={ruta} />
               ))}
             </ul>
           </nav>
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <SelectorIdioma ruta={ruta} lang={lang} t={t} />
           </div>
         </div>
@@ -90,7 +221,7 @@ export default function Nav({ lang, menu, t }) {
         <Link
           href={`/${lang}`}
           aria-label={t.inicio}
-          className="justify-self-center"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           onClick={() => {
             if (ruta === `/${lang}`) window.scrollTo({ top: 0, behavior: "smooth" });
           }}
@@ -98,13 +229,13 @@ export default function Nav({ lang, menu, t }) {
           <span className="logo w-10 md:w-11" />
         </Link>
 
-        <div className="justify-self-end">
-          <div className="hidden lg:block">
+        <div>
+          <div className="hidden xl:block">
             <SelectorIdioma ruta={ruta} lang={lang} t={t} />
           </div>
           <button
             type="button"
-            className="-mr-2 flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center [-webkit-tap-highlight-color:transparent] lg:hidden"
+            className="-mr-2 flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center [-webkit-tap-highlight-color:transparent] xl:hidden"
             aria-label={abierto ? t.cerrar : t.menu}
             aria-expanded={abierto}
             aria-controls="menu-movil"
@@ -119,20 +250,20 @@ export default function Nav({ lang, menu, t }) {
       <div
         id="menu-movil"
         inert={!abierto}
-        className={`grid border-linea transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+        className={`grid border-linea transition-[grid-template-rows] duration-300 ease-out xl:hidden ${
           abierto ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
-          <nav aria-label="Principal" className="contenedor pb-4">
+          <nav aria-label="Principal" className="contenedor max-h-[calc(100svh-5rem)] overflow-y-auto pb-4">
             <ul>
-              {menu.map((m) => (
-                <li key={m.ruta} className="border-b border-linea last:border-b-0">
-                  <Link href={m.ruta} className="titulo-3 flex items-center justify-between py-4">
-                    {m.nombre}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
+              {entradas.map((m) => (
+                <EntradaCelular
+                  key={`${m.nombre}-${m.ruta}`}
+                  item={m}
+                  ruta={ruta}
+                  cerrar={() => setAbierto(false)}
+                />
               ))}
             </ul>
           </nav>

@@ -123,6 +123,27 @@ main > .seccion:first-child {
   @media (width >= 64rem) { margin-inline: -3rem; padding-inline: 3rem; }
 }
 
+/* Igual que .cabecera, pero el título y su texto van uno debajo del otro.
+   Para portadas, donde el subtítulo es una bajada y no una columna aparte. */
+@utility cabecera-bloque {
+  display: block;
+  padding-top: var(--ajuste-optico);
+  padding-bottom: calc(var(--espacio-linea) - var(--ajuste-optico));
+  border-bottom: 1px solid var(--color-linea);
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { margin-inline: -2rem; padding-inline: 2rem; }
+  @media (width >= 64rem) { margin-inline: -3rem; padding-inline: 3rem; }
+}
+
+/* La misma línea, pero dentro de una tarjeta: no llega a los rieles, se
+   queda en el ancho de la tarjeta. Separa el título de su texto. */
+@utility bajo-titulo {
+  padding-bottom: 0.875rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-linea);
+}
+
 /* ---------- Tipografía: escala fija ---------- */
 
 @utility titulo-1 {
@@ -199,6 +220,18 @@ h1, h2, h3 {
 /* Un solo interlineado para todo el texto corrido del sitio */
 p, li, dd, address { line-height: 1.45; }
 
+/* Texto justificado, con separación silábica automática para que no se
+   abran huecos grandes entre palabras. Se quedan fuera los textos que van
+   centrados (tarjetas sobre foto) y las etiquetas cortas en mayúsculas. */
+p:not(:where(.text-center *, .etiqueta)),
+li:not(:where(.text-center *, .etiqueta)),
+dd:not(:where(.text-center *, .etiqueta)) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
@@ -209,8 +242,9 @@ p, li, dd, address { line-height: 1.45; }
    con el texto oscuro; el secundario solo lleva el borde. Al pasar el mouse
    los dos cambian al color contrario (negativo). Dentro de .sobre-foto o del
    pie de página toman la versión para fondo oscuro, sin tocar el componente.
-   Un botón que solo lleva un ícono (las flechas del carrusel) añade
-   .boton-icono para quedarse sin la flecha y redondo. */
+   Los botones son solo texto: sin flecha ni ícono añadido. Un botón que
+   lleva únicamente un signo (las flechas del carrusel) añade .boton-icono
+   para quedar redondo. */
 
 .boton,
 .boton-secundario {
@@ -238,14 +272,6 @@ p, li, dd, address { line-height: 1.45; }
   .boton,
   .boton-secundario { min-height: 2.75rem; }
 }
-.boton::before,
-.boton-secundario::before {
-  content: "→";
-  font-weight: 400;
-  /* La flecha no se lee en voz alta: es decoración */
-  speak: never;
-}
-
 /* Sobre fondo claro */
 .boton {
   background-color: var(--color-carbon);
@@ -294,12 +320,6 @@ footer .boton-secundario:hover,
 footer .boton-secundario:focus-visible {
   background-color: var(--color-crema);
   color: var(--color-carbon);
-}
-
-/* Botón de solo ícono: sin flecha añadida */
-.boton-icono::before,
-.boton-icono.boton-secundario::before {
-  content: none;
 }
 
 /* Enlace de texto con flecha (enlaces secundarios, pie de página) */

@@ -2,21 +2,47 @@
 import { useEffect, useRef, useState } from "react";
 
 // Fotos de la portada. Con una sola foto, queda fija. Con varias, cambian
-// solas cada 5.5 s con un fundido; se pueden elegir con los puntos, pausar,
-// o deslizar con el dedo a la izquierda o derecha en el celular.
+// solas cada 5.5 s con un fundido.
+//
+// No hay botón de pausa: la portada se detiene sola mientras alguien está
+// interactuando con ella (el cursor encima, el dedo sobre la foto o el
+// teclado en los puntos) y vuelve a andar al soltarla. Los puntos sirven
+// para saltar a una foto.
 export default function HeroFotos({ fotos, t }) {
   const [actual, setActual] = useState(0);
-  const [pausa, setPausa] = useState(false);
+  const [enUso, setEnUso] = useState(false);
   const varias = fotos.length > 1;
   const ancla = useRef(null);
 
   // Cambio automático. Se reinicia cada vez que cambia la foto, así que
   // después de deslizar o tocar un punto vuelve a esperar 5.5 s completos.
   useEffect(() => {
-    if (!varias || pausa) return;
+    if (!varias || enUso) return;
     const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), 5500);
     return () => clearTimeout(id);
-  }, [actual, varias, pausa, fotos.length]);
+  }, [actual, varias, enUso, fotos.length]);
+
+  // Se detiene mientras la portada está "en uso": cursor encima, dedo sobre
+  // la foto o foco del teclado dentro. Al salir, sigue sola.
+  useEffect(() => {
+    const zona = ancla.current?.parentElement;
+    if (!zona || !varias) return;
+    const entra = () => setEnUso(true);
+    const sale = () => setEnUso(false);
+    const eventos = [
+      ["pointerenter", entra],
+      ["pointerleave", sale],
+      ["focusin", entra],
+      ["focusout", sale],
+      ["touchstart", entra],
+      ["touchend", sale],
+      ["touchcancel", sale],
+    ];
+    for (const [nombre, fn] of eventos) zona.addEventListener(nombre, fn, { passive: true });
+    return () => {
+      for (const [nombre, fn] of eventos) zona.removeEventListener(nombre, fn);
+    };
+  }, [varias]);
 
   // Deslizar con el dedo sobre la portada: a la izquierda la siguiente foto,
   // a la derecha la anterior. El scroll vertical de la página sigue normal.
@@ -70,7 +96,8 @@ export default function HeroFotos({ fotos, t }) {
 
       {varias && (
         <div className="absolute inset-x-0 bottom-5 z-10 md:bottom-8">
-          <div className="contenedor flex items-center justify-end gap-3">
+          {/* Puntos: discretos, sin barra de progreso ni botón de pausa */}
+          <div className="contenedor flex items-center justify-end gap-2">
             {fotos.map((f, k) => (
               <button
                 key={f.src}
@@ -78,27 +105,15 @@ export default function HeroFotos({ fotos, t }) {
                 aria-label={`${t.foto} ${k + 1}`}
                 aria-current={k === actual ? "true" : undefined}
                 onClick={() => setActual(k)}
-                className="group/punto flex h-6 items-center"
+                className="group/punto flex size-6 items-center justify-center"
               >
                 <span
-                  className={`block h-[3px] rounded-full bg-crema transition-all duration-500 ${
-                    k === actual ? "w-10 opacity-100" : "w-5 opacity-50 group-hover/punto:opacity-80"
+                  className={`block size-2 rounded-full bg-crema transition-opacity duration-500 ${
+                    k === actual ? "opacity-100" : "opacity-40 group-hover/punto:opacity-75"
                   }`}
                 />
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => setPausa(!pausa)}
-              aria-label={pausa ? t.reanudar : t.pausar}
-              className="ml-1 flex size-6 items-center justify-center text-crema/80 hover:text-crema"
-            >
-              {pausa ? (
-                <svg viewBox="0 0 10 12" className="h-3 w-3 fill-current" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg>
-              ) : (
-                <svg viewBox="0 0 10 12" className="h-3 w-3 fill-current" aria-hidden="true"><path d="M0 0h3v12H0zM7 0h3v12H7z" /></svg>
-              )}
-            </button>
           </div>
         </div>
       )}

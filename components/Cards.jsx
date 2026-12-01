@@ -18,7 +18,7 @@ export default function Cards({ blok }) {
           </div>
         )}
         {/* Cuadrícula con líneas finas entre tarjetas */}
-        <div className="bajo-cabecera a-rieles grid gap-px border-y border-linea bg-linea sm:grid-cols-2 lg:grid-cols-3">
+        <div className="bajo-cabecera a-rieles grid gap-px bg-linea sm:grid-cols-2 lg:grid-cols-3">
           {blok.items?.map((item) => (
             <StoryblokServerComponent blok={item} key={item._uid} />
           ))}

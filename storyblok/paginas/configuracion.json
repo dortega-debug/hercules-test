@@ -3,8 +3,10 @@
   "component": "config",
   "menu": [
     {
-      "_uid": "nav-63",
+      "_uid": "nav-2",
       "component": "nav_link",
+      "label": "Cervecería",
+      "label__i18n__en": "Brewery",
       "link": {
         "id": "",
         "url": "/cerveceria",
@@ -12,51 +14,28 @@
         "fieldtype": "multilink",
         "cached_url": "/cerveceria"
       },
-      "label": "Cervecería",
-      "label__i18n__en": "Brewery"
+      "children": [
+        {
+          "_uid": "nav-1",
+          "component": "nav_link",
+          "label": "Tours",
+          "label__i18n__en": "Tours",
+          "link": {
+            "id": "",
+            "url": "/tours",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/tours"
+          },
+          "children": []
+        }
+      ]
     },
     {
-      "_uid": "nav-64",
+      "_uid": "nav-11",
       "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/jardin",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/jardin"
-      },
-      "label": "Jardín",
-      "label__i18n__en": "Garden"
-    },
-    {
-      "_uid": "nav-65",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/hotel",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/hotel"
-      },
-      "label": "Hotel",
-      "label__i18n__en": "Hotel"
-    },
-    {
-      "_uid": "nav-66",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/almacen",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/almacen"
-      },
-      "label": "Almacén",
-      "label__i18n__en": "Shop"
-    },
-    {
-      "_uid": "nav-67",
-      "component": "nav_link",
+      "label": "Venues",
+      "label__i18n__en": "Venues",
       "link": {
         "id": "",
         "url": "/venues",
@@ -64,12 +43,212 @@
         "fieldtype": "multilink",
         "cached_url": "/venues"
       },
-      "label": "Venues",
-      "label__i18n__en": "Venues"
+      "children": [
+        {
+          "_uid": "nav-3",
+          "component": "nav_link",
+          "label": "Jardín Hércules",
+          "label__i18n__en": "Jardín Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#jardin",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#jardin"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-4",
+          "component": "nav_link",
+          "label": "Almacén Hércules",
+          "label__i18n__en": "Almacén Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-5",
+          "component": "nav_link",
+          "label": "Taberna Hércules",
+          "label__i18n__en": "Taberna Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#taberna",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#taberna"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-6",
+          "component": "nav_link",
+          "label": "Lagerbar",
+          "label__i18n__en": "Lagerbar",
+          "link": {
+            "id": "",
+            "url": "/venues#lagerbar",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#lagerbar"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-7",
+          "component": "nav_link",
+          "label": "Tienda de Cerveza Hércules",
+          "label__i18n__en": "Tienda de Cerveza Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#tienda-de-cerveza",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#tienda-de-cerveza"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-8",
+          "component": "nav_link",
+          "label": "Salón Salvaje",
+          "label__i18n__en": "Salón Salvaje",
+          "link": {
+            "id": "",
+            "url": "/venues#salon-salvaje",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#salon-salvaje"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-9",
+          "component": "nav_link",
+          "label": "Buenavista",
+          "label__i18n__en": "Buenavista",
+          "link": {
+            "id": "",
+            "url": "/venues#buenavista",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#buenavista"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-10",
+          "component": "nav_link",
+          "label": "Barra Hércules",
+          "label__i18n__en": "Barra Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#barra-hercules",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#barra-hercules"
+          },
+          "children": []
+        }
+      ]
     },
     {
-      "_uid": "nav-cartelera",
+      "_uid": "nav-14",
       "component": "nav_link",
+      "label": "Hotel",
+      "label__i18n__en": "Hotel",
+      "link": {
+        "id": "",
+        "url": "/hotel",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/hotel"
+      },
+      "children": [
+        {
+          "_uid": "nav-12",
+          "component": "nav_link",
+          "label": "Conocer más",
+          "label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/hotel",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/hotel"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-13",
+          "component": "nav_link",
+          "label": "Reservar",
+          "label__i18n__en": "Book",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "_uid": "nav-17",
+      "component": "nav_link",
+      "label": "Tienda",
+      "label__i18n__en": "Store",
+      "link": {
+        "id": "",
+        "url": "",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": ""
+      },
+      "children": [
+        {
+          "_uid": "nav-15",
+          "component": "nav_link",
+          "label": "Almacén Hércules",
+          "label__i18n__en": "Almacén Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-16",
+          "component": "nav_link",
+          "label": "Tienda de mercancía",
+          "label__i18n__en": "Merch store",
+          "link": {
+            "id": "",
+            "url": "/almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/almacen"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "_uid": "nav-18",
+      "component": "nav_link",
+      "label": "Cartelera",
+      "label__i18n__en": "What’s on",
       "link": {
         "id": "",
         "url": "/cartelera",
@@ -77,64 +256,24 @@
         "fieldtype": "multilink",
         "cached_url": "/cartelera"
       },
-      "label": "Cartelera",
-      "label__i18n__en": "What's on"
+      "children": []
+    },
+    {
+      "_uid": "nav-19",
+      "component": "nav_link",
+      "label": "Historia",
+      "label__i18n__en": "History",
+      "link": {
+        "id": "",
+        "url": "/historia",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/historia"
+      },
+      "children": []
     }
   ],
-  "secondary_menu": [
-    {
-      "_uid": "nav-69",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/eventos",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/eventos"
-      },
-      "label": "Eventos",
-      "label__i18n__en": "Events"
-    },
-    {
-      "_uid": "nav-70",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/tours",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/tours"
-      },
-      "label": "Tours",
-      "label__i18n__en": "Tours"
-    },
-    {
-      "_uid": "nav-71",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/comunidad",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/comunidad"
-      },
-      "label": "Comunidad",
-      "label__i18n__en": "Community"
-    },
-    {
-      "_uid": "nav-72",
-      "component": "nav_link",
-      "link": {
-        "id": "",
-        "url": "/blog",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/blog"
-      },
-      "label": "Blog",
-      "label__i18n__en": "Blog"
-    }
-  ],
+  "secondary_menu": [],
   "address": "Av. Hércules Ote. 1, Hércules\n76069 Santiago de Querétaro, Qro.",
   "address__i18n__en": "Hércules neighborhood\nSantiago de Querétaro, Mexico",
   "instagram": "",

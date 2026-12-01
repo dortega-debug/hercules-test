@@ -127,6 +127,108 @@
           }
         }
       ]
+    },
+    {
+      "_uid": "texto-cartelera",
+      "component": "text_block",
+      "style": "normal",
+      "title": "Cómo funciona",
+      "title__i18n__en": "How it works",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: si se entra con boleto o es entrada libre, a qué hora abren las puertas y qué pasa si llueve."
+              }
+            ]
+          }
+        ]
+      },
+      "body__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: whether tickets are needed or entry is free, what time doors open and what happens if it rains."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_uid": "datos-cartelera",
+      "component": "details",
+      "title": "Antes de venir",
+      "title__i18n__en": "Before you come",
+      "rows": [
+        {
+          "_uid": "row-cartelera-1",
+          "component": "detail_row",
+          "label": "Entrada",
+          "label__i18n__en": "Entry",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-2",
+          "component": "detail_row",
+          "label": "Edad mínima",
+          "label__i18n__en": "Minimum age",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-3",
+          "component": "detail_row",
+          "label": "Estacionamiento",
+          "label__i18n__en": "Parking",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-4",
+          "component": "detail_row",
+          "label": "Mascotas",
+          "label__i18n__en": "Pets",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "link_label": "Cómo llegar",
+      "link_label__i18n__en": "Get directions",
+      "link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "cta-cartelera",
+      "component": "cta",
+      "background": "carbon",
+      "title": "¿Quieres hacer tu evento aquí?",
+      "title__i18n__en": "Want to host your event here?",
+      "text": "Texto de ejemplo: una línea sobre rentar los espacios de la fábrica.",
+      "text__i18n__en": "Sample text: one line about renting the spaces at the mill.",
+      "button_label": "Ver los venues",
+      "button_label__i18n__en": "See the venues",
+      "link": {
+        "id": "",
+        "url": "/venues",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/venues"
+      }
     }
   ]
 }

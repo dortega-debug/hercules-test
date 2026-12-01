@@ -10,7 +10,10 @@
     "seed": "node --env-file=.env.local scripts/seed-storyblok.mjs",
     "seed:bloques": "node --env-file=.env.local scripts/seed-storyblok.mjs --solo-bloques",
     "seed:cervezas": "node --env-file=.env.local scripts/seed-storyblok.mjs --solo-cervezas",
-    "seed:pagina": "node --env-file=.env.local scripts/seed-storyblok.mjs"
+    "seed:pagina": "node --env-file=.env.local scripts/seed-storyblok.mjs",
+    "menu": "node --env-file=.env.local scripts/menu-storyblok.mjs",
+    "prueba:fotos": "node scripts/fotos.prueba.mjs",
+    "prueba:menu": "node scripts/menu.prueba.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",

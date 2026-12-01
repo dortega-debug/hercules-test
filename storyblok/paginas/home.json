@@ -140,7 +140,9 @@
             "cached_url": "/cerveceria"
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-p2",
@@ -186,7 +188,9 @@
             "cached_url": "/jardin"
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-p3",
@@ -232,7 +236,9 @@
             "cached_url": "/hotel"
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-p4",
@@ -278,7 +284,9 @@
             "cached_url": "/almacen"
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         }
       ],
       "display": "cuadricula"
@@ -362,7 +370,9 @@
             "focus": ""
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-h9",
@@ -399,7 +409,9 @@
             "focus": ""
           },
           "city": "QRO",
-          "city__i18n__en": "QRO"
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-h10",
@@ -436,7 +448,9 @@
             "focus": ""
           },
           "city": "CDMX",
-          "city__i18n__en": "CDMX"
+          "city__i18n__en": "CDMX",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         },
         {
           "_uid": "mosaic-h11",
@@ -473,7 +487,9 @@
             "focus": ""
           },
           "city": "CDMX",
-          "city__i18n__en": "CDMX"
+          "city__i18n__en": "CDMX",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
         }
       ],
       "display": "carrusel"

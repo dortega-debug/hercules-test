@@ -23,7 +23,8 @@
           "beer_list",
           "details",
           "cta",
-          "newsletter"
+          "newsletter",
+          "venue_section"
         ]
       },
       "seo_title": {
@@ -156,6 +157,16 @@
         "type": "multilink",
         "pos": 1,
         "display_name": "Enlace"
+      },
+      "children": {
+        "type": "bloks",
+        "pos": 2,
+        "display_name": "Subsecciones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "nav_link"
+        ],
+        "description": "Enlaces que se despliegan debajo de este. Déjalo vacío si no tiene submenú."
       }
     }
   },
@@ -1109,6 +1120,11 @@
         "pos": 1,
         "display_name": "Ciudad (ej. QRO, CDMX)",
         "translatable": true
+      },
+      "hours": {
+        "type": "textarea",
+        "pos": 45,
+        "description": "Horarios que aparecen al pasar el cursor sobre la foto"
       }
     }
   },
@@ -1149,6 +1165,22 @@
         "type": "multilink",
         "pos": 4,
         "display_name": "Enlace del botón"
+      },
+      "display": {
+        "type": "option",
+        "pos": 25,
+        "default_value": "cuadricula",
+        "description": "Cómo se muestra",
+        "options": [
+          {
+            "name": "Cuadrícula (dos columnas)",
+            "value": "cuadricula"
+          },
+          {
+            "name": "Carrusel",
+            "value": "carrusel"
+          }
+        ]
       }
     }
   },
@@ -1207,6 +1239,99 @@
         "filetypes": [
           "images"
         ]
+      }
+    }
+  },
+  {
+    "name": "venue_section",
+    "display_name": "Venue (sección)",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. lagerbar. Es a donde lleva el menú: /venues#lagerbar"
+      },
+      "name": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Nombre",
+        "translatable": true,
+        "required": true
+      },
+      "tagline": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Bajada",
+        "translatable": true
+      },
+      "logo": {
+        "type": "asset",
+        "pos": 3,
+        "display_name": "Logo",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "image": {
+        "type": "asset",
+        "pos": 4,
+        "display_name": "Foto",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "image_mobile": {
+        "type": "asset",
+        "pos": 5,
+        "display_name": "Foto para celular",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "text": {
+        "type": "textarea",
+        "pos": 6,
+        "display_name": "Texto",
+        "translatable": true
+      },
+      "rows": {
+        "type": "bloks",
+        "pos": 7,
+        "display_name": "Datos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "detail_row"
+        ]
+      },
+      "invert": {
+        "type": "boolean",
+        "pos": 8,
+        "display_name": "Foto a la derecha"
+      },
+      "button_label": {
+        "type": "text",
+        "pos": 9,
+        "display_name": "Texto del botón",
+        "translatable": true
+      },
+      "button_link": {
+        "type": "multilink",
+        "pos": 10,
+        "display_name": "Enlace del botón"
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 11,
+        "display_name": "Texto del enlace",
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 12,
+        "display_name": "Enlace"
       }
     }
   }

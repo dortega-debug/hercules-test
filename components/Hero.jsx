@@ -4,8 +4,8 @@ import HerculesScroll from "./HerculesScroll";
 import HeroFotos from "./HeroFotos";
 
 const textos = {
-  es: { foto: "Foto", pausar: "Pausar fotos", reanudar: "Reanudar fotos" },
-  en: { foto: "Photo", pausar: "Pause photos", reanudar: "Play photos" },
+  es: { foto: "Foto" },
+  en: { foto: "Photo" },
 };
 
 // Dos tamaños:
@@ -35,8 +35,9 @@ export default function Hero({ blok }) {
     // Ocupa la pantalla menos la altura del menú fijo (4rem)
     <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema">
       <HeroFotos fotos={fotos} t={textos[blok._idioma] || textos.es} />
-      {/* Sombra suave solo abajo, detrás del título, para que se lea */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-carbon/65 to-transparent" />
+      {/* Sombra solo detrás del título, lo justo para que se lea. La foto
+          queda limpia en sus dos tercios de arriba. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-carbon/70 via-carbon/25 to-transparent" />
       <div className="contenedor relative flex h-full flex-col justify-end pb-16 md:pb-20">
         <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
         {blok.subtitle && <p className="mt-3 max-w-[46ch] text-lg font-light">{blok.subtitle}</p>}
@@ -52,9 +53,13 @@ function HeroMedia({ blok }) {
       <div className="contenedor">
         <div className="relative">
           {conHercules && <HerculesScroll />}
-          <div className={conHercules ? "pr-24 sm:pr-36 md:pr-44 lg:pr-56" : ""}>
-            <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
-            {blok.subtitle && <p className="texto-lead mt-4 max-w-[36ch]">{blok.subtitle}</p>}
+          {/* Misma línea que el resto del sitio: separa el título de lo que
+              viene abajo, sea la foto o el siguiente bloque. */}
+          <div className="cabecera-bloque">
+            <div className={conHercules ? "pr-24 sm:pr-36 md:pr-44 lg:pr-56" : ""}>
+              <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
+              {blok.subtitle && <p className="texto-lead mt-4 max-w-[36ch]">{blok.subtitle}</p>}
+            </div>
           </div>
           {blok.image?.filename && (
             <div className="bajo-cabecera a-rieles celda-tarjeta">

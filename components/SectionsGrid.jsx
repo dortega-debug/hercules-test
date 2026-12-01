@@ -9,7 +9,7 @@ export default function SectionsGrid({ blok }) {
         {blok.title && (
           <h2 className="titulo-2 cabecera">{blok.title}</h2>
         )}
-        <div className="bajo-cabecera a-rieles grid gap-px border-y border-linea bg-linea md:grid-cols-2">
+        <div className="bajo-cabecera a-rieles grid gap-px bg-linea md:grid-cols-2">
           {blok.items?.map((item) => (
             <StoryblokServerComponent blok={item} key={item._uid} />
           ))}

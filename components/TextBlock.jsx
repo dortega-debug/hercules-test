@@ -46,14 +46,16 @@ export default function TextBlock({ blok }) {
   return (
     <section {...storyblokEditable(blok)} className="seccion">
       <div className="contenedor">
-        <div className="grid gap-4 md:grid-cols-12 md:gap-8">
-          {blok.title && <h2 className="titulo-2 md:col-span-4">{blok.title}</h2>}
-          {blok.body && (
-            <div className="max-w-[62ch] md:col-span-7 md:col-start-6 [&_p+p]:mt-4">
-              <StoryblokServerRichText document={blok.body} />
-            </div>
-          )}
-        </div>
+        {blok.title && (
+          <div className="cabecera">
+            <h2 className="titulo-2">{blok.title}</h2>
+          </div>
+        )}
+        {blok.body && (
+          <div className={`max-w-[62ch] [&_p+p]:mt-4 ${blok.title ? "bajo-cabecera" : ""}`}>
+            <StoryblokServerRichText document={blok.body} />
+          </div>
+        )}
       </div>
     </section>
   );

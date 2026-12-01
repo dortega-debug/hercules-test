@@ -1,0 +1,241 @@
+{
+  "_uid": "page-contacto",
+  "component": "page",
+  "seo_title": "Contacto | Compañía Cervecera Hércules",
+  "seo_title__i18n__en": "Contact | Compañía Cervecera Hércules",
+  "seo_description": "Cómo llegar, teléfonos y correos de la Compañía Cervecera Hércules en Querétaro.",
+  "seo_description__i18n__en": "How to get here, phone numbers and emails for Compañía Cervecera Hércules in Querétaro.",
+  "body": [
+    {
+      "_uid": "hero-contacto",
+      "component": "hero",
+      "size": "media",
+      "title": "Contacto",
+      "title__i18n__en": "Contact",
+      "subtitle": "Estamos en la antigua fábrica textil de la colonia Hércules.",
+      "subtitle__i18n__en": "We are in the old textile mill in the Hércules neighborhood.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/edificio.jpg",
+        "alt": "Fachada de la fábrica Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "images": []
+    },
+    {
+      "_uid": "texto-contacto",
+      "component": "text_block",
+      "style": "centrado",
+      "title": "Escríbenos",
+      "title__i18n__en": "Get in touch",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: una o dos líneas sobre cómo prefieren que los contacten y en cuánto tiempo responden."
+              }
+            ]
+          }
+        ]
+      },
+      "body__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: a line or two on how to reach them and how soon they reply."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_uid": "datos-contacto",
+      "component": "details",
+      "title": "Dónde estamos",
+      "title__i18n__en": "Where we are",
+      "rows": [
+        {
+          "_uid": "row-contacto-1",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Colonia Hércules\nSantiago de Querétaro",
+          "value__i18n__en": "Hércules neighborhood\nSantiago de Querétaro"
+        },
+        {
+          "_uid": "row-contacto-2",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-contacto-3",
+          "component": "detail_row",
+          "label": "Teléfono",
+          "label__i18n__en": "Phone",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-contacto-4",
+          "component": "detail_row",
+          "label": "WhatsApp",
+          "label__i18n__en": "WhatsApp",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-contacto-5",
+          "component": "detail_row",
+          "label": "Correo",
+          "label__i18n__en": "Email",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-contacto-6",
+          "component": "detail_row",
+          "label": "Estacionamiento",
+          "label__i18n__en": "Parking",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "link_label": "Cómo llegar",
+      "link_label__i18n__en": "Get directions",
+      "link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "cards-contacto",
+      "component": "cards",
+      "title": "¿Para qué nos buscas?",
+      "title__i18n__en": "What can we help with?",
+      "intro": "Cada cosa tiene su canal, así te contestamos más rápido.",
+      "intro__i18n__en": "Each request has its own channel, so we can reply faster.",
+      "items": [
+        {
+          "_uid": "card-contacto-1",
+          "component": "card",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Foto de ejemplo",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "Hotel",
+          "title__i18n__en": "Hotel",
+          "detail": "Reservaciones",
+          "detail__i18n__en": "Reservations",
+          "text": "Texto de ejemplo: a dónde escribir para reservar una habitación.",
+          "text__i18n__en": "Sample text: where to write to book a room.",
+          "link_label": "Ver el hotel",
+          "link_label__i18n__en": "See the hotel",
+          "link": {
+            "id": "",
+            "url": "/hotel",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/hotel"
+          }
+        },
+        {
+          "_uid": "card-contacto-2",
+          "component": "card",
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "Foto de ejemplo",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "Eventos y venues",
+          "title__i18n__en": "Events and venues",
+          "detail": "Bodas, empresas, conciertos",
+          "detail__i18n__en": "Weddings, companies, concerts",
+          "text": "Texto de ejemplo: a quién escribir para rentar un espacio.",
+          "text__i18n__en": "Sample text: who to contact to book a space.",
+          "link_label": "Ver los venues",
+          "link_label__i18n__en": "See the venues",
+          "link": {
+            "id": "",
+            "url": "/venues",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues"
+          }
+        },
+        {
+          "_uid": "card-contacto-3",
+          "component": "card",
+          "image": {
+            "id": null,
+            "filename": "/fotos/lupulo.jpg",
+            "alt": "Foto de ejemplo",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "Tours",
+          "title__i18n__en": "Tours",
+          "detail": "Visitas a la cervecería",
+          "detail__i18n__en": "Brewery visits",
+          "text": "Texto de ejemplo: cómo apartar un lugar en el recorrido.",
+          "text__i18n__en": "Sample text: how to book a spot on the tour.",
+          "link_label": "Ver los tours",
+          "link_label__i18n__en": "See the tours",
+          "link": {
+            "id": "",
+            "url": "/tours",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/tours"
+          }
+        }
+      ]
+    },
+    {
+      "_uid": "cta-contacto",
+      "component": "cta",
+      "background": "carbon",
+      "title": "Ven a conocer la fábrica",
+      "title__i18n__en": "Come see the mill",
+      "text": "Texto de ejemplo: una línea invitando a visitar.",
+      "text__i18n__en": "Sample text: one line inviting people to visit.",
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    }
+  ]
+}
