@@ -49,9 +49,7 @@ export default function VenueMosaic({ blok }) {
         etiqueta={blok.title || t.lugares}
         anterior={t.anterior}
         siguiente={t.siguiente}
-        auto
-        bucle
-        anchos="[&>*]:w-full [&>*]:shrink-0 sm:[&>*]:w-1/2 lg:[&>*]:w-1/4 [&>*+*]:border-l"
+        anchos="[&>*]:w-full [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-1/2 lg:[&>*]:w-1/4 [&>*+*]:border-l"
       >
         {tarjetas}
       </Carril>

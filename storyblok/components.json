@@ -24,7 +24,8 @@
           "details",
           "cta",
           "newsletter",
-          "venue_section"
+          "venue_section",
+          "beer_families"
         ]
       },
       "seo_title": {
@@ -750,18 +751,31 @@
       "line": {
         "type": "option",
         "pos": 9,
-        "display_name": "Tipo",
+        "display_name": "Familia",
         "options": [
           {
-            "name": "De línea",
+            "name": "Estilos de línea",
             "value": "linea"
           },
           {
-            "name": "De temporada",
+            "name": "Estilos de temporada",
             "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
           }
         ],
-        "default_value": "linea"
+        "default_value": "linea",
+        "description": "A qué familia pertenece. Decide en qué sección aparece."
       },
       "available": {
         "type": "boolean",
@@ -799,12 +813,24 @@
             "value": "todas"
           },
           {
-            "name": "Solo de línea",
+            "name": "Estilos de línea",
             "value": "linea"
           },
           {
-            "name": "Solo de temporada",
+            "name": "Estilos de temporada",
             "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
           }
         ],
         "default_value": "todas"
@@ -1169,16 +1195,16 @@
       "display": {
         "type": "option",
         "pos": 25,
-        "default_value": "cuadricula",
+        "default_value": "carrusel",
         "description": "Cómo se muestra",
         "options": [
           {
-            "name": "Cuadrícula (dos columnas)",
-            "value": "cuadricula"
+            "name": "Carrusel (dos columnas con flechas)",
+            "value": "carrusel"
           },
           {
-            "name": "Carrusel",
-            "value": "carrusel"
+            "name": "Cuadrícula completa",
+            "value": "cuadricula"
           }
         ]
       }
@@ -1332,6 +1358,135 @@
         "type": "multilink",
         "pos": 12,
         "display_name": "Enlace"
+      }
+    }
+  },
+  {
+    "name": "beer_family",
+    "display_name": "Familia de cervezas",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "family": {
+        "type": "option",
+        "pos": 0,
+        "display_name": "Familia",
+        "required": true,
+        "default_value": "linea",
+        "options": [
+          {
+            "name": "Estilos de línea",
+            "value": "linea"
+          },
+          {
+            "name": "Estilos de temporada",
+            "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
+          }
+        ],
+        "description": "El color y las cervezas salen de aquí"
+      },
+      "anchor": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Ancla",
+        "description": "Para el menú: /cerveceria#lager. Si se deja vacío usa el nombre de la familia"
+      },
+      "name": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Nombre (opcional)",
+        "translatable": true,
+        "description": "Solo si quieres llamarla distinto"
+      },
+      "image": {
+        "type": "asset",
+        "pos": 3,
+        "display_name": "Foto",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "image_mobile": {
+        "type": "asset",
+        "pos": 4,
+        "display_name": "Foto para celular",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "text": {
+        "type": "textarea",
+        "pos": 5,
+        "display_name": "Texto",
+        "translatable": true
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 6,
+        "display_name": "Texto del enlace",
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 7,
+        "display_name": "Enlace (Almacén)"
+      }
+    }
+  },
+  {
+    "name": "beer_families",
+    "display_name": "Nuestras cervezas",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "title": {
+        "type": "text",
+        "pos": 0,
+        "translatable": true
+      },
+      "intro": {
+        "type": "textarea",
+        "pos": 1,
+        "translatable": true
+      },
+      "items": {
+        "type": "bloks",
+        "pos": 2,
+        "display_name": "Familias",
+        "restrict_components": true,
+        "component_whitelist": [
+          "beer_family"
+        ]
+      },
+      "button_label": {
+        "type": "text",
+        "pos": 3,
+        "translatable": true
+      },
+      "button_link": {
+        "type": "multilink",
+        "pos": 4
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 5,
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 6
       }
     }
   }

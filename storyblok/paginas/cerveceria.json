@@ -1,34 +1,36 @@
 {
-  "_uid": "page-18",
+  "_uid": "page-cerveceria",
   "component": "page",
   "seo_title": "Cervecería | Compañía Cervecera Hércules",
   "seo_title__i18n__en": "Brewery | Compañía Cervecera Hércules",
-  "seo_description": "Cervezas de línea y de temporada hechas en una fábrica textil de 1846 en Querétaro.",
-  "seo_description__i18n__en": "Year-round and seasonal beers brewed in an 1846 textile mill in Querétaro.",
+  "seo_description": "Quiénes somos, nuestras cervezas por familia, dónde encontrarlas y los tours por la planta.",
+  "seo_description__i18n__en": "Who we are, our beers by family, where to find them and tours of the brewery.",
   "body": [
     {
-      "_uid": "hero-10",
+      "_uid": "hero-cerveceria",
       "component": "hero",
+      "size": "media",
+      "title": "Cervecería",
+      "title__i18n__en": "Brewery",
+      "subtitle": "Cerveza hecha en una fábrica textil de 1846.",
+      "subtitle__i18n__en": "Beer brewed inside an 1846 textile mill.",
       "image": {
         "id": null,
-        "filename": "/fotos/lupulo.jpg",
-        "alt": "Lúpulo cayendo en la olla de cocción",
+        "filename": "/fotos/fabrica.jpg",
+        "alt": "Planta de la Compañía Cervecera Hércules",
         "fieldtype": "asset",
         "name": "",
         "title": "",
         "focus": ""
       },
-      "size": "media",
-      "title": "Cervecería",
-      "title__i18n__en": "Brewery",
-      "subtitle": "Cervezas hechas dentro de una fábrica textil de 1846.",
-      "subtitle__i18n__en": "Beers brewed inside an 1846 textile mill.",
-      "hercules": true
+      "images": []
     },
     {
-      "_uid": "text-11",
+      "_uid": "quienes-somos",
       "component": "text_block",
       "style": "centrado",
+      "title": "Quiénes somos",
+      "title__i18n__en": "Who we are",
       "body": {
         "type": "doc",
         "content": [
@@ -37,7 +39,34 @@
             "content": [
               {
                 "type": "text",
-                "text": "Texto de ejemplo: aquí va cómo hacemos cerveza, los ingredientes que usamos y quién está detrás de cada lote."
+                "text": "Texto de ejemplo: qué es la Compañía Cervecera Hércules, cuándo nace y qué la distingue de otras cervecerías del país. Un párrafo de presentación."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: la historia breve. De fábrica textil a cervecería, qué quedó del edificio original y por qué importa."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: la planta. Capacidad, equipo, qué procesos se hacen aquí y qué tan grande es la operación hoy."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: la gente y la forma de trabajar. Con qué criterio se decide qué cerveza se hace."
               }
             ]
           }
@@ -51,16 +80,334 @@
             "content": [
               {
                 "type": "text",
-                "text": "Sample text: how we brew, the ingredients we use and the people behind every batch."
+                "text": "Sample text: what Compañía Cervecera Hércules is, when it started and what sets it apart."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: the short history. From textile mill to brewery, and what remains of the original building."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: the brewery itself. Capacity, equipment and how large the operation is today."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: the people and the way of working."
               }
             ]
           }
         ]
+      }
+    },
+    {
+      "_uid": "carrusel-planta",
+      "component": "carousel",
+      "title": "La planta",
+      "title__i18n__en": "The brewery",
+      "items": [
+        {
+          "_uid": "slide-planta-0",
+          "component": "slide",
+          "image": {
+            "id": null,
+            "filename": "/fotos/fabrica.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "",
+          "text": ""
+        },
+        {
+          "_uid": "slide-planta-1",
+          "component": "slide",
+          "image": {
+            "id": null,
+            "filename": "/fotos/lupulo.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "",
+          "text": ""
+        },
+        {
+          "_uid": "slide-planta-2",
+          "component": "slide",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-grifo.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "",
+          "text": ""
+        },
+        {
+          "_uid": "slide-planta-3",
+          "component": "slide",
+          "image": {
+            "id": null,
+            "filename": "/fotos/botellas.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "title": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "_uid": "nuestras-cervezas",
+      "component": "beer_families",
+      "title": "Nuestras cervezas",
+      "title__i18n__en": "Our beers",
+      "intro": "Cinco familias. Cada una con su color: el mismo que vas a ver en la lata y en el menú.",
+      "intro__i18n__en": "Five families, each with its own colour — the same one you will see on the can and on the menu.",
+      "button_label": "Ver todas las cervezas",
+      "button_label__i18n__en": "See every beer",
+      "button_link": {
+        "id": "",
+        "url": "/cervezas",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/cervezas"
       },
-      "title": "Cómo hacemos cerveza",
-      "title__i18n__en": "How we brew",
-      "button_label": "Reservar un tour",
-      "button_label__i18n__en": "Book a tour",
+      "items": [
+        {
+          "_uid": "familia-linea",
+          "component": "beer_family",
+          "family": "linea",
+          "anchor": "linea",
+          "name": "Estilos de línea",
+          "name__i18n__en": "Estilos de línea",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-grifo.jpg",
+            "alt": "Estilos de línea",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: las que están siempre. Qué define a esta familia y por qué son la base de la casa.",
+          "text__i18n__en": "Sample text: the ones always on tap, and what defines this family.",
+          "link_label": "Ver en Almacén",
+          "link_label__i18n__en": "See at Almacén",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        },
+        {
+          "_uid": "familia-temporada",
+          "component": "beer_family",
+          "family": "temporada",
+          "anchor": "temporada",
+          "name": "Estilos de temporada",
+          "name__i18n__en": "Estilos de temporada",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-espuma.jpg",
+            "alt": "Estilos de temporada",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: las que van y vienen con el año. Cada cuándo cambian y cómo enterarse.",
+          "text__i18n__en": "Sample text: the ones that come and go with the seasons.",
+          "link_label": "Ver en Almacén",
+          "link_label__i18n__en": "See at Almacén",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        },
+        {
+          "_uid": "familia-lager",
+          "component": "beer_family",
+          "family": "lager",
+          "anchor": "lager",
+          "name": "Lager Apparatus",
+          "name__i18n__en": "Lager Apparatus",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "Lager Apparatus",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué es el Lager Apparatus, qué proceso usa y qué buscan en estas cervezas.",
+          "text__i18n__en": "Sample text: what the Lager Apparatus is and the process behind it.",
+          "link_label": "Ver en Almacén",
+          "link_label__i18n__en": "See at Almacén",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        },
+        {
+          "_uid": "familia-hefe",
+          "component": "beer_family",
+          "family": "hefe",
+          "anchor": "hefe",
+          "name": "Hefe-Techniques",
+          "name__i18n__en": "Hefe-Techniques",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-vaso.jpg",
+            "alt": "Hefe-Techniques",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: el trabajo con levaduras. Qué se experimenta aquí y qué sale de esa búsqueda.",
+          "text__i18n__en": "Sample text: the work with yeast and what comes out of it.",
+          "link_label": "Ver en Almacén",
+          "link_label__i18n__en": "See at Almacén",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        },
+        {
+          "_uid": "familia-salvajes",
+          "component": "beer_family",
+          "family": "salvajes",
+          "anchor": "salvajes",
+          "name": "Cervezas salvajes",
+          "name__i18n__en": "Cervezas salvajes",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Cervezas salvajes",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: fermentación espontánea, barrica y tiempo. Qué esperar de una cerveza salvaje.",
+          "text__i18n__en": "Sample text: spontaneous fermentation, barrels and time.",
+          "link_label": "Ver en Almacén",
+          "link_label__i18n__en": "See at Almacén",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        }
+      ]
+    },
+    {
+      "_uid": "donde-encontrarnos",
+      "component": "details",
+      "title": "Dónde encontrarnos",
+      "title__i18n__en": "Where to find us",
+      "rows": [
+        {
+          "_uid": "row-donde-aqui",
+          "component": "detail_row",
+          "label": "En la fábrica",
+          "label__i18n__en": "At the mill",
+          "value": "Texto de ejemplo: qué venues sirven cuál cerveza.",
+          "value__i18n__en": "Sample text: which venues pour which beers."
+        },
+        {
+          "_uid": "row-donde-tiendas",
+          "component": "detail_row",
+          "label": "Tiendas y restaurantes",
+          "label__i18n__en": "Shops and restaurants",
+          "value": "Texto de ejemplo: en qué ciudades y qué tipo de lugares.",
+          "value__i18n__en": "Sample text: which cities and what kind of places."
+        },
+        {
+          "_uid": "row-donde-linea",
+          "component": "detail_row",
+          "label": "En línea",
+          "label__i18n__en": "Online",
+          "value": "Texto de ejemplo: envíos desde el Almacén.",
+          "value__i18n__en": "Sample text: shipping from Almacén."
+        },
+        {
+          "_uid": "row-donde-frio",
+          "component": "detail_row",
+          "label": "Cadena de frío",
+          "label__i18n__en": "Cold chain",
+          "value": "Texto de ejemplo: por qué la cerveza viaja y se guarda en frío, y qué pedirle a quien la vende.",
+          "value__i18n__en": "Sample text: why the beer travels and is kept cold, and what to ask for."
+        }
+      ],
+      "link_label": "Ver el Almacén",
+      "link_label__i18n__en": "See Almacén",
+      "link": {
+        "id": "",
+        "url": "/venues#almacen",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/venues#almacen"
+      }
+    },
+    {
+      "_uid": "feature-tours",
+      "component": "feature",
+      "title": "Tours",
+      "title__i18n__en": "Tours",
+      "text": "Texto de ejemplo: qué se recorre, cuánto dura, qué incluye y cómo se aparta un lugar.",
+      "text__i18n__en": "Sample text: what the tour covers, how long it lasts and how to book.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/lupulo.jpg",
+        "alt": "Lúpulo en la olla de cocción",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "button_label": "Ver los tours",
+      "button_label__i18n__en": "See the tours",
       "button_link": {
         "id": "",
         "url": "/tours",
@@ -70,121 +417,22 @@
       }
     },
     {
-      "_uid": "beer-list-1",
-      "component": "beer_list",
-      "title": "Nuestras cervezas",
-      "title__i18n__en": "Our beers",
-      "intro": "Cada cerveza se captura una vez en Storyblok, en la carpeta Cervezas, y aparece aquí sola.",
-      "intro__i18n__en": "Each beer is entered once in Storyblok, in the Beers folder, and shows up here automatically.",
-      "filter": "todas",
-      "limit": "",
-      "link_label": "Ver más",
-      "link_label__i18n__en": "See more"
-    },
-    {
-      "_uid": "carousel-r22",
-      "component": "carousel",
-      "items": [
-        {
-          "_uid": "slide-r18",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/lupulo.jpg",
-            "alt": "Lúpulo",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r19",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/almacen.jpg",
-            "alt": "Almacén Hércules",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r20",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-espuma.jpg",
-            "alt": "Cerveza recién servida",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "slide-r21",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-vaso.jpg",
-            "alt": "Vaso de cerveza",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        }
-      ],
-      "title": "Dentro de la cervecería",
-      "title__i18n__en": "Inside the brewery"
-    },
-    {
-      "_uid": "feature-16",
-      "component": "feature",
-      "image": {
-        "id": null,
-        "filename": "/fotos/almacen.jpg",
-        "alt": "Almacén Hércules de noche",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "image_side": "derecha",
-      "title": "Tours de la cervecería",
-      "title__i18n__en": "Brewery tours",
-      "text": "Recorre la fábrica y prueba las cervezas donde se hacen.",
-      "text__i18n__en": "Walk through the mill and taste the beers where they're made.",
-      "link_label": "Reservar tour",
-      "link_label__i18n__en": "Book a tour",
-      "link": {
-        "id": "",
-        "url": "/tours",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/tours"
-      }
-    },
-    {
-      "_uid": "cta-17",
+      "_uid": "cta-cerveceria",
       "component": "cta",
-      "background": "arena",
+      "background": "carbon",
+      "title": "¿Vienes a probarlas?",
+      "title__i18n__en": "Coming to try them?",
+      "text": "Texto de ejemplo: una línea invitando a visitar la fábrica.",
+      "text__i18n__en": "Sample text: one line inviting people to visit.",
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
       "link": {
         "id": "",
-        "url": "/jardin",
+        "url": "/contacto",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/jardin"
-      },
-      "title": "Pruébalas en el jardín",
-      "title__i18n__en": "Try them in the garden",
-      "text": "Todas nuestras cervezas se sirven en el jardín de cerveza.",
-      "text__i18n__en": "Every beer we brew is on tap in the beer garden.",
-      "button_label": "Ver horarios",
-      "button_label__i18n__en": "See hours"
+        "cached_url": "/contacto"
+      }
     }
   ]
 }

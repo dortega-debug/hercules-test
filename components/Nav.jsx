@@ -31,11 +31,11 @@ function SelectorIdioma({ ruta, lang, t }) {
 // Las tres rayitas del menú; al abrir se convierten en una X
 function Rayitas({ abierto }) {
   const linea = "absolute left-0 h-[1.5px] w-full bg-current transition-all duration-300";
+  // Dos rayas, no tres: al abrir se cruzan y forman la X.
   return (
-    <span aria-hidden="true" className="pointer-events-none relative block h-3.5 w-6">
-      <span className={`${linea} top-0 ${abierto ? "translate-y-[6px] rotate-45" : ""}`} />
-      <span className={`${linea} top-[6px] ${abierto ? "opacity-0" : ""}`} />
-      <span className={`${linea} top-3 ${abierto ? "-translate-y-[6px] -rotate-45" : ""}`} />
+    <span aria-hidden="true" className="pointer-events-none relative block h-[11px] w-6">
+      <span className={`${linea} top-0 ${abierto ? "translate-y-[5px] rotate-45" : ""}`} />
+      <span className={`${linea} top-[10px] ${abierto ? "-translate-y-[5px] -rotate-45" : ""}`} />
     </span>
   );
 }
@@ -108,10 +108,14 @@ function EntradaCelular({ item, ruta, cerrar }) {
   const [abierto, setAbierto] = useState(false);
   const id = `sub-${item.nombre.replace(/\s+/g, "-").toLowerCase()}`;
 
+  // El mismo hueco lateral que usa el contenido del sitio: las líneas van de
+  // riel a riel y el texto queda alineado con el resto de la página.
+  const margen = "px-5 md:px-8";
+
   if (!item.hijos.length) {
     return (
       <li className="border-b border-linea last:border-b-0">
-        <Link href={item.ruta || "#"} onClick={cerrar} className="titulo-3 block py-4">
+        <Link href={item.ruta || "#"} onClick={cerrar} className={`titulo-3 block py-4 ${margen}`}>
           {item.nombre}
         </Link>
       </li>
@@ -120,7 +124,7 @@ function EntradaCelular({ item, ruta, cerrar }) {
 
   return (
     <li className="border-b border-linea last:border-b-0">
-      <div className="flex items-center justify-between gap-4">
+      <div className={`flex items-center justify-between gap-4 ${margen}`}>
         {item.ruta ? (
           <Link href={item.ruta} onClick={cerrar} className="titulo-3 flex-1 py-4">
             {item.nombre}
@@ -154,12 +158,18 @@ function EntradaCelular({ item, ruta, cerrar }) {
         }`}
       >
         <div className="overflow-hidden">
-          <ul className="pb-3 pl-4">
+          {/* Misma tipografía que el desplegable de laptop: mayúsculas
+              chicas con interletrado, no texto corrido. */}
+          <ul className={`pb-4 ${margen}`}>
             {item.hijos.map((h) => (
               <li key={`${h.nombre}-${h.ruta}`}>
                 {/* Los enlaces con ancla (/venues#lagerbar) no cambian de
                     página, así que el panel se cierra a mano al tocarlos. */}
-                <Link href={h.ruta || "#"} onClick={cerrar} className="block py-2.5 text-tenue">
+                <Link
+                  href={h.ruta || "#"}
+                  onClick={cerrar}
+                  className="etiqueta block py-3 pl-4 text-tenue"
+                >
                   {h.nombre}
                 </Link>
               </li>
@@ -255,7 +265,9 @@ export default function Nav({ lang, menu, t }) {
         }`}
       >
         <div className="overflow-hidden">
-          <nav aria-label="Principal" className="contenedor max-h-[calc(100svh-5rem)] overflow-y-auto pb-4">
+          {/* El hueco lateral lo pone cada fila, no el contenedor: así las
+              líneas que las separan llegan de riel a riel. */}
+          <nav aria-label="Principal" className="max-h-[calc(100svh-5rem)] overflow-y-auto">
             <ul>
               {entradas.map((m) => (
                 <EntradaCelular

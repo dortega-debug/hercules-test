@@ -24,7 +24,10 @@ export default function Cartelera({ blok }) {
     </>
   );
 
-  if (blok.display === "carrusel") {
+  // Por defecto: dos columnas que se recorren con las flechas, para que la
+  // cartelera no alargue la página. La cuadrícula completa queda disponible
+  // en Storyblok para una página dedicada a la agenda.
+  if (blok.display !== "cuadricula") {
     return (
       <section {...storyblokEditable(blok)} className="seccion">
         <Carril
@@ -32,7 +35,9 @@ export default function Cartelera({ blok }) {
           etiqueta={blok.title || t.eventos}
           anterior={t.anterior}
           siguiente={t.siguiente}
-          anchos="[&>*]:w-[78%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-1/2 lg:[&>*]:w-1/3 [&>*+*]:border-l"
+          // Dos eventos a la vista en todos los tamaños, también en celular:
+          // mismo diseño que en laptop, solo que más chico.
+          anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start [&>*+*]:border-l"
         >
           {fichas}
         </Carril>
@@ -49,9 +54,9 @@ export default function Cartelera({ blok }) {
         {(blok.title || blok.intro) && <div className="cabecera">{cabecera}</div>}
         {/* Dos columnas: en celular una debajo de otra, de tableta en
             adelante dos y dos. Las líneas separan filas y columnas. */}
-        <ul className="bajo-cabecera a-rieles grid [&>*+*]:border-t sm:grid-cols-2 sm:[&>*+*]:border-t-0 sm:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(even)]:border-l">
+        <div role="list" className="bajo-cabecera a-rieles grid [&>*+*]:border-t sm:grid-cols-2 sm:[&>*+*]:border-t-0 sm:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(even)]:border-l">
           {fichas}
-        </ul>
+        </div>
         <Acciones blok={blok} className="mt-8" />
       </div>
     </section>

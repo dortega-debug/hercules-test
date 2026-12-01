@@ -53,7 +53,7 @@
         "title": "",
         "focus": ""
       },
-      "line": "linea",
+      "line": "salvajes",
       "available": true
     }
   },
@@ -111,7 +111,7 @@
         "title": "",
         "focus": ""
       },
-      "line": "linea",
+      "line": "hefe",
       "available": true
     }
   },
@@ -227,8 +227,98 @@
         "title": "",
         "focus": ""
       },
-      "line": "temporada",
+      "line": "lager",
       "available": true
+    }
+  },
+  {
+    "slug": "mazorca-sonica",
+    "name": "Mazorca Sónica",
+    "position": 5,
+    "content": {
+      "_uid": "cerveza-mazorca-sonica",
+      "component": "cerveza",
+      "name": "Mazorca Sónica",
+      "style": "Cerveza de maíz",
+      "style__i18n__en": "Corn ale",
+      "description": "Texto de ejemplo: a qué sabe y qué la hace distinta.",
+      "description__i18n__en": "Sample text: what it tastes like.",
+      "abv": "4.5",
+      "ibu": "18",
+      "srm": "8",
+      "line": "linea",
+      "available": true,
+      "pairing": "Texto de ejemplo: con qué comida va.",
+      "pairing__i18n__en": "Sample text: what food it goes with.",
+      "image": {
+        "id": null,
+        "filename": "/cervezas/super-lupe.svg",
+        "alt": "Lata de Terrícola",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
+    }
+  },
+  {
+    "slug": "helada-de-invierno",
+    "name": "Helada de Invierno",
+    "position": 6,
+    "content": {
+      "_uid": "cerveza-helada-de-invierno",
+      "component": "cerveza",
+      "name": "Helada de Invierno",
+      "style": "Dunkel de temporada",
+      "style__i18n__en": "Seasonal dunkel",
+      "description": "Texto de ejemplo: a qué sabe y cuándo se consigue.",
+      "description__i18n__en": "Sample text: what it tastes like and when.",
+      "abv": "5.8",
+      "ibu": "22",
+      "srm": "8",
+      "line": "temporada",
+      "available": true,
+      "pairing": "Texto de ejemplo: con qué comida va.",
+      "pairing__i18n__en": "Sample text: what food it goes with.",
+      "image": {
+        "id": null,
+        "filename": "/cervezas/astro.svg",
+        "alt": "Lata de Terrícola",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
+    }
+  },
+  {
+    "slug": "clara-de-trigo",
+    "name": "Clara de Trigo",
+    "position": 7,
+    "content": {
+      "_uid": "cerveza-clara-de-trigo",
+      "component": "cerveza",
+      "name": "Clara de Trigo",
+      "style": "Hefeweizen",
+      "style__i18n__en": "Hefeweizen",
+      "description": "Texto de ejemplo: plátano, clavo y espuma densa.",
+      "description__i18n__en": "Sample text: banana, clove and a thick head.",
+      "abv": "5.1",
+      "ibu": "12",
+      "srm": "8",
+      "line": "hefe",
+      "available": true,
+      "pairing": "Texto de ejemplo: con qué comida va.",
+      "pairing__i18n__en": "Sample text: what food it goes with.",
+      "image": {
+        "id": null,
+        "filename": "/cervezas/hombre-pajaro.svg",
+        "alt": "Lata de Terrícola",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
     }
   }
 ]

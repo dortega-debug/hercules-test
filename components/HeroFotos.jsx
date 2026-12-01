@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Fotos de la portada. Con una sola foto, queda fija. Con varias, cambian
-// solas cada 5.5 s con un fundido.
+// solas cada 3.5 s con un fundido.
 //
 // No hay botón de pausa: la portada se detiene sola mientras alguien está
 // interactuando con ella (el cursor encima, el dedo sobre la foto o el
@@ -18,7 +18,7 @@ export default function HeroFotos({ fotos, t }) {
   // después de deslizar o tocar un punto vuelve a esperar 5.5 s completos.
   useEffect(() => {
     if (!varias || enUso) return;
-    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), 5500);
+    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), 3500);
     return () => clearTimeout(id);
   }, [actual, varias, enUso, fotos.length]);
 

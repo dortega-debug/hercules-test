@@ -61,7 +61,7 @@ export default function Evento({ blok }) {
   );
 
   return (
-    <li {...storyblokEditable(blok)} className="celda-tarjeta h-full">
+    <article {...storyblokEditable(blok)} className="celda-tarjeta h-full">
       {href ? (
         <Link href={href} className="group/evento block h-full">
           {contenido}
@@ -69,6 +69,6 @@ export default function Evento({ blok }) {
       ) : (
         contenido
       )}
-    </li>
+    </article>
   );
 }

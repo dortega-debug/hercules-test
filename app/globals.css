@@ -144,6 +144,81 @@ main > .seccion:first-child {
   border-bottom: 1px solid var(--color-linea);
 }
 
+/* ---------- Familias de cerveza ---------- */
+/* Cada familia trae su color en --familia. La pleca es la barra gruesa que
+   encabeza su sección: es lo único de color sólido en la página, y por eso
+   basta para identificarla sin recargar el resto. */
+@utility pleca {
+  height: 0.5rem;
+  background-color: var(--familia, var(--color-carbon));
+}
+
+/* El punto de color del menú de familias y de las fichas */
+@utility punto-familia {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--familia, var(--color-carbon));
+}
+
+/* ---------- Vista rápida: la ventana que se abre encima ---------- */
+/* Se usa <dialog> del navegador: trae gratis el cierre con Escape, el foco
+   atrapado dentro y el fondo inerte. Solo hay que vestirlo. */
+.ventana {
+  width: min(58rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  /* Centrada en la pantalla: sin esto el navegador la pega arriba */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--color-carbon);
+}
+.ventana::backdrop {
+  background-color: rgb(26 26 24 / 0.55);
+}
+.ventana-marco {
+  position: relative;
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pieza);
+  background-color: var(--color-crema);
+}
+.ventana-cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-crema);
+  border: 1px solid var(--color-linea);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ventana-cerrar:hover,
+.ventana-cerrar:focus-visible {
+  background-color: var(--color-carbon);
+  color: var(--color-crema);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ventana[open] {
+    animation: ventana-entra 0.22s ease-out;
+  }
+}
+@keyframes ventana-entra {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------- Tipografía: escala fija ---------- */
 
 @utility titulo-1 {
@@ -221,15 +296,32 @@ h1, h2, h3 {
 p, li, dd, address { line-height: 1.45; }
 
 /* Texto justificado, con separación silábica automática para que no se
-   abran huecos grandes entre palabras. Se quedan fuera los textos que van
-   centrados (tarjetas sobre foto) y las etiquetas cortas en mayúsculas. */
-p:not(:where(.text-center *, .etiqueta)),
-li:not(:where(.text-center *, .etiqueta)),
-dd:not(:where(.text-center *, .etiqueta)) {
+   abran huecos grandes entre palabras. Se quedan fuera:
+   - los textos centrados (tarjetas sobre foto) y las etiquetas en mayúsculas;
+   - todo lo que va dentro de una tarjeta.
+   Esto último importa: la justificación se HEREDA. Si se justifica el <li>
+   que envuelve una tarjeta, se justifican también su título, su etiqueta y
+   su botón, y en una columna angosta —dos eventos en un celular, 184 px—
+   las palabras quedan separadas por huecos enormes. En las tarjetas el
+   texto va alineado a la izquierda y se lee igual en celular y en laptop. */
+p:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+li:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)) {
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
   -webkit-hyphens: auto;
+}
+
+/* Red de seguridad: un título, una etiqueta o un botón nunca se justifican,
+   venga de donde venga la herencia. */
+:where(.titulo-1, .titulo-2, .titulo-3, .etiqueta, .boton, .boton-secundario) {
+  text-align: start;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+:where(.text-center) :where(.titulo-1, .titulo-2, .titulo-3, .etiqueta) {
+  text-align: center;
 }
 
 :focus-visible {
