@@ -66,7 +66,7 @@ export default function Carril({ cabecera, etiqueta, anterior, siguiente, anchos
         role="region"
         aria-label={etiqueta}
         tabIndex={0}
-        className={`flex snap-x snap-mandatory overflow-x-auto ${anchos}`}
+        className={`flex snap-x snap-mandatory overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${anchos}`}
       >
         {children}
       </div>

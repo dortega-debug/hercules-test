@@ -20,7 +20,7 @@ export default function AcordeonCervezas({ cervezas, textos, almacen }) {
     amargor: "Amargor",
     color: "Color",
     estilo: "Estilo",
-    maridaje: "Marida con",
+    
     ...textos,
   };
 
@@ -54,7 +54,7 @@ export default function AcordeonCervezas({ cervezas, textos, almacen }) {
       c.estilo && { etiqueta: t.estilo, valor: c.estilo },
       c.abv && { etiqueta: "ABV", valor: `${c.abv}% ${t.alc}` },
       c.ibu && { etiqueta: t.amargor, valor: `${c.ibu} IBU` },
-      c.maridaje && { etiqueta: t.maridaje, valor: c.maridaje },
+     
     ].filter(Boolean);
 
   return (

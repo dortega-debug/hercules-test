@@ -24,7 +24,7 @@ export default function Evento({ blok }) {
   const apunte = [blok.place, blok.time].filter(Boolean).join(" · ");
 
   const contenido = (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-1 flex-col">
       {conFoto && (
         <div className="pieza aspect-[4/3] w-full overflow-hidden">
           <img
@@ -61,9 +61,9 @@ export default function Evento({ blok }) {
   );
 
   return (
-    <article {...storyblokEditable(blok)} className="celda-tarjeta h-full">
+    <article {...storyblokEditable(blok)} className="celda-tarjeta flex flex-col">
       {href ? (
-        <Link href={href} className="group/evento block h-full">
+        <Link href={href} className="group/evento flex flex-1 flex-col">
           {contenido}
         </Link>
       ) : (

@@ -27,9 +27,14 @@ export default function Cartelera({ blok }) {
   // Por defecto: dos columnas que se recorren con las flechas, para que la
   // cartelera no alargue la página. La cuadrícula completa queda disponible
   // en Storyblok para una página dedicada a la agenda.
+  // Si no hay botones debajo, la pista cierra contra la línea de la
+  // siguiente sección: así el divisor entre fichas llega de borde a borde
+  // en vez de morirse en el aire.
+  const hayAcciones = Boolean((blok.button_label && blok.button_link) || (blok.link_label && blok.link));
+
   if (blok.display !== "cuadricula") {
     return (
-      <section {...storyblokEditable(blok)} className="seccion">
+      <section {...storyblokEditable(blok)} className={`seccion ${hayAcciones ? "" : "pb-0!"}`}>
         <Carril
           cabecera={cabecera}
           etiqueta={blok.title || t.eventos}
@@ -41,9 +46,11 @@ export default function Cartelera({ blok }) {
         >
           {fichas}
         </Carril>
-        <div className="contenedor">
-          <Acciones blok={blok} className="mt-8" />
-        </div>
+        {hayAcciones && (
+          <div className="contenedor">
+            <Acciones blok={blok} className="mt-8" />
+          </div>
+        )}
       </section>
     );
   }

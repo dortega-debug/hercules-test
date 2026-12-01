@@ -3,7 +3,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { cargarCervezas } from "@/lib/cervezas";
 import { anclaFamilia, colorFamilia, nombreFamilia } from "@/lib/familias";
 import { enlace, estiloFoto, foto, srcSet, srcSetMovil } from "@/lib/utilidades";
-import AcordeonCervezas from "./AcordeonCervezas";
+import CervezasFamilia from "./CervezasFamilia";
 
 const textos = {
   es: {
@@ -58,20 +58,14 @@ export default async function FamiliaCervezas({ blok }) {
       {...storyblokEditable(blok)}
       id={ancla || undefined}
       style={{ "--familia": color }}
-      className="seccion pt-0!"
+      className="seccion pt-0! pb-0!"
     >
       {/* La pleca: la barra de color que encabeza la familia */}
       <div aria-hidden="true" className="pleca" />
 
       <div className="contenedor pt-5 md:pt-8">
         <div className="cabecera">
-          <div>
-            <p className="etiqueta flex items-center gap-2 text-tenue">
-              <span aria-hidden="true" className="punto-familia" />
-              {cuantas(cervezas.length)}
-            </p>
-            <h2 className="titulo-2 mt-2">{titulo}</h2>
-          </div>
+          <h2 className="titulo-2">{titulo}</h2>
           {blok.link_label && almacen && (
             <Link href={almacen} className="boton-secundario">
               {blok.link_label}
@@ -79,35 +73,46 @@ export default async function FamiliaCervezas({ blok }) {
           )}
         </div>
 
-        {/* Dos columnas: la foto de la familia y, al lado, su texto con las
-            cervezas. En celular, la foto arriba y el resto debajo. */}
-        <div className={`bajo-cabecera grid gap-6 md:gap-10 ${conFoto ? "md:grid-cols-2" : ""}`}>
-          {conFoto && (
-            <div>
-              <picture className="contents">
-                {blok.image_mobile?.filename && (
-                  <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
-                )}
-                <img
-                  src={foto(blok.image, 1100)}
-                  srcSet={srcSet(blok.image, [600, 1000, 1400])}
-                  sizes="(min-width: 768px) 46vw, 92vw"
-                  alt={blok.image.alt || ""}
-                  style={estiloFoto(blok.image, blok.image_mobile)}
-                  loading="lazy"
-                  className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover md:sticky md:top-24"
-                />
-              </picture>
-            </div>
-          )}
-
-          <div>
-            {blok.text && <p className="max-w-[56ch]">{blok.text}</p>}
-            <div className={blok.text ? "mt-6" : ""}>
-              <AcordeonCervezas cervezas={cervezas} textos={textosCliente} almacen={almacen} />
-            </div>
+        {/* Arriba, la familia: foto a un lado y su texto al otro. */}
+        {(conFoto || blok.text) && (
+          <div className={`bajo-cabecera grid gap-6 md:gap-10 ${conFoto && blok.text ? "md:grid-cols-2" : ""}`}>
+            {conFoto && (
+              <div>
+                <picture className="contents">
+                  {blok.image_mobile?.filename && (
+                    <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
+                  )}
+                  <img
+                    src={foto(blok.image, 1100)}
+                    srcSet={srcSet(blok.image, [600, 1000, 1400])}
+                    sizes="(min-width: 768px) 46vw, 92vw"
+                    alt={blok.image.alt || ""}
+                    style={estiloFoto(blok.image, blok.image_mobile)}
+                    loading="lazy"
+                    className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover"
+                  />
+                </picture>
+              </div>
+            )}
+            {blok.text && (
+              <div className="md:self-center">
+                <p className="max-w-[56ch]">{blok.text}</p>
+              </div>
+            )}
           </div>
-        </div>
+        )}
+      </div>
+
+      {/* Abajo y a todo lo ancho, las cervezas: dos fichas a la vez y las
+          flechas para ver el resto, igual que la cartelera. Van fuera del
+          contenedor para que la pista llegue de riel a riel. */}
+      <div className="mt-10 md:mt-12">
+        <CervezasFamilia
+          cervezas={cervezas}
+          textos={textosCliente}
+          almacen={almacen}
+          titulo={cuantas(cervezas.length)}
+        />
       </div>
     </section>
   );
