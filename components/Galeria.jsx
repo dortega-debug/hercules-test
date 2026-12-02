@@ -10,10 +10,11 @@ const textos = {
 // Galería: las fotos se funden una en otra, igual que en la portada, pero
 // dentro de su marco en vez de a pantalla completa.
 //
-// Es el mismo motor que la portada (HeroFotos), no una copia: misma espera
-// de 3.5 s, mismo fundido de 1.2 s, mismos puntos, misma pausa cuando
-// alguien tiene el cursor encima o el dedo sobre la foto, y el mismo
-// deslizar con el dedo. Si algún día cambia el ritmo, cambia en los dos.
+// Es el mismo motor que la portada (HeroFotos), no una copia: mismo fundido
+// de 1.2 s, mismos puntos, misma pausa cuando alguien tiene el cursor
+// encima o el dedo sobre la foto, y el mismo deslizar con el dedo. Lo único
+// distinto es la espera: 3 s aquí contra 3.5 en la portada, porque la foto
+// es más chica y se lee más rápido.
 //
 // Va después del título, como todo en el sitio: encabezado con su línea y
 // debajo el contenido.
@@ -57,6 +58,7 @@ export default function Galeria({ blok }) {
             fotos={fotos}
             t={t}
             marco
+            espera={3000}
             sizes="(min-width: 1440px) 1360px, (min-width: 768px) 92vw, 100vw"
           />
 

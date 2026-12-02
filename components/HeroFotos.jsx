@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Fotos que se van fundiendo una en otra. Con una sola, queda fija; con
-// varias, cambian solas cada 3.5 s.
+// varias, cambian solas: 3.5 s en la portada, 3 s en las galerías de las
+// páginas internas, que son más chicas y se recorren más rápido.
 //
 // Lo usa la portada a pantalla completa y también la galería de Cervecería
 // y Venues dentro de su marco. Es el mismo motor en los dos casos —misma
@@ -15,19 +16,19 @@ import { useEffect, useRef, useState } from "react";
 // interactuando con ella (el cursor encima, el dedo sobre la foto o el
 // teclado en los puntos) y vuelve a andar al soltarla. Los puntos sirven
 // para saltar a una foto.
-export default function HeroFotos({ fotos, t, sizes = "100vw", marco = false }) {
+export default function HeroFotos({ fotos, t, sizes = "100vw", marco = false, espera = 3500 }) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
   const varias = fotos.length > 1;
   const ancla = useRef(null);
 
   // Cambio automático. Se reinicia cada vez que cambia la foto, así que
-  // después de deslizar o tocar un punto vuelve a esperar 5.5 s completos.
+  // después de deslizar o de tocar un punto vuelve a esperar completo.
   useEffect(() => {
     if (!varias || enUso) return;
-    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), 3500);
+    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), espera);
     return () => clearTimeout(id);
-  }, [actual, varias, enUso, fotos.length]);
+  }, [actual, varias, enUso, fotos.length, espera]);
 
   // Se detiene mientras la portada está "en uso": cursor encima, dedo sobre
   // la foto o foco del teclado dentro. Al salir, sigue sola.

@@ -56,6 +56,23 @@ function Mas({ abierto }) {
   );
 }
 
+// ¿Esta entrada del menú corresponde a la página en la que estamos?
+//
+// Dos reglas, y las dos salieron de problemas reales:
+//
+//   1. La portada (/es, /en) nunca marca una entrada. Si por error alguien
+//      deja en Storyblok un enlace apuntando al inicio —pasó con Cartelera—
+//      esa entrada salía subrayada en la portada como si estuvieras ahí.
+//      Para volver al inicio está el logo; ninguna entrada del menú es
+//      "Inicio", así que no se pierde nada.
+//
+//   2. Una subpágina marca a su sección: estando en /es/cartelera/algo,
+//      Cartelera sigue subrayada.
+function esLaPagina(destino, ruta) {
+  if (!destino || idiomas.some((l) => destino === `/${l}`)) return false;
+  return ruta === destino || ruta.startsWith(`${destino}/`);
+}
+
 // Hotel y Tienda viven fuera del sitio. Se abren en una pestaña aparte para
 // que quien estaba viendo Hércules no pierda su lugar al volver.
 const fuera = (ruta) =>
@@ -66,7 +83,7 @@ const fuera = (ruta) =>
 // siempre en la página y solo se esconde con opacidad, así el teclado puede
 // entrar en él.
 function EntradaEscritorio({ item, ruta }) {
-  const activo = ruta === item.ruta || item.hijos.some((h) => h.ruta === ruta);
+  const activo = esLaPagina(item.ruta, ruta) || item.hijos.some((h) => esLaPagina(h.ruta, ruta));
   const clase = "underline-offset-4 hover:underline aria-[current=page]:underline";
 
   if (!item.hijos.length) {
@@ -124,7 +141,7 @@ function EntradaEscritorio({ item, ruta }) {
                   setCerrado(true);
                   e.currentTarget.blur();
                 }}
-                aria-current={ruta === h.ruta ? "page" : undefined}
+                aria-current={esLaPagina(h.ruta, ruta) ? "page" : undefined}
                 className="subraya block px-4 py-2"
               >
                 {h.nombre}
