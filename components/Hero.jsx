@@ -32,8 +32,10 @@ export default function Hero({ blok }) {
   });
 
   return (
-    // Ocupa la pantalla menos la altura del menú fijo (4rem)
-    <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema">
+    // Ocupa la pantalla menos la altura del menú fijo: 4rem en celular y
+    // 4.5rem de laptop en adelante, que es cuando la barra crece para que
+    // quepa el logo más grande.
+    <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema md:h-[calc(100svh-4.5rem)]">
       <HeroFotos fotos={fotos} t={textos[blok._idioma] || textos.es} />
       {/* Sombra solo detrás del título, lo justo para que se lea. La foto
           queda limpia en sus dos tercios de arriba. */}

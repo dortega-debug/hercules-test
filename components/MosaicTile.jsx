@@ -5,9 +5,13 @@ import Acciones from "./Acciones";
 // Una tarjeta de lugar: logo al centro de la foto y los botones abajo.
 //
 // La foto va casi limpia: solo lleva un degradado suave arriba y abajo, lo
-// mínimo para que el logo y los botones se lean. Al pasar el cursor, la foto
-// se oscurece un poco y aparecen los horarios. En pantallas táctiles, donde
-// no hay cursor, los horarios se ven siempre.
+// mínimo para que el logo y los botones se lean. Todo está a la vista desde
+// el principio —el logo, los horarios, los botones— y al pasar el cursor lo
+// único que pasa es que la foto baja un poco de opacidad.
+//
+// Antes el logo se achicaba y los horarios aparecían al pasar el cursor.
+// Se quitó: el movimiento distraía y, en un mosaico de cuatro, cada tarjeta
+// se encogía por su cuenta.
 export default function MosaicTile({ blok }) {
   const logo = blok.logo?.filename;
   const info = [blok.city, blok.hours, blok.text].filter(Boolean);
@@ -29,7 +33,7 @@ export default function MosaicTile({ blok }) {
               alt=""
               style={estiloFoto(blok.image, blok.image_mobile)}
               loading="lazy"
-              className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] absolute inset-0 h-full w-full object-cover"
+              className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out raton:group-hover/mosaico:opacity-80"
             />
           </picture>
         )}
@@ -39,27 +43,24 @@ export default function MosaicTile({ blok }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-carbon/40 via-carbon/10 to-carbon/55"
         />
-        {/* Velo que solo aparece con el cursor, junto con los horarios */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-carbon/0 transition-colors duration-300 raton:group-hover/mosaico:bg-carbon/45"
-        />
 
         <div className="sobre-foto relative flex h-full flex-col p-4 text-center">
           <div className="flex flex-1 flex-col items-center justify-center">
             {logo ? (
               <>
-                {/* Con horarios: el logo va grande mientras están escondidos
-                    y se achica al pasar el cursor, para dejarles lugar. En
-                    táctil, donde siempre se ven, va del tamaño chico. */}
+                {/* Mismo alto para todos, pase lo que pase con el dibujo de
+                    cada logo: así las cuatro tarjetas del mosaico se ven
+                    parejas. El ancho se ajusta solo y nunca pasa del 72%.
+
+                    El filtro los vuelve blancos de verdad. Los archivos son
+                    color crema (#faf9f6) y sobre una foto se leían como
+                    hueso sucio; brightness(0) los aplana a negro
+                    conservando la transparencia e invert(1) los pasa a
+                    blanco puro. */}
                 <img
                   src={logo}
                   alt=""
-                  className={`h-auto w-auto transition-[max-height] duration-300 ease-out ${
-                    info.length
-                      ? "max-h-28 max-w-[76%] raton:max-h-36 raton:group-hover/mosaico:max-h-28"
-                      : "max-h-36 max-w-[80%]"
-                  }`}
+                  className="h-20 w-auto max-w-[72%] object-contain [filter:brightness(0)_invert(1)] sm:h-24 lg:h-28"
                 />
                 <h3 className="sr-only">{blok.name}</h3>
               </>
@@ -68,8 +69,8 @@ export default function MosaicTile({ blok }) {
             )}
 
             {info.length > 0 && (
-              <div className="grid w-full grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out raton:grid-rows-[0fr] raton:group-hover/mosaico:grid-rows-[1fr] raton:group-focus-within/mosaico:grid-rows-[1fr]">
-                <div className="overflow-hidden">
+              <div className="w-full">
+                <div>
                   <div className="mx-auto max-w-[32ch] pt-3">
                     {blok.city && <p className="etiqueta opacity-90">{blok.city}</p>}
                     {blok.hours && (

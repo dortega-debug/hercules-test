@@ -73,12 +73,22 @@ export default function Cartelera({ blok }) {
           siguiente={t.siguiente}
           // Dos eventos a la vista en todos los tamaños, también en celular:
           // mismo diseño que en laptop, solo que más chico.
-          anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l"
+          //
+          // La última ficha lleva línea a su derecha. Con tres eventos en
+          // una retícula de cuatro, la banda se quedaba abierta del lado
+          // derecho y el último evento parecía flotar.
+          anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l [&>*:last-child]:border-r"
         >
           {fichas}
         </Carril>
         {hayAcciones && (
           <div className="contenedor">
+            {/* La línea que cierra la banda de fichas.
+                Sin botones debajo, los divisores verticales entre eventos
+                terminaban contra la línea de la siguiente sección. Con
+                botones, se morían en el aire a media página. Esta línea les
+                pone piso, y el botón queda debajo de ella. */}
+            <div aria-hidden="true" className="a-rieles border-t border-linea" />
             <Acciones blok={blok} className="mt-8" />
           </div>
         )}

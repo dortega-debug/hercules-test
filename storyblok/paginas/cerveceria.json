@@ -117,69 +117,49 @@
     },
     {
       "_uid": "carrusel-planta",
-      "component": "carousel",
+      "component": "galeria",
+      "anchor": "",
       "title": "La planta",
       "title__i18n__en": "The brewery",
-      "items": [
+      "intro": "",
+      "intro__i18n__en": "",
+      "ratio": "16:9",
+      "images": [
         {
-          "_uid": "slide-planta-0",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/fabrica.jpg",
-            "alt": "",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
           "title": "",
-          "text": ""
+          "filename": "/fotos/fabrica.jpg",
+          "fieldtype": "asset"
         },
         {
-          "_uid": "slide-planta-1",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/lupulo.jpg",
-            "alt": "",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
           "title": "",
-          "text": ""
+          "filename": "/fotos/lupulo.jpg",
+          "fieldtype": "asset"
         },
         {
-          "_uid": "slide-planta-2",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-grifo.jpg",
-            "alt": "",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
           "title": "",
-          "text": ""
+          "filename": "/fotos/cerveza-grifo.jpg",
+          "fieldtype": "asset"
         },
         {
-          "_uid": "slide-planta-3",
-          "component": "slide",
-          "image": {
-            "id": null,
-            "filename": "/fotos/botellas.jpg",
-            "alt": "",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
           "title": "",
-          "text": ""
+          "filename": "/fotos/botellas.jpg",
+          "fieldtype": "asset"
         }
       ]
     },
@@ -299,56 +279,6 @@
       "anchor": "nuestras-cervezas"
     },
     {
-      "_uid": "donde-encontrarnos",
-      "component": "details",
-      "title": "Dónde encontrarnos",
-      "title__i18n__en": "Where to find us",
-      "rows": [
-        {
-          "_uid": "row-donde-aqui",
-          "component": "detail_row",
-          "label": "En la fábrica",
-          "label__i18n__en": "At the mill",
-          "value": "Texto de ejemplo: qué venues sirven cuál cerveza.",
-          "value__i18n__en": "Sample text: which venues pour which beers."
-        },
-        {
-          "_uid": "row-donde-tiendas",
-          "component": "detail_row",
-          "label": "Tiendas y restaurantes",
-          "label__i18n__en": "Shops and restaurants",
-          "value": "Texto de ejemplo: en qué ciudades y qué tipo de lugares.",
-          "value__i18n__en": "Sample text: which cities and what kind of places."
-        },
-        {
-          "_uid": "row-donde-linea",
-          "component": "detail_row",
-          "label": "En línea",
-          "label__i18n__en": "Online",
-          "value": "Texto de ejemplo: envíos desde el Almacén.",
-          "value__i18n__en": "Sample text: shipping from Almacén."
-        },
-        {
-          "_uid": "row-donde-frio",
-          "component": "detail_row",
-          "label": "Cadena de frío",
-          "label__i18n__en": "Cold chain",
-          "value": "Texto de ejemplo: por qué la cerveza viaja y se guarda en frío, y qué pedirle a quien la vende.",
-          "value__i18n__en": "Sample text: why the beer travels and is kept cold, and what to ask for."
-        }
-      ],
-      "link_label": "Ver el Almacén",
-      "link_label__i18n__en": "See Almacén",
-      "link": {
-        "id": "",
-        "url": "/venues#almacen",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/venues#almacen"
-      },
-      "anchor": "donde-encontrarnos"
-    },
-    {
       "_uid": "feature-tours",
       "component": "feature",
       "title": "Tours",
@@ -374,6 +304,153 @@
         "cached_url": "/contacto"
       },
       "anchor": "tours"
+    },
+    {
+      "_uid": "donde-encontrarnos",
+      "component": "logos",
+      "anchor": "donde-encontrarnos",
+      "title": "Dónde encontrarnos",
+      "title__i18n__en": "Where to find us",
+      "text": "En nuestros propios espacios y en las marcas que trabajan con nosotros.",
+      "text__i18n__en": "At our own venues and at the brands that work with us.",
+      "items": [
+        {
+          "_uid": "5cdd2444-2ede-4c8e-bd2b-3162568a5f5b",
+          "component": "logo_item",
+          "name": "Jardín Hércules",
+          "image": {
+            "filename": "/logos/jardin.svg",
+            "alt": "Jardín Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#jardin",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#jardin"
+          }
+        },
+        {
+          "_uid": "dbb0c047-b46a-431b-9121-3a8ca31e2854",
+          "component": "logo_item",
+          "name": "Almacén Hércules",
+          "image": {
+            "filename": "/logos/almacen.svg",
+            "alt": "Almacén Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          }
+        },
+        {
+          "_uid": "ef4371dd-40ee-4d7e-bb6f-9bb8af46d38e",
+          "component": "logo_item",
+          "name": "Taberna Hércules",
+          "image": {
+            "filename": "/logos/taberna.svg",
+            "alt": "Taberna Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#taberna",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#taberna"
+          }
+        },
+        {
+          "_uid": "f01329a7-f285-4686-9dbc-c6504a2c1160",
+          "component": "logo_item",
+          "name": "Lagerbar",
+          "image": {
+            "filename": "/logos/lagerbar.svg",
+            "alt": "Lagerbar"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#lagerbar",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#lagerbar"
+          }
+        },
+        {
+          "_uid": "b9afa028-fd34-4595-a328-f8c797d88cd4",
+          "component": "logo_item",
+          "name": "Tienda de Cerveza Hércules",
+          "image": {
+            "filename": "/logos/tienda-cerveza.svg",
+            "alt": "Tienda de Cerveza Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#tienda-de-cerveza",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#tienda-de-cerveza"
+          }
+        },
+        {
+          "_uid": "54cdc8b4-e6a4-455c-b61d-104824d92556",
+          "component": "logo_item",
+          "name": "Buenavista",
+          "image": {
+            "filename": "/logos/buenavista.svg",
+            "alt": "Buenavista"
+          },
+          "link": {
+            "id": "",
+            "url": "/venues#buenavista",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#buenavista"
+          }
+        },
+        {
+          "_uid": "42c68ccf-15fd-484b-a53a-7b4e8350a727",
+          "component": "logo_item",
+          "name": "Hotel Hércules",
+          "image": {
+            "filename": "/logos/hotel.svg",
+            "alt": "Hotel Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "https://hotelhercules.com/queretaro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://hotelhercules.com/queretaro"
+          }
+        },
+        {
+          "_uid": "300e97fd-9c73-4d7b-aedd-80d27c42af1b",
+          "component": "logo_item",
+          "name": "Compañía Cervecera Hércules",
+          "image": {
+            "filename": "/logos/cerveceria.svg",
+            "alt": "Compañía Cervecera Hércules"
+          },
+          "link": {
+            "id": "",
+            "url": "/cerveceria",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria"
+          }
+        }
+      ],
+      "link_label": "Ver el Almacén",
+      "link": {
+        "id": "",
+        "url": "/venues#almacen",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/venues#almacen"
+      }
     },
     {
       "_uid": "cta-cerveceria",

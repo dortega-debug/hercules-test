@@ -56,7 +56,7 @@ export default async function Newsletter({ blok }) {
               </p>
             </>
           ) : (
-            <CorreoDirecto config={config} t={t} />
+            <CorreoDirecto config={config} lang={lang} t={t} />
           )}
         </div>
       </div>
@@ -75,15 +75,24 @@ function AvisoEnlace({ lang, config, t }) {
   );
 }
 
-// Respaldo mientras no haya servicio de boletín conectado
-function CorreoDirecto({ config, t }) {
+// Respaldo mientras no haya servicio de boletín conectado.
+//
+// Antes, si además faltaba el correo en Storyblok, esto devolvía null y la
+// mitad derecha del bloque quedaba vacía: el título a la izquierda y un
+// hueco al lado. Ahora siempre hay a dónde mandar a la gente — el correo
+// si está capturado, y si no, la página de contacto.
+function CorreoDirecto({ config, lang, t }) {
   const correo = config?.correo;
-  if (!correo) return null;
+  const contacto = config?.contacto?.url || config?.contacto?.cached_url || "/contacto";
+  const href = correo
+    ? `mailto:${correo}?subject=${encodeURIComponent(t.boletinAsunto)}`
+    : `/${lang}${contacto.startsWith("/") ? contacto : `/${contacto}`}`;
+
   return (
     <div>
       <p className="text-sm opacity-80">{t.boletinSinServicio}</p>
-      <a href={`mailto:${correo}?subject=${encodeURIComponent(t.boletinAsunto)}`} className="boton mt-3">
-        {correo}
+      <a href={href} className="boton mt-3 [hyphens:none]">
+        {correo || t.contacto}
       </a>
     </div>
   );

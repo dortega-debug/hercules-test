@@ -79,10 +79,27 @@ function EntradaEscritorio({ item, ruta }) {
     );
   }
 
+  // El panel se abre al pasar el cursor o al llegar con el tabulador, y eso
+  // basta... hasta que alguien hace clic en una subsección. Ahí el enlace se
+  // queda con el foco, "focus-within" sigue siendo verdadero y el panel se
+  // queda colgado sobre la página nueva. Este cerrojo lo baja al hacer clic
+  // y se levanta solo en cuanto el cursor sale de la entrada.
+  const [cerrado, setCerrado] = useState(false);
+  const abrir = () => setCerrado(false);
+
   return (
-    <li className="group/sub relative">
+    <li className="group/sub relative" onMouseLeave={abrir} onMouseEnter={abrir}>
       {item.ruta ? (
-        <Link href={item.ruta} {...fuera(item.ruta)} aria-current={activo ? "page" : undefined} className={clase}>
+        <Link
+          href={item.ruta}
+          {...fuera(item.ruta)}
+          onClick={(e) => {
+            setCerrado(true);
+            e.currentTarget.blur();
+          }}
+          aria-current={activo ? "page" : undefined}
+          className={clase}
+        >
           {item.nombre}
         </Link>
       ) : (
@@ -90,13 +107,23 @@ function EntradaEscritorio({ item, ruta }) {
       )}
 
       {/* Panel: se asoma debajo, pegado a la izquierda de su entrada */}
-      <div className="invisible absolute left-0 top-full z-50 pt-4 opacity-0 transition-opacity duration-200 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
+      <div
+        className={`absolute left-0 top-full z-50 pt-4 transition-opacity duration-200 ${
+          cerrado
+            ? "pointer-events-none invisible opacity-0"
+            : "invisible opacity-0 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100"
+        }`}
+      >
         <ul className="min-w-56 border border-linea bg-crema py-2 shadow-[0_12px_32px_rgb(26_26_24/0.12)]">
           {item.hijos.map((h) => (
             <li key={`${h.nombre}-${h.ruta}`}>
               <Link
                 href={h.ruta || "#"}
                 {...fuera(h.ruta)}
+                onClick={(e) => {
+                  setCerrado(true);
+                  e.currentTarget.blur();
+                }}
                 aria-current={ruta === h.ruta ? "page" : undefined}
                 className="subraya block px-4 py-2"
               >
@@ -217,7 +244,11 @@ export default function Nav({ lang, menu, t }) {
       {/* El logo va centrado de forma absoluta, no como columna: así el menú
           puede ocupar el ancho que necesite sin empujarlo ni partirse en
           sílabas cuando hay muchas secciones. */}
-      <div className="contenedor relative flex h-16 items-center justify-between gap-4">
+      {/* La barra crece de 64 a 72 px en laptop para que el logo quepa más
+          grande sin quedar apretado contra las orillas. 72 px es la medida
+          habitual de una barra fija: suficiente presencia sin comerse la
+          pantalla al hacer scroll. */}
+      <div className="contenedor relative flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <div>
           <nav aria-label="Principal" className="hidden xl:block">
             {/* Sin guiones ni saltos: cada sección va en una sola línea.
@@ -245,7 +276,11 @@ export default function Nav({ lang, menu, t }) {
             if (ruta === `/${lang}`) window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <span className="logo w-10 md:w-11" />
+          {/* De 40/44 px a 44/52. Un logo de barra fija se ve bien entre el
+              60 y el 70% del alto de la barra: a 52 sobre 72 queda en 72%,
+              que es el tope de lo recomendable. Más grande que esto empieza
+              a empujar el menú y a competir con él. */}
+          <span className="logo w-11 md:w-[3.25rem]" />
         </Link>
 
         <div>

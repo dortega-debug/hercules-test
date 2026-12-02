@@ -43,7 +43,23 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
     };
   }, [ventana]);
 
-  if (!cervezas?.length) return null;
+  // Familia sin cervezas todavía.
+  //
+  // Antes esto devolvía null y se llevaba por delante el título, el botón y
+  // la descripción, que viven aquí: en la página quedaba la pleca de color
+  // sola, flotando, como si el sitio estuviera roto. Ahora la familia se
+  // presenta igual y lo único que falta son las latas.
+  if (!cervezas?.length) {
+    if (!cabecera && !bajoCabecera) return null;
+    return (
+      <div className="contenedor">
+        <div className="cabecera">
+          <div className="flex flex-1 flex-wrap items-center justify-between gap-x-8 gap-y-3">{cabecera}</div>
+        </div>
+        {bajoCabecera && <div className="bajo-cabecera">{bajoCabecera}</div>}
+      </div>
+    );
+  }
 
   // Qué datos se enseñan en la vista rápida y en qué orden.
   //
@@ -69,7 +85,7 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
         // Dos en celular, tres en tableta, cuatro en laptop. La lata es
         // vertical: entre más angosta la columna, mejor le queda, y así se
         // comparan varias a la vez, que es para lo que sirve esta retícula.
-        anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l"
+        anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l [&>*:last-child]:border-r"
       >
         {cervezas.map((c) => (
           <article key={c.slug} className="celda-tarjeta flex flex-col">
@@ -123,44 +139,38 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
               <span aria-hidden="true">✕</span>
             </button>
 
-            <div className="grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:divide-x md:divide-linea">
-              <div className="flex items-center justify-center p-8">
-                {ventana.foto && (
-                  <img
-                    src={ventana.foto}
-                    alt={ventana.nombre}
-                    className="max-h-[34vh] w-auto max-w-full object-contain md:max-h-[58vh]"
-                  />
-                )}
-              </div>
-
-              <div className="bg-crema p-6 md:p-8">
+            {/* En laptop: el texto a la izquierda y la lata a la derecha.
+                En celular la lata va arriba, que es como se mira un
+                teléfono: primero la foto, luego la ficha. */}
+            <div className="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:divide-x md:divide-linea">
+              <div className="order-2 flex flex-col justify-center bg-crema px-6 pb-7 pt-2 md:order-1 md:p-10">
                 <p className="etiqueta flex items-center gap-2 text-tenue">
                   <span aria-hidden="true" className="punto-familia" />
                   {ventana.familia}
                 </p>
                 <h3 className="titulo-2 bajo-titulo mt-3">{ventana.nombre}</h3>
 
-                {datos(ventana).length > 0 && (
-                  <dl className="mt-6">
-                    {datos(ventana).map((d) => (
-                      <div
-                        key={d.etiqueta}
-                        className="grid gap-1 border-t border-linea py-3 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-4"
-                      >
-                        <dt className="etiqueta text-tenue">{d.etiqueta}</dt>
-                        <dd>{d.valor}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
+                {/* Estilo, grados y descripción son un mismo listado: cada
+                    dato con su línea arriba. La descripción es el último
+                    renglón, no un bloque aparte colgado al final. */}
+                <dl className="mt-7">
+                  {datos(ventana).map((d) => (
+                    <div
+                      key={d.etiqueta}
+                      className="grid gap-1 border-t border-linea py-3.5 first:border-t-0 first:pt-0 sm:grid-cols-[8rem_1fr] sm:gap-4"
+                    >
+                      <dt className="etiqueta text-tenue">{d.etiqueta}</dt>
+                      <dd>{d.valor}</dd>
+                    </div>
+                  ))}
 
-                {ventana.descripcion && (
-                  <>
-                    <p className="etiqueta mt-6 text-tenue">{t.descripcion}</p>
-                    <p className="mt-1 max-w-[52ch]">{ventana.descripcion}</p>
-                  </>
-                )}
+                  {ventana.descripcion && (
+                    <div className="grid gap-1 border-t border-linea py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-4">
+                      <dt className="etiqueta text-tenue">{t.descripcion}</dt>
+                      <dd className="max-w-[46ch]">{ventana.descripcion}</dd>
+                    </div>
+                  )}
+                </dl>
 
                 {almacen && (
                   <div className="mt-7">
@@ -168,6 +178,16 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
                       {t.comprar}
                     </a>
                   </div>
+                )}
+              </div>
+
+              <div className="order-1 flex items-center justify-center px-8 pb-4 pt-8 md:order-2 md:p-10">
+                {ventana.foto && (
+                  <img
+                    src={ventana.foto}
+                    alt={ventana.nombre}
+                    className="max-h-[32vh] w-auto max-w-full object-contain md:max-h-[52vh]"
+                  />
                 )}
               </div>
             </div>

@@ -110,10 +110,14 @@ export default async function Instagram({ lang, perfil, t }) {
     </>
   );
 
-  // Todavía sin fotos: el título y el botón al perfil
+  // Todavía sin fotos: el título y el botón al perfil.
+  //
+  // Aquí no va el pb-0!: ese sirve cuando hay fotos, porque la pista cierra
+  // contra el pie de página. Con solo un botón, sin aire abajo quedaba
+  // pegado al pie.
   if (!posts.length) {
     return (
-      <section className="seccion pb-0!" lang={lang}>
+      <section className="seccion pb-10 md:pb-14" lang={lang}>
         <div className="contenedor">
           <div className="cabecera">{cabecera}</div>
           {/* El arroba ya va arriba, en la cabecera: aquí el botón dice qué

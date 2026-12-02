@@ -291,7 +291,10 @@ html {
   background-color: var(--color-crema);
   color: var(--color-carbon);
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem; /* que los anclas no queden debajo del menú fijo */
+  /* Que las anclas no queden debajo del menú fijo. Es el alto de la barra
+     (64 px en celular, 72 en laptop) más un respiro, para que el título de
+     la sección no llegue pegado al menú. */
+  scroll-padding-top: 5.5rem;
 }
 
 body {

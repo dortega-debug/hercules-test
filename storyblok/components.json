@@ -1495,5 +1495,122 @@
         "pos": 6
       }
     }
+  },
+  {
+    "name": "logo_item",
+    "display_name": "Logo",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Logo",
+        "description": "De preferencia SVG o PNG con fondo transparente. Se dibuja en un solo color, así que no importa de qué color venga el archivo."
+      },
+      "name": {
+        "type": "text",
+        "display_name": "Nombre",
+        "description": "No se ve; es para quien navega con lector de pantalla y para el globito al pasar el cursor."
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace",
+        "description": "Opcional. Si se pone, el logo se vuelve clicable."
+      }
+    }
+  },
+  {
+    "name": "logos",
+    "display_name": "Muro de logos",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. donde-encontrarnos. Es a donde lleva el menú."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "text": {
+        "type": "textarea",
+        "display_name": "Texto"
+      },
+      "items": {
+        "type": "bloks",
+        "display_name": "Logos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "logo_item"
+        ]
+      },
+      "link_label": {
+        "type": "text",
+        "display_name": "Texto del botón"
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace del botón"
+      }
+    }
+  },
+  {
+    "name": "galeria",
+    "display_name": "Galería",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios. Es a donde lleva el menú."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "intro": {
+        "type": "text",
+        "display_name": "Texto del encabezado"
+      },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos",
+        "description": "Se van fundiendo una en otra cada 3.5 segundos. Con una sola foto, queda fija."
+      },
+      "ratio": {
+        "type": "option",
+        "display_name": "Proporción",
+        "default_value": "16:9",
+        "options": [
+          {
+            "name": "16:9 (panorámica)",
+            "value": "16:9"
+          },
+          {
+            "name": "3:2",
+            "value": "3:2"
+          },
+          {
+            "name": "4:3",
+            "value": "4:3"
+          },
+          {
+            "name": "21:9 (muy ancha)",
+            "value": "21:9"
+          }
+        ]
+      }
+    }
   }
 ]

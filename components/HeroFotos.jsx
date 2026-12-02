@@ -1,14 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Fotos de la portada. Con una sola foto, queda fija. Con varias, cambian
-// solas cada 3.5 s con un fundido.
+// Fotos que se van fundiendo una en otra. Con una sola, queda fija; con
+// varias, cambian solas cada 3.5 s.
+//
+// Lo usa la portada a pantalla completa y también la galería de Cervecería
+// y Venues dentro de su marco. Es el mismo motor en los dos casos —misma
+// duración, mismo fundido, mismos puntos— y eso es a propósito: si algún
+// día cambia el ritmo, cambia en todo el sitio de una sola vez. Lo único
+// que cambia entre uno y otro es dónde caen los puntos y qué tan grande se
+// le pide la foto al servidor.
 //
 // No hay botón de pausa: la portada se detiene sola mientras alguien está
 // interactuando con ella (el cursor encima, el dedo sobre la foto o el
 // teclado en los puntos) y vuelve a andar al soltarla. Los puntos sirven
 // para saltar a una foto.
-export default function HeroFotos({ fotos, t }) {
+export default function HeroFotos({ fotos, t, sizes = "100vw", marco = false }) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
   const varias = fotos.length > 1;
@@ -77,11 +84,11 @@ export default function HeroFotos({ fotos, t }) {
       <span ref={ancla} hidden />
       {fotos.map((f, k) => (
         <picture key={f.src} className="contents">
-          {f.srcSetMovil && <source media="(max-width: 767px)" srcSet={f.srcSetMovil} sizes="100vw" />}
+          {f.srcSetMovil && <source media="(max-width: 767px)" srcSet={f.srcSetMovil} sizes={sizes} />}
           <img
             src={f.src}
             srcSet={f.srcSet}
-            sizes="100vw"
+            sizes={sizes}
             alt={k === actual ? f.alt : ""}
             aria-hidden={k !== actual}
             fetchPriority={k === 0 ? "high" : "low"}
@@ -95,9 +102,11 @@ export default function HeroFotos({ fotos, t }) {
       ))}
 
       {varias && (
-        <div className="absolute inset-x-0 bottom-5 z-10 md:bottom-8">
+        <div className={`absolute inset-x-0 z-10 ${marco ? "bottom-3 md:bottom-4" : "bottom-5 md:bottom-8"}`}>
           {/* Puntos: discretos, sin barra de progreso ni botón de pausa */}
-          <div className="contenedor flex items-center justify-end gap-2">
+          <div
+            className={`flex items-center justify-end gap-2 ${marco ? "px-3 md:px-4" : "contenedor"}`}
+          >
             {fotos.map((f, k) => (
               <button
                 key={f.src}

@@ -16,7 +16,8 @@
     "prueba:menu": "node scripts/menu.prueba.mjs",
     "diagnostico": "node --env-file=.env.local scripts/diagnostico.mjs",
     "enlaces": "node scripts/enlaces.mjs",
-    "prueba": "npm run prueba:fotos && npm run prueba:menu && npm run enlaces"
+    "prueba": "npm run prueba:fotos && npm run prueba:menu && npm run enlaces",
+    "robustez": "node scripts/robustez.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",

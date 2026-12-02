@@ -26,6 +26,63 @@
       "images": []
     },
     {
+      "_uid": "galeria-venues-0001",
+      "component": "galeria",
+      "anchor": "",
+      "title": "Los espacios",
+      "title__i18n__en": "The spaces",
+      "intro": "Ocho lugares dentro de la misma fábrica.",
+      "intro__i18n__en": "Eight places inside the same factory.",
+      "ratio": "16:9",
+      "images": [
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/jardin-noche.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/almacen.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/fabrica.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/cerveza-grifo.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/botellas.jpg",
+          "fieldtype": "asset"
+        }
+      ]
+    },
+    {
       "_uid": "venue-jardin",
       "component": "venue_section",
       "anchor": "jardin",
