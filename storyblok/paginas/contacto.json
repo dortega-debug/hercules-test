@@ -155,10 +155,10 @@
           "link_label__i18n__en": "See the hotel",
           "link": {
             "id": "",
-            "url": "/hotel",
+            "url": "https://hotelhercules.com/queretaro",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/hotel"
+            "cached_url": "https://hotelhercules.com/queretaro"
           }
         },
         {
@@ -211,10 +211,10 @@
           "link_label__i18n__en": "See the tours",
           "link": {
             "id": "",
-            "url": "/tours",
+            "url": "/cerveceria#tours",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/tours"
+            "cached_url": "/cerveceria#tours"
           }
         }
       ]

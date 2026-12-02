@@ -61,7 +61,7 @@ export default function VenueSection({ blok }) {
             {blok.logo?.filename && (
               <img src={blok.logo.filename} alt="" className="mb-4 h-auto w-auto max-h-16 max-w-[12rem]" />
             )}
-            {blok.text && <p className="max-w-[56ch]">{blok.text}</p>}
+            {blok.text && <p className="max-w-[56ch] whitespace-pre-line">{blok.text}</p>}
 
             {filas.length > 0 && (
               <dl className="mt-6">

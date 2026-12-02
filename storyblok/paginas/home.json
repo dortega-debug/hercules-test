@@ -173,19 +173,19 @@
           "button_label__i18n__en": "Menu",
           "button_link": {
             "id": "",
-            "url": "/jardin#menu",
+            "url": "/venues#jardin",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/jardin#menu"
+            "cached_url": "/venues#jardin"
           },
           "link_label": "Conocer más",
           "link_label__i18n__en": "Learn more",
           "link": {
             "id": "",
-            "url": "/jardin",
+            "url": "/venues#jardin",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/jardin"
+            "cached_url": "/venues#jardin"
           },
           "city": "QRO",
           "city__i18n__en": "QRO",
@@ -221,19 +221,19 @@
           "button_label__i18n__en": "Book now",
           "button_link": {
             "id": "",
-            "url": "/hotel#reservar",
+            "url": "https://hotelhercules.com/queretaro",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/hotel#reservar"
+            "cached_url": "https://hotelhercules.com/queretaro"
           },
           "link_label": "Conocer más",
           "link_label__i18n__en": "Learn more",
           "link": {
             "id": "",
-            "url": "/hotel",
+            "url": "https://hotelhercules.com/queretaro",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/hotel"
+            "cached_url": "https://hotelhercules.com/queretaro"
           },
           "city": "QRO",
           "city__i18n__en": "QRO",
@@ -269,19 +269,19 @@
           "button_label__i18n__en": "Shop now",
           "button_link": {
             "id": "",
-            "url": "/almacen",
+            "url": "/venues#almacen",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/almacen"
+            "cached_url": "/venues#almacen"
           },
           "link_label": "Conocer más",
           "link_label__i18n__en": "Learn more",
           "link": {
             "id": "",
-            "url": "/almacen",
+            "url": "/venues#almacen",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/almacen"
+            "cached_url": "/venues#almacen"
           },
           "city": "QRO",
           "city__i18n__en": "QRO",
@@ -321,10 +321,10 @@
       "button_label__i18n__en": "Historic tour",
       "button_link": {
         "id": "",
-        "url": "/tours#historico",
+        "url": "/historia",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/tours#historico"
+        "cached_url": "/historia"
       }
     },
     {

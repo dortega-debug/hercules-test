@@ -8,6 +8,9 @@ import Acciones from "./Acciones";
 // adentro, así nunca queda un enlace apuntando a una familia que ya no
 // existe. Cada enlace lleva a su sección dentro de la misma página.
 export default function Familias({ blok }) {
+  // El menú puede llevar directo a esta sección: /pagina#ancla.
+  // Si está vacía, no se pone id y no pasa nada.
+  const ancla = blok.anchor?.trim() || undefined;
   const lang = blok._idioma || "es";
   const familias = (blok.items || []).filter(Boolean);
   if (!familias.length) return null;
@@ -22,7 +25,7 @@ export default function Familias({ blok }) {
 
   return (
     <div {...storyblokEditable(blok)}>
-      <section className="seccion">
+      <section id={ancla} className="seccion">
         <div className="contenedor">
           {(blok.title || blok.intro) && (
             <div className="cabecera">

@@ -1,5 +1,39 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { enlace } from "@/lib/utilidades";
+
+// Los íconos oficiales de cada red.
+//
+// No vienen dibujados en el código: las marcas de Instagram y Facebook son
+// suyas, y además cada quien publica su archivo oficial y lo cambia cada
+// tanto. En cuanto se guarden en public/redes/instagram.svg y
+// public/redes/facebook.svg, los botones los usan solos. Mientras no estén,
+// el botón enseña las siglas, que se ve igual de ordenado.
+//
+// El archivo se pinta con "mask", no como imagen: así toma el color del pie
+// de página y cambia al pasar el cursor, como cualquier otro botón.
+const ICONOS = Object.fromEntries(
+  [
+    ["Instagram", "/redes/instagram.svg"],
+    ["Facebook", "/redes/facebook.svg"],
+    ["TikTok", "/redes/tiktok.svg"],
+  ].filter(([, ruta]) => {
+    try {
+      return fs.existsSync(path.join(process.cwd(), "public", ruta));
+    } catch {
+      return false;
+    }
+  }),
+);
+
+// El arroba sale de la propia dirección de Instagram, para que no haya que
+// escribirlo en dos lados: instagram.com/cchercules -> @cchercules
+function arrobaDe(url) {
+  if (!url) return null;
+  const m = String(url).match(/instagram\.com\/+([^/?#]+)/i);
+  return m?.[1] ? `@${m[1]}` : null;
+}
 
 // Pie de página en negativo: fondo oscuro y texto claro. Toma todo de
 // "Configuración del sitio" en Storyblok; lo que esté vacío no se muestra.
@@ -17,10 +51,12 @@ export default function Footer({ lang, config, t }) {
 
   // Instagram primero: es la red donde vive la marca
   const redes = [
-    { nombre: "Instagram", url: config.instagram },
-    { nombre: "Facebook", url: config.facebook },
-    { nombre: "TikTok", url: config.tiktok },
+    { nombre: "Instagram", corto: "IG", url: config.instagram },
+    { nombre: "Facebook", corto: "FB", url: config.facebook },
+    { nombre: "TikTok", corto: "TT", url: config.tiktok },
   ].filter((r) => r.url);
+
+  const arroba = arrobaDe(config.instagram);
 
   const ayuda = [
     { texto: t.contacto, href: ruta(config.contacto, "/contacto") },
@@ -34,16 +70,18 @@ export default function Footer({ lang, config, t }) {
 
   return (
     <footer className="border-t border-carbon bg-carbon text-crema">
-      {/* Logo centrado */}
-      <div className="contenedor flex flex-col items-center gap-3 py-12 text-center md:py-14">
+      {/* Logo centrado.
+          Sin el nombre escrito debajo —el logo ya lo dice— y sin la línea
+          que lo separaba de las columnas: el pie se lee como un solo
+          bloque y queda bastante más compacto. */}
+      <div className="contenedor flex flex-col items-center py-8 text-center md:py-10">
         <Link href={`/${lang}`} aria-label={t.inicio}>
-          <span className="logo w-20" />
+          <span className="logo w-16 md:w-[4.5rem]" />
         </Link>
-        <p className="text-crema/70">Compañía Cervecera Hércules</p>
       </div>
 
-      <div className="border-t border-crema/20">
-        <div className="contenedor grid gap-10 py-12 sm:grid-cols-2 md:py-14 lg:grid-cols-3">
+      <div>
+        <div className="contenedor grid gap-8 pb-10 sm:grid-cols-2 md:gap-10 md:pb-12 lg:grid-cols-3">
           <div>
             <h2 className="etiqueta">{t.ayuda}</h2>
             <ul className="mt-3 space-y-1.5">
@@ -97,13 +135,46 @@ export default function Footer({ lang, config, t }) {
             {redes.length > 0 && (
               <>
                 <h2 className={`etiqueta ${hayContacto ? "mt-8" : ""}`}>{t.siguenos}</h2>
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-3 flex items-center gap-2">
                   {redes.map((r) => (
                     <li key={r.nombre}>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="enlace">{r.nombre}</a>
+                      <a
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${r.nombre}${arroba ? ` ${arroba}` : ""}`}
+                        title={r.nombre}
+                        className="boton-red"
+                      >
+                        {ICONOS[r.nombre] ? (
+                          <span
+                            aria-hidden="true"
+                            className="size-5"
+                            style={{
+                              backgroundColor: "currentColor",
+                              WebkitMask: `url(${ICONOS[r.nombre]}) center / contain no-repeat`,
+                              mask: `url(${ICONOS[r.nombre]}) center / contain no-repeat`,
+                            }}
+                          />
+                        ) : (
+                          <span aria-hidden="true" className="etiqueta text-[0.6875rem] leading-none">
+                            {r.corto}
+                          </span>
+                        )}
+                      </a>
                     </li>
                   ))}
                 </ul>
+                {arroba && (
+                  <a
+                    href={redes[0].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="enlace mt-3 inline-block"
+                  >
+                    {arroba}
+                  </a>
+                )}
               </>
             )}
           </div>
@@ -111,7 +182,7 @@ export default function Footer({ lang, config, t }) {
       </div>
 
       <div className="border-t border-crema/20">
-        <div className="contenedor py-5 text-sm text-crema/60">
+        <div className="contenedor py-4 text-sm text-crema/60">
           © {new Date().getFullYear()} Compañía Cervecera Hércules
         </div>
       </div>

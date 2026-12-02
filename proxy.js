@@ -27,6 +27,13 @@ export function proxy(request) {
 }
 
 export const config = {
-  // Todo menos archivos internos de Next.js y archivos con extensión (fotos, logo...)
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Todo menos:
+  //   _next    — los archivos internos de Next.js
+  //   api      — las rutas de servidor (el boletín, el aviso de Storyblok).
+  //              Sin esta exclusión se les pegaba el idioma por delante
+  //              (/api/newsletter se iba a /es/api/newsletter) y dejaban de
+  //              funcionar: el formulario no mandaba nada y el webhook de
+  //              Storyblok nunca refrescaba el sitio.
+  //   los archivos con extensión (fotos, logo, robots.txt, sitemap.xml...)
+  matcher: ["/((?!_next|api|.*\\..*).*)"],
 };

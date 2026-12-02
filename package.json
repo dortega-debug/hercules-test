@@ -13,7 +13,10 @@
     "seed:pagina": "node --env-file=.env.local scripts/seed-storyblok.mjs",
     "menu": "node --env-file=.env.local scripts/menu-storyblok.mjs",
     "prueba:fotos": "node scripts/fotos.prueba.mjs",
-    "prueba:menu": "node scripts/menu.prueba.mjs"
+    "prueba:menu": "node scripts/menu.prueba.mjs",
+    "diagnostico": "node --env-file=.env.local scripts/diagnostico.mjs",
+    "enlaces": "node scripts/enlaces.mjs",
+    "prueba": "npm run prueba:fotos && npm run prueba:menu && npm run enlaces"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",
@@ -24,5 +27,8 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "tailwindcss": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

@@ -6,11 +6,14 @@ import Acciones from "./Acciones";
 // "centrado": encabezado igual que el de Venues (título, línea) y el texto
 //             debajo, con botones al final
 export default function TextBlock({ blok }) {
+  // El menú puede llevar directo a esta sección: /pagina#ancla.
+  // Si está vacía, no se pone id y no pasa nada.
+  const ancla = blok.anchor?.trim() || undefined;
   // Todos los estilos van entre líneas finas (arriba y abajo) para que el
   // texto quede dentro de un bloque y no "flotando" en la página.
   if (blok.style === "centrado") {
     return (
-      <section {...storyblokEditable(blok)} className="seccion">
+      <section {...storyblokEditable(blok)} id={ancla} className="seccion">
         <div className="contenedor">
           {/* Mismo encabezado que Venues: título a la izquierda y línea debajo */}
           {blok.title && (
@@ -33,7 +36,7 @@ export default function TextBlock({ blok }) {
 
   if (blok.style === "destacado") {
     return (
-      <section {...storyblokEditable(blok)} className="seccion">
+      <section {...storyblokEditable(blok)} id={ancla} className="seccion">
         <div className="contenedor">
           <div className="texto-lead max-w-[32ch] [&_p+p]:mt-4">
             {blok.body && <StoryblokServerRichText document={blok.body} />}
@@ -44,7 +47,7 @@ export default function TextBlock({ blok }) {
   }
 
   return (
-    <section {...storyblokEditable(blok)} className="seccion">
+    <section {...storyblokEditable(blok)} id={ancla} className="seccion">
       <div className="contenedor">
         {blok.title && (
           <div className="cabecera">

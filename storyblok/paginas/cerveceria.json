@@ -112,7 +112,8 @@
             ]
           }
         ]
-      }
+      },
+      "anchor": "quienes-somos"
     },
     {
       "_uid": "carrusel-planta",
@@ -193,10 +194,10 @@
       "button_label__i18n__en": "See every beer",
       "button_link": {
         "id": "",
-        "url": "/cervezas",
+        "url": "/cerveceria",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/cervezas"
+        "cached_url": "/cerveceria"
       },
       "items": [
         {
@@ -206,15 +207,6 @@
           "anchor": "linea",
           "name": "Estilos de línea",
           "name__i18n__en": "Estilos de línea",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-grifo.jpg",
-            "alt": "Estilos de línea",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
           "text": "Texto de ejemplo: las que están siempre. Qué define a esta familia y por qué son la base de la casa.",
           "text__i18n__en": "Sample text: the ones always on tap, and what defines this family.",
           "link_label": "Ver en Almacén",
@@ -234,15 +226,6 @@
           "anchor": "temporada",
           "name": "Estilos de temporada",
           "name__i18n__en": "Estilos de temporada",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-espuma.jpg",
-            "alt": "Estilos de temporada",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
           "text": "Texto de ejemplo: las que van y vienen con el año. Cada cuándo cambian y cómo enterarse.",
           "text__i18n__en": "Sample text: the ones that come and go with the seasons.",
           "link_label": "Ver en Almacén",
@@ -262,15 +245,6 @@
           "anchor": "lager",
           "name": "Lager Apparatus",
           "name__i18n__en": "Lager Apparatus",
-          "image": {
-            "id": null,
-            "filename": "/fotos/almacen.jpg",
-            "alt": "Lager Apparatus",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
           "text": "Texto de ejemplo: qué es el Lager Apparatus, qué proceso usa y qué buscan en estas cervezas.",
           "text__i18n__en": "Sample text: what the Lager Apparatus is and the process behind it.",
           "link_label": "Ver en Almacén",
@@ -290,15 +264,6 @@
           "anchor": "hefe",
           "name": "Hefe-Techniques",
           "name__i18n__en": "Hefe-Techniques",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-vaso.jpg",
-            "alt": "Hefe-Techniques",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
           "text": "Texto de ejemplo: el trabajo con levaduras. Qué se experimenta aquí y qué sale de esa búsqueda.",
           "text__i18n__en": "Sample text: the work with yeast and what comes out of it.",
           "link_label": "Ver en Almacén",
@@ -318,15 +283,6 @@
           "anchor": "salvajes",
           "name": "Cervezas salvajes",
           "name__i18n__en": "Cervezas salvajes",
-          "image": {
-            "id": null,
-            "filename": "/fotos/muro.jpg",
-            "alt": "Cervezas salvajes",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
           "text": "Texto de ejemplo: fermentación espontánea, barrica y tiempo. Qué esperar de una cerveza salvaje.",
           "text__i18n__en": "Sample text: spontaneous fermentation, barrels and time.",
           "link_label": "Ver en Almacén",
@@ -339,7 +295,8 @@
             "cached_url": "/venues#almacen"
           }
         }
-      ]
+      ],
+      "anchor": "nuestras-cervezas"
     },
     {
       "_uid": "donde-encontrarnos",
@@ -388,7 +345,8 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "/venues#almacen"
-      }
+      },
+      "anchor": "donde-encontrarnos"
     },
     {
       "_uid": "feature-tours",
@@ -410,11 +368,12 @@
       "button_label__i18n__en": "See the tours",
       "button_link": {
         "id": "",
-        "url": "/tours",
+        "url": "/contacto",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/tours"
-      }
+        "cached_url": "/contacto"
+      },
+      "anchor": "tours"
     },
     {
       "_uid": "cta-cerveceria",

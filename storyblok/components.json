@@ -252,6 +252,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "image": {
         "type": "asset",
         "pos": 0,
@@ -336,6 +342,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "style": {
         "type": "option",
         "pos": 0,
@@ -498,6 +510,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "title": {
         "type": "text",
         "pos": 0,
@@ -726,26 +744,10 @@
         "pos": 4,
         "display_name": "% alcohol (solo el número, ej. 5.5)"
       },
-      "ibu": {
-        "type": "text",
-        "pos": 5,
-        "display_name": "IBU"
-      },
-      "srm": {
-        "type": "text",
-        "pos": 6,
-        "display_name": "SRM (color, del 1 al 40)"
-      },
       "notes": {
         "type": "richtext",
         "pos": 7,
         "display_name": "Notas de cata e historia (página de la cerveza)",
-        "translatable": true
-      },
-      "pairing": {
-        "type": "textarea",
-        "pos": 8,
-        "display_name": "Marida con",
         "translatable": true
       },
       "line": {
@@ -1160,6 +1162,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "title": {
         "type": "text",
         "pos": 0,
@@ -1265,6 +1273,13 @@
         "filetypes": [
           "images"
         ]
+      },
+      "day": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Día",
+        "translatable": true,
+        "description": "Para lo que se repite cada semana: Lunes, Martes… Si lo llenas, se usa en vez de la fecha."
       }
     }
   },
@@ -1410,27 +1425,12 @@
         "translatable": true,
         "description": "Solo si quieres llamarla distinto"
       },
-      "image": {
-        "type": "asset",
-        "pos": 3,
-        "display_name": "Foto",
-        "filetypes": [
-          "images"
-        ]
-      },
-      "image_mobile": {
-        "type": "asset",
-        "pos": 4,
-        "display_name": "Foto para celular",
-        "filetypes": [
-          "images"
-        ]
-      },
       "text": {
         "type": "textarea",
         "pos": 5,
         "display_name": "Texto",
-        "translatable": true
+        "translatable": true,
+        "description": "Un párrafo sobre la familia. Va debajo del título."
       },
       "link_label": {
         "type": "text",
@@ -1451,6 +1451,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "title": {
         "type": "text",
         "pos": 0,

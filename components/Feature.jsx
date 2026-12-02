@@ -11,19 +11,26 @@ import Revelar from "./Revelar";
 //   - en celular, al pasar con el dedo por la mitad de la pantalla
 // Sin logo, la tarjeta muestra todo desde el inicio.
 export default function Feature({ blok }) {
+  // El menú puede llevar directo a esta sección: /pagina#ancla.
+  // Si está vacía, no se pone id y no pasa nada.
+  const ancla = blok.anchor?.trim() || undefined;
   const derecha = blok.image_side === "derecha";
   const logo = blok.logo?.filename;
 
   const cuerpo = (
     <>
-      {blok.text && <p className={`texto-apoyo max-w-[40ch] pt-3 text-tenue ${logo ? "mx-auto" : ""}`}>{blok.text}</p>}
+      {blok.text && (
+        <p className={`texto-apoyo max-w-[46ch] whitespace-pre-line pt-3 text-tenue ${logo ? "mx-auto" : ""}`}>
+          {blok.text}
+        </p>
+      )}
       <Acciones blok={blok} className="pb-1 pt-6" alineacion={logo ? "sm:justify-center" : ""} />
     </>
   );
 
   return (
     // Foto y texto dentro de un mismo marco de línea fina
-    <section {...storyblokEditable(blok)} className="seccion">
+    <section {...storyblokEditable(blok)} id={ancla} className="seccion">
       <div className="contenedor">
       <div className="a-rieles grid md:grid-cols-12">
         <div

@@ -31,11 +31,13 @@ function SelectorIdioma({ ruta, lang, t }) {
 // Las tres rayitas del menú; al abrir se convierten en una X
 function Rayitas({ abierto }) {
   const linea = "absolute left-0 h-[1.5px] w-full bg-current transition-all duration-300";
-  // Dos rayas, no tres: al abrir se cruzan y forman la X.
+  // Tres rayas. Al abrir, la de en medio se desvanece y las otras dos se
+  // cruzan para formar la X.
   return (
-    <span aria-hidden="true" className="pointer-events-none relative block h-[11px] w-6">
-      <span className={`${linea} top-0 ${abierto ? "translate-y-[5px] rotate-45" : ""}`} />
-      <span className={`${linea} top-[10px] ${abierto ? "-translate-y-[5px] -rotate-45" : ""}`} />
+    <span aria-hidden="true" className="pointer-events-none relative block h-[15px] w-6">
+      <span className={`${linea} top-0 ${abierto ? "translate-y-[7px] rotate-45" : ""}`} />
+      <span className={`${linea} top-[7px] ${abierto ? "scale-x-0 opacity-0" : ""}`} />
+      <span className={`${linea} top-[14px] ${abierto ? "-translate-y-[7px] -rotate-45" : ""}`} />
     </span>
   );
 }
@@ -54,6 +56,11 @@ function Mas({ abierto }) {
   );
 }
 
+// Hotel y Tienda viven fuera del sitio. Se abren en una pestaña aparte para
+// que quien estaba viendo Hércules no pierda su lugar al volver.
+const fuera = (ruta) =>
+  ruta?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
 // Una entrada del menú de laptop. Si trae subsecciones, se despliegan al
 // pasar el cursor y también al llegar con el tabulador: el panel existe
 // siempre en la página y solo se esconde con opacidad, así el teclado puede
@@ -65,7 +72,7 @@ function EntradaEscritorio({ item, ruta }) {
   if (!item.hijos.length) {
     return (
       <li>
-        <Link href={item.ruta || "#"} aria-current={activo ? "page" : undefined} className={clase}>
+        <Link href={item.ruta || "#"} {...fuera(item.ruta)} aria-current={activo ? "page" : undefined} className={clase}>
           {item.nombre}
         </Link>
       </li>
@@ -75,7 +82,7 @@ function EntradaEscritorio({ item, ruta }) {
   return (
     <li className="group/sub relative">
       {item.ruta ? (
-        <Link href={item.ruta} aria-current={activo ? "page" : undefined} className={clase}>
+        <Link href={item.ruta} {...fuera(item.ruta)} aria-current={activo ? "page" : undefined} className={clase}>
           {item.nombre}
         </Link>
       ) : (
@@ -89,8 +96,9 @@ function EntradaEscritorio({ item, ruta }) {
             <li key={`${h.nombre}-${h.ruta}`}>
               <Link
                 href={h.ruta || "#"}
+                {...fuera(h.ruta)}
                 aria-current={ruta === h.ruta ? "page" : undefined}
-                className="block px-4 py-2 hover:bg-arena aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                className="subraya block px-4 py-2"
               >
                 {h.nombre}
               </Link>
@@ -115,7 +123,7 @@ function EntradaCelular({ item, ruta, cerrar }) {
   if (!item.hijos.length) {
     return (
       <li className="border-b border-linea last:border-b-0">
-        <Link href={item.ruta || "#"} onClick={cerrar} className={`titulo-3 block py-4 ${margen}`}>
+        <Link href={item.ruta || "#"} {...fuera(item.ruta)} onClick={cerrar} className={`titulo-3 block py-4 ${margen}`}>
           {item.nombre}
         </Link>
       </li>
@@ -126,7 +134,7 @@ function EntradaCelular({ item, ruta, cerrar }) {
     <li className="border-b border-linea last:border-b-0">
       <div className={`flex items-center justify-between gap-4 ${margen}`}>
         {item.ruta ? (
-          <Link href={item.ruta} onClick={cerrar} className="titulo-3 flex-1 py-4">
+          <Link href={item.ruta} {...fuera(item.ruta)} onClick={cerrar} className="titulo-3 flex-1 py-4">
             {item.nombre}
           </Link>
         ) : (
@@ -167,8 +175,9 @@ function EntradaCelular({ item, ruta, cerrar }) {
                     página, así que el panel se cierra a mano al tocarlos. */}
                 <Link
                   href={h.ruta || "#"}
+                  {...fuera(h.ruta)}
                   onClick={cerrar}
-                  className="etiqueta block py-3 pl-4 text-tenue"
+                  className="subraya etiqueta block py-3 pl-4 text-tenue"
                 >
                   {h.nombre}
                 </Link>

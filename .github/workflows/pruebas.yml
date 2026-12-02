@@ -1,0 +1,39 @@
+# Revisión automática en cada push.
+#
+# Corre lo mismo que se correría a mano antes de subir algo: las pruebas y
+# el build. Si algo truena, GitHub lo marca en rojo en el pull request y
+# Vercel no alcanza a publicar un sitio roto.
+#
+# No necesita ninguna llave de Storyblok: sin token el proyecto arma el
+# sitio con el contenido de storyblok/paginas, que es justo lo que conviene
+# aquí — se revisa el código, no el contenido.
+
+name: Pruebas
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      # Fotos que se conservan, menú que no tumba el sitio, y que ningún
+      # botón lleve a una página que no existe
+      - name: Pruebas
+        run: npm run prueba
+
+      - name: Build
+        run: npm run build

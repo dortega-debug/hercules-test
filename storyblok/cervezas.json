@@ -12,7 +12,7 @@
       "description": "Saison silvestre con notas terrosas y frutales.",
       "description__i18n__en": "Wild saison with earthy, fruity notes.",
       "abv": "5",
-      "ibu": "",
+      "ibu": "8",
       "srm": "",
       "notes": {
         "type": "doc",
@@ -69,8 +69,8 @@
       "style__i18n__en": "Style to be confirmed",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
+      "abv": "5.4",
+      "ibu": "15",
       "srm": "",
       "notes": {
         "type": "doc",
@@ -127,8 +127,8 @@
       "style__i18n__en": "IPA",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
+      "abv": "6.8",
+      "ibu": "55",
       "srm": "",
       "notes": {
         "type": "doc",
@@ -185,8 +185,8 @@
       "style__i18n__en": "Vienna Lager",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
+      "abv": "4.8",
+      "ibu": "20",
       "srm": "",
       "notes": {
         "type": "doc",

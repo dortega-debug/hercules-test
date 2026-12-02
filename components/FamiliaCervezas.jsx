@@ -2,24 +2,29 @@ import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { cargarCervezas } from "@/lib/cervezas";
 import { anclaFamilia, colorFamilia, nombreFamilia } from "@/lib/familias";
-import { enlace, estiloFoto, foto, srcSet, srcSetMovil } from "@/lib/utilidades";
+import { enlace, foto } from "@/lib/utilidades";
 import CervezasFamilia from "./CervezasFamilia";
 
 const textos = {
   es: {
-    alc: "alc. vol.", amargor: "Amargor", color: "Color", estilo: "Estilo",
-    maridaje: "Marida con", vistaRapida: "Vista rápida", comprar: "Comprar en Almacén",
-    cerrar: "Cerrar", ficha: "Ver ficha completa", cuantas: (n) => `${n} cerveza${n === 1 ? "" : "s"}`,
+    estilo: "Estilo", descripcion: "Descripción", vistaRapida: "Vista rápida",
+    comprar: "Comprar", cerrar: "Cerrar", verMas: "Ver más",
+    anterior: "Anterior", siguiente: "Siguiente",
   },
   en: {
-    alc: "ABV", amargor: "Bitterness", color: "Colour", estilo: "Style",
-    maridaje: "Pairs with", vistaRapida: "Quick view", comprar: "Buy at Almacén",
-    cerrar: "Close", ficha: "Full details", cuantas: (n) => `${n} beer${n === 1 ? "" : "s"}`,
+    estilo: "Style", descripcion: "Description", vistaRapida: "Quick view",
+    comprar: "Buy", cerrar: "Close", verMas: "See more",
+    anterior: "Previous", siguiente: "Next",
   },
 };
 
-// Una familia de cervezas: pleca de color, foto a un lado y, al otro, el
-// texto de la familia con sus cervezas en acordeón.
+// Una familia de cervezas: pleca de color, el nombre de la familia con su
+// texto, y las cervezas en un carrusel.
+//
+// De cada cerveza se enseña lo justo para elegir: la lata, el nombre, el
+// estilo y los grados. La descripción completa vive en la vista rápida.
+// Nada más — si algún día hace falta otro dato, se agrega al bloque
+// "cerveza" en Storyblok y se añade aquí.
 //
 // Las cervezas no se escriben aquí: se toman solas de la carpeta Cervezas
 // según el campo "línea" de cada una. Marketing da de alta la cerveza una
@@ -38,20 +43,32 @@ export default async function FamiliaCervezas({ blok }) {
     nombre: c.name,
     estilo: c.style,
     abv: c.abv,
-    ibu: c.ibu,
     descripcion: c.description,
-    maridaje: c.pairing,
     foto: c.image?.filename ? foto(c.image, 900) : null,
     familia: titulo,
-    href: `/${lang}/cervezas/${slug}`,
   }));
 
   const almacen = enlace(blok.link, lang);
-  const conFoto = Boolean(blok.image?.filename);
 
-  // "cuantas" es una función y se queda aquí: al componente de cliente solo
-  // le pueden llegar textos, no funciones.
-  const { cuantas, ...textosCliente } = t;
+  // El encabezado y la descripción se le pasan al carrusel para que las
+  // flechas caigan en el mismo renglón que el título, bajo la misma línea.
+  // Antes abrían una banda propia encima de las tarjetas, con un contador
+  // de cervezas al lado que no le servía a nadie.
+  const cabecera = (
+    <>
+      <h2 className="titulo-2">{titulo}</h2>
+      {blok.link_label && almacen && (
+        <Link href={almacen} className="boton-secundario">
+          {blok.link_label}
+        </Link>
+      )}
+    </>
+  );
+
+  // El margen de arriba lo pone la retícula del carrusel, no el párrafo
+  const descripcion = blok.text ? (
+    <p className="max-w-[68ch] whitespace-pre-line">{blok.text}</p>
+  ) : null;
 
   return (
     <section
@@ -63,55 +80,13 @@ export default async function FamiliaCervezas({ blok }) {
       {/* La pleca: la barra de color que encabeza la familia */}
       <div aria-hidden="true" className="pleca" />
 
-      <div className="contenedor pt-5 md:pt-8">
-        <div className="cabecera">
-          <h2 className="titulo-2">{titulo}</h2>
-          {blok.link_label && almacen && (
-            <Link href={almacen} className="boton-secundario">
-              {blok.link_label}
-            </Link>
-          )}
-        </div>
-
-        {/* Arriba, la familia: foto a un lado y su texto al otro. */}
-        {(conFoto || blok.text) && (
-          <div className={`bajo-cabecera grid gap-6 md:gap-10 ${conFoto && blok.text ? "md:grid-cols-2" : ""}`}>
-            {conFoto && (
-              <div>
-                <picture className="contents">
-                  {blok.image_mobile?.filename && (
-                    <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
-                  )}
-                  <img
-                    src={foto(blok.image, 1100)}
-                    srcSet={srcSet(blok.image, [600, 1000, 1400])}
-                    sizes="(min-width: 768px) 46vw, 92vw"
-                    alt={blok.image.alt || ""}
-                    style={estiloFoto(blok.image, blok.image_mobile)}
-                    loading="lazy"
-                    className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover"
-                  />
-                </picture>
-              </div>
-            )}
-            {blok.text && (
-              <div className="md:self-center">
-                <p className="max-w-[56ch]">{blok.text}</p>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Abajo y a todo lo ancho, las cervezas: dos fichas a la vez y las
-          flechas para ver el resto, igual que la cartelera. Van fuera del
-          contenedor para que la pista llegue de riel a riel. */}
-      <div className="mt-10 md:mt-12">
+      <div className="pt-5 md:pt-8">
         <CervezasFamilia
           cervezas={cervezas}
-          textos={textosCliente}
+          textos={t}
           almacen={almacen}
-          titulo={cuantas(cervezas.length)}
+          cabecera={cabecera}
+          bajoCabecera={descripcion}
         />
       </div>
     </section>

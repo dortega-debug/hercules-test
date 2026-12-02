@@ -18,14 +18,56 @@
         {
           "_uid": "nav-1",
           "component": "nav_link",
+          "label": "Quiénes somos",
+          "label__i18n__en": "Tours",
+          "link": {
+            "id": "",
+            "url": "/cerveceria#quienes-somos",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria#quienes-somos"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-1",
+          "component": "nav_link",
+          "label": "Nuestras cervezas",
+          "label__i18n__en": "Tours",
+          "link": {
+            "id": "",
+            "url": "/cerveceria#nuestras-cervezas",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria#nuestras-cervezas"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-1",
+          "component": "nav_link",
+          "label": "Dónde encontrarnos",
+          "label__i18n__en": "Tours",
+          "link": {
+            "id": "",
+            "url": "/cerveceria#donde-encontrarnos",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria#donde-encontrarnos"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-1",
+          "component": "nav_link",
           "label": "Tours",
           "label__i18n__en": "Tours",
           "link": {
             "id": "",
-            "url": "/tours",
+            "url": "/cerveceria#tours",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/tours"
+            "cached_url": "/cerveceria#tours"
           },
           "children": []
         }
@@ -165,37 +207,37 @@
       "label__i18n__en": "Hotel",
       "link": {
         "id": "",
-        "url": "/hotel",
+        "url": "https://hotelhercules.com/queretaro",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/hotel"
+        "cached_url": "https://hotelhercules.com/queretaro"
       },
       "children": [
         {
-          "_uid": "nav-12",
+          "_uid": "nav-1",
           "component": "nav_link",
           "label": "Conocer más",
-          "label__i18n__en": "Learn more",
+          "label__i18n__en": "Tours",
           "link": {
             "id": "",
-            "url": "/hotel",
+            "url": "https://hotelhercules.com/queretaro",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/hotel"
+            "cached_url": "https://hotelhercules.com/queretaro"
           },
           "children": []
         },
         {
-          "_uid": "nav-13",
+          "_uid": "nav-1",
           "component": "nav_link",
           "label": "Reservar",
-          "label__i18n__en": "Book",
+          "label__i18n__en": "Tours",
           "link": {
             "id": "",
-            "url": "/contacto",
+            "url": "https://hotelhercules.com/queretaro",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/contacto"
+            "cached_url": "https://hotelhercules.com/queretaro"
           },
           "children": []
         }
@@ -208,10 +250,10 @@
       "label__i18n__en": "Store",
       "link": {
         "id": "",
-        "url": "",
+        "url": "https://cerveceriahercules.com",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": ""
+        "cached_url": "https://cerveceriahercules.com"
       },
       "children": [
         {
@@ -235,10 +277,10 @@
           "label__i18n__en": "Merch store",
           "link": {
             "id": "",
-            "url": "/almacen",
+            "url": "https://cerveceriahercules.com",
             "linktype": "url",
             "fieldtype": "multilink",
-            "cached_url": "/almacen"
+            "cached_url": "https://cerveceriahercules.com"
           },
           "children": []
         }
@@ -276,8 +318,8 @@
   "secondary_menu": [],
   "address": "Av. Hércules Ote. 1, Hércules\n76069 Santiago de Querétaro, Qro.",
   "address__i18n__en": "Hércules neighborhood\nSantiago de Querétaro, Mexico",
-  "instagram": "",
-  "facebook": "",
+  "instagram": "https://www.instagram.com/cchercules/",
+  "facebook": "https://www.facebook.com/cchercules",
   "email": "hola@cerveceriahercules.com",
   "contact_link": {
     "id": "",
