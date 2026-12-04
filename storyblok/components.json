@@ -1324,6 +1324,14 @@
           "images"
         ]
       },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos",
+        "description": "Varias fotos se van fundiendo una en otra cada 3 segundos, como en la portada. Con una sola, queda fija. Si se deja vacío, se usa el campo Foto de abajo."
+      },
       "image_mobile": {
         "type": "asset",
         "pos": 5,

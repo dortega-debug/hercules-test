@@ -89,6 +89,20 @@
         {
           "_uid": "nav-3",
           "component": "nav_link",
+          "label": "Querétaro",
+          "label__i18n__en": "Querétaro",
+          "link": {
+            "id": "",
+            "url": "",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": ""
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-3",
+          "component": "nav_link",
           "label": "Jardín Hércules",
           "label__i18n__en": "Jardín Hércules",
           "link": {
@@ -125,34 +139,6 @@
             "linktype": "url",
             "fieldtype": "multilink",
             "cached_url": "/venues#taberna"
-          },
-          "children": []
-        },
-        {
-          "_uid": "nav-6",
-          "component": "nav_link",
-          "label": "Lagerbar",
-          "label__i18n__en": "Lagerbar",
-          "link": {
-            "id": "",
-            "url": "/venues#lagerbar",
-            "linktype": "url",
-            "fieldtype": "multilink",
-            "cached_url": "/venues#lagerbar"
-          },
-          "children": []
-        },
-        {
-          "_uid": "nav-7",
-          "component": "nav_link",
-          "label": "Tienda de Cerveza Hércules",
-          "label__i18n__en": "Tienda de Cerveza Hércules",
-          "link": {
-            "id": "",
-            "url": "/venues#tienda-de-cerveza",
-            "linktype": "url",
-            "fieldtype": "multilink",
-            "cached_url": "/venues#tienda-de-cerveza"
           },
           "children": []
         },
@@ -195,6 +181,48 @@
             "linktype": "url",
             "fieldtype": "multilink",
             "cached_url": "/venues#barra-hercules"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-3",
+          "component": "nav_link",
+          "label": "CDMX",
+          "label__i18n__en": "Mexico City",
+          "link": {
+            "id": "",
+            "url": "",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": ""
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-6",
+          "component": "nav_link",
+          "label": "Lagerbar",
+          "label__i18n__en": "Lagerbar",
+          "link": {
+            "id": "",
+            "url": "/venues#lagerbar",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#lagerbar"
+          },
+          "children": []
+        },
+        {
+          "_uid": "nav-7",
+          "component": "nav_link",
+          "label": "Tienda de Cerveza Hércules",
+          "label__i18n__en": "Tienda de Cerveza Hércules",
+          "link": {
+            "id": "",
+            "url": "/venues#tienda-de-cerveza",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#tienda-de-cerveza"
           },
           "children": []
         }

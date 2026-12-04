@@ -34,6 +34,20 @@
   /* Esquinas redondeadas de fotos y tarjetas */
   --radius-pieza: 0.375rem;
 
+  /* Tamaños de logo.
+     Van por el PAPEL que juega el logo, no por la página donde cae. Así
+     dos logos que hacen lo mismo se ven del mismo tamaño aunque estén en
+     secciones distintas, y para cambiarlos hay un solo lugar: aquí.
+
+       titulo — el logo hace de título de una sección (los venues)
+       pieza  — el logo manda sobre una foto (el mosaico de la portada)
+       muro   — una marca entre muchas (Dónde encontrarnos)
+
+     Las medidas de laptop están más abajo, en su media query. */
+  --logo-titulo: 2.75rem;
+  --logo-pieza: 6rem;
+  --logo-muro: 3rem;
+
   /* Espacio entre una línea y el texto que tiene arriba o abajo */
   --espacio-linea: 1.25rem;
   /* Aire entre el borde de una tarjeta con foto y su contenedor */
@@ -599,5 +613,21 @@ footer .boton-secundario:focus-visible {
     background-color: var(--color-crema);
     border-color: var(--color-crema);
     color: var(--color-carbon);
+  }
+}
+
+/* Los logos crecen de tableta en adelante. Es el único lugar donde se
+   ajustan: los componentes solo piden --logo-titulo, --logo-pieza o
+   --logo-muro según el papel que haga el logo ahí. */
+@media (width >= 48rem) {
+  :root {
+    --logo-titulo: 3.5rem;
+    --logo-pieza: 7rem;
+    --logo-muro: 4rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --logo-pieza: 8rem;
   }
 }

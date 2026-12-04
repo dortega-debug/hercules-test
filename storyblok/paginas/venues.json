@@ -136,6 +136,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Jardín Hércules",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/jardin.svg",
+        "fieldtype": "asset"
       }
     },
     {
@@ -192,6 +201,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Almacén Hércules",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/almacen.svg",
+        "fieldtype": "asset"
       }
     },
     {
@@ -248,6 +266,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Taberna Hércules",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/taberna.svg",
+        "fieldtype": "asset"
       }
     },
     {
@@ -304,6 +331,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Lagerbar",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/lagerbar.svg",
+        "fieldtype": "asset"
       }
     },
     {
@@ -360,6 +396,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Tienda de Cerveza Hércules",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/tienda-cerveza.svg",
+        "fieldtype": "asset"
       }
     },
     {
@@ -472,6 +517,15 @@
         "linktype": "url",
         "fieldtype": "multilink",
         "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Buenavista",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/buenavista.svg",
+        "fieldtype": "asset"
       }
     },
     {

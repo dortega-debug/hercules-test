@@ -69,7 +69,7 @@ function Celda({ item, lang }) {
       // apilados (Jardín, Lagerbar) son casi cuadrados y, topados por
       // altura, su texto quedaba diminuto al lado de los de un solo
       // renglón. Así cada uno crece hasta donde le toca.
-      className={`h-auto max-h-12 w-auto max-w-[72%] object-contain [filter:brightness(0)] transition-opacity duration-300 md:max-h-16 ${
+      className={`h-auto max-h-[var(--logo-muro)] w-auto max-w-[72%] object-contain [filter:brightness(0)] transition-opacity duration-300 ${
         href ? "opacity-70 raton:group-hover/logo:opacity-100" : "opacity-70"
       }`}
     />

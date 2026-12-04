@@ -51,6 +51,8 @@ export default function MosaicTile({ blok }) {
                 {/* Mismo alto para todos, pase lo que pase con el dibujo de
                     cada logo: así las cuatro tarjetas del mosaico se ven
                     parejas. El ancho se ajusta solo y nunca pasa del 72%.
+                    La medida sale de --logo-pieza, el tamaño que el sitio
+                    le da a un logo que manda sobre una foto.
 
                     El filtro los vuelve blancos de verdad. Los archivos son
                     color crema (#faf9f6) y sobre una foto se leían como
@@ -60,7 +62,7 @@ export default function MosaicTile({ blok }) {
                 <img
                   src={logo}
                   alt=""
-                  className="h-20 w-auto max-w-[72%] object-contain [filter:brightness(0)_invert(1)] sm:h-24 lg:h-28"
+                  className="h-[var(--logo-pieza)] w-auto max-w-[72%] object-contain [filter:brightness(0)_invert(1)]"
                 />
                 <h3 className="sr-only">{blok.name}</h3>
               </>

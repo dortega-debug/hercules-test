@@ -133,19 +133,27 @@ function EntradaEscritorio({ item, ruta }) {
       >
         <ul className="min-w-56 border border-linea bg-crema py-2 shadow-[0_12px_32px_rgb(26_26_24/0.12)]">
           {item.hijos.map((h) => (
-            <li key={`${h.nombre}-${h.ruta}`}>
-              <Link
-                href={h.ruta || "#"}
-                {...fuera(h.ruta)}
-                onClick={(e) => {
-                  setCerrado(true);
-                  e.currentTarget.blur();
-                }}
-                aria-current={esLaPagina(h.ruta, ruta) ? "page" : undefined}
-                className="subraya block px-4 py-2"
-              >
-                {h.nombre}
-              </Link>
+            <li key={`${h.nombre}-${h.ruta}`} className="[&+li>p]:mt-2 [&+li>p]:border-t [&+li>p]:border-linea">
+              {/* Una subsección sin enlace no es un enlace roto: es un
+                  encabezado que agrupa a las de abajo, como "Querétaro" y
+                  "CDMX" en Venues. Se dibuja como etiqueta, no se puede
+                  tocar y el tabulador la salta. */}
+              {h.ruta ? (
+                <Link
+                  href={h.ruta}
+                  {...fuera(h.ruta)}
+                  onClick={(e) => {
+                    setCerrado(true);
+                    e.currentTarget.blur();
+                  }}
+                  aria-current={esLaPagina(h.ruta, ruta) ? "page" : undefined}
+                  className="subraya block px-4 py-2"
+                >
+                  {h.nombre}
+                </Link>
+              ) : (
+                <p className="etiqueta px-4 pb-1 pt-3 text-tenue">{h.nombre}</p>
+              )}
             </li>
           ))}
         </ul>
@@ -214,17 +222,23 @@ function EntradaCelular({ item, ruta, cerrar }) {
               chicas con interletrado, no texto corrido. */}
           <ul className={`pb-4 ${margen}`}>
             {item.hijos.map((h) => (
-              <li key={`${h.nombre}-${h.ruta}`}>
+              <li key={`${h.nombre}-${h.ruta}`} className="[&+li>p]:mt-3 [&+li>p]:border-t [&+li>p]:border-linea">
                 {/* Los enlaces con ancla (/venues#lagerbar) no cambian de
-                    página, así que el panel se cierra a mano al tocarlos. */}
-                <Link
-                  href={h.ruta || "#"}
-                  {...fuera(h.ruta)}
-                  onClick={cerrar}
-                  className="subraya etiqueta block py-3 pl-4 text-tenue"
-                >
-                  {h.nombre}
-                </Link>
+                    página, así que el panel se cierra a mano al tocarlos.
+                    Una subsección sin enlace es un encabezado que agrupa a
+                    las de abajo: se dibuja, pero no se toca. */}
+                {h.ruta ? (
+                  <Link
+                    href={h.ruta}
+                    {...fuera(h.ruta)}
+                    onClick={cerrar}
+                    className="subraya etiqueta block py-3 pl-4 text-tenue"
+                  >
+                    {h.nombre}
+                  </Link>
+                ) : (
+                  <p className="etiqueta py-3 pl-4 font-bold">{h.nombre}</p>
+                )}
               </li>
             ))}
           </ul>
