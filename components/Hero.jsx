@@ -2,10 +2,11 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { foto, srcSet, encuadre, srcSetMovil, estiloFoto } from "@/lib/utilidades";
 import HerculesScroll from "./HerculesScroll";
 import HeroFotos from "./HeroFotos";
+import FotosEnMarco from "./FotosEnMarco";
 
 const textos = {
-  es: { foto: "Foto", pausar: "Pausar fotos", reanudar: "Reanudar fotos" },
-  en: { foto: "Photo", pausar: "Pause photos", reanudar: "Play photos" },
+  es: { foto: "Foto" },
+  en: { foto: "Photo" },
 };
 
 // Dos tamaños:
@@ -32,11 +33,14 @@ export default function Hero({ blok }) {
   });
 
   return (
-    // Ocupa la pantalla menos la altura del menú fijo (4rem)
-    <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema">
+    // Ocupa la pantalla menos la altura del menú fijo: 4rem en celular y
+    // 4.5rem de laptop en adelante, que es cuando la barra crece para que
+    // quepa el logo más grande.
+    <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema md:h-[calc(100svh-4.5rem)]">
       <HeroFotos fotos={fotos} t={textos[blok._idioma] || textos.es} />
-      {/* Sombra suave solo abajo, detrás del título, para que se lea */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-carbon/65 to-transparent" />
+      {/* Sombra solo detrás del título, lo justo para que se lea. La foto
+          queda limpia en sus dos tercios de arriba. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-carbon/70 via-carbon/25 to-transparent" />
       <div className="contenedor relative flex h-full flex-col justify-end pb-16 md:pb-20">
         <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
         {blok.subtitle && <p className="mt-3 max-w-[46ch] text-lg font-light">{blok.subtitle}</p>}
@@ -47,32 +51,58 @@ export default function Hero({ blok }) {
 
 function HeroMedia({ blok }) {
   const conHercules = blok.hercules;
+  const galeria = (blok.images || []).filter((f) => f?.filename);
+  const unaFoto = galeria[0] || blok.image;
   return (
     <section {...storyblokEditable(blok)} className="seccion">
       <div className="contenedor">
         <div className="relative">
           {conHercules && <HerculesScroll />}
-          <div className={conHercules ? "pr-24 sm:pr-36 md:pr-44 lg:pr-56" : ""}>
-            <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
-            {blok.subtitle && <p className="texto-lead mt-4 max-w-[36ch]">{blok.subtitle}</p>}
-          </div>
-          {blok.image?.filename && (
-            <div className="bajo-cabecera a-rieles aspect-[4/3] border-y border-linea md:aspect-[16/9]">
-              <picture className="contents">
-                {blok.image_mobile?.filename && (
-                  <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
-                )}
-                <img
-                  src={foto(blok.image, 2200)}
-                  srcSet={srcSet(blok.image)}
-                  sizes="(min-width: 1440px) 1312px, 100vw"
-                  alt={blok.image.alt || ""}
-                  style={estiloFoto(blok.image, blok.image_mobile)}
-                  fetchPriority="high"
-                  className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] h-full w-full object-cover"
-                />
-              </picture>
+          {/* Misma línea que el resto del sitio: separa el título de lo que
+              viene abajo, sea la foto o el siguiente bloque. */}
+          <div className="cabecera-bloque">
+            <div className={conHercules ? "pr-24 sm:pr-36 md:pr-44 lg:pr-56" : ""}>
+              <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
+              {blok.subtitle && <p className="texto-lead mt-4 max-w-[36ch]">{blok.subtitle}</p>}
             </div>
+          </div>
+          {/* Con varias fotos en "Fotos", la portada se funde sola cada 3 s
+              y se puede deslizar, como las galerías del resto del sitio. Con
+              una sola —o solo la "Foto" de siempre— se queda fija, que es
+              como estaba: el campo viejo sigue sirviendo igual. */}
+          {galeria.length > 1 ? (
+            <div className="bajo-cabecera a-rieles">
+              <FotosEnMarco
+                fotos={galeria.map((f) => ({
+                  src: foto(f, 2200),
+                  srcSet: srcSet(f),
+                  alt: f.alt || "",
+                  estilo: estiloFoto(f),
+                }))}
+                t={textos[blok._idioma] || textos.es}
+                proporcion="aspect-[4/3] md:aspect-[16/9]"
+                sizes="(min-width: 1440px) 1312px, 100vw"
+              />
+            </div>
+          ) : (
+            unaFoto?.filename && (
+              <div className="bajo-cabecera a-rieles celda-tarjeta">
+                <picture className="contents">
+                  {blok.image_mobile?.filename && (
+                    <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
+                  )}
+                  <img
+                    src={foto(unaFoto, 2200)}
+                    srcSet={srcSet(unaFoto)}
+                    sizes="(min-width: 1440px) 1312px, 100vw"
+                    alt={unaFoto.alt || ""}
+                    style={estiloFoto(unaFoto, blok.image_mobile)}
+                    fetchPriority="high"
+                    className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover md:aspect-[16/9]"
+                  />
+                </picture>
+              </div>
+            )
           )}
         </div>
       </div>

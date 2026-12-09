@@ -1,22 +1,74 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Fotos de la portada. Con una sola foto, queda fija. Con varias, cambian
-// solas cada 5.5 s con un fundido; se pueden elegir con los puntos, pausar,
-// o deslizar con el dedo a la izquierda o derecha en el celular.
-export default function HeroFotos({ fotos, t }) {
+// Fotos que se van fundiendo una en otra. Con una sola, queda fija; con
+// varias, cambian solas: 3.5 s en la portada, 3 s en las galerías de las
+// páginas internas, que son más chicas y se recorren más rápido.
+//
+// Lo usa la portada a pantalla completa y también la galería de Cervecería
+// y Venues dentro de su marco. Es el mismo motor en los dos casos —misma
+// duración, mismo fundido, mismos puntos— y eso es a propósito: si algún
+// día cambia el ritmo, cambia en todo el sitio de una sola vez. Lo único
+// que cambia entre uno y otro es dónde caen los puntos y qué tan grande se
+// le pide la foto al servidor.
+//
+// No hay botón de pausa: la portada se detiene sola mientras alguien está
+// interactuando con ella (el cursor encima, el dedo sobre la foto o el
+// teclado en los puntos) y vuelve a andar al soltarla. Los puntos sirven
+// para saltar a una foto.
+export default function HeroFotos({
+  fotos,
+  t,
+  sizes = "100vw",
+  marco = false,
+  espera = 3500,
+  // Milisegundos de retraso antes del primer cambio. Sirve cuando hay dos
+  // galerías a la vista —los venues en columnas—: sin esto cambian las dos
+  // en el mismo instante y se leen como una sola pieza en vez de como dos
+  // lugares distintos. Después del primer cambio el ritmo es el de siempre.
+  desfase = 0,
+}) {
   const [actual, setActual] = useState(0);
-  const [pausa, setPausa] = useState(false);
+  const [enUso, setEnUso] = useState(false);
+  const [arrancado, setArrancado] = useState(desfase === 0);
   const varias = fotos.length > 1;
   const ancla = useRef(null);
 
-  // Cambio automático. Se reinicia cada vez que cambia la foto, así que
-  // después de deslizar o tocar un punto vuelve a esperar 5.5 s completos.
   useEffect(() => {
-    if (!varias || pausa) return;
-    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), 5500);
+    if (arrancado) return;
+    const id = setTimeout(() => setArrancado(true), desfase);
     return () => clearTimeout(id);
-  }, [actual, varias, pausa, fotos.length]);
+  }, [arrancado, desfase]);
+
+  // Cambio automático. Se reinicia cada vez que cambia la foto, así que
+  // después de deslizar o de tocar un punto vuelve a esperar completo.
+  useEffect(() => {
+    if (!varias || enUso || !arrancado) return;
+    const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), espera);
+    return () => clearTimeout(id);
+  }, [actual, varias, enUso, arrancado, fotos.length, espera]);
+
+  // Se detiene mientras la portada está "en uso": cursor encima, dedo sobre
+  // la foto o foco del teclado dentro. Al salir, sigue sola.
+  useEffect(() => {
+    const zona = ancla.current?.parentElement;
+    if (!zona || !varias) return;
+    const entra = () => setEnUso(true);
+    const sale = () => setEnUso(false);
+    const eventos = [
+      ["pointerenter", entra],
+      ["pointerleave", sale],
+      ["focusin", entra],
+      ["focusout", sale],
+      ["touchstart", entra],
+      ["touchend", sale],
+      ["touchcancel", sale],
+    ];
+    for (const [nombre, fn] of eventos) zona.addEventListener(nombre, fn, { passive: true });
+    return () => {
+      for (const [nombre, fn] of eventos) zona.removeEventListener(nombre, fn);
+    };
+  }, [varias]);
 
   // Deslizar con el dedo sobre la portada: a la izquierda la siguiente foto,
   // a la derecha la anterior. El scroll vertical de la página sigue normal.
@@ -51,11 +103,11 @@ export default function HeroFotos({ fotos, t }) {
       <span ref={ancla} hidden />
       {fotos.map((f, k) => (
         <picture key={f.src} className="contents">
-          {f.srcSetMovil && <source media="(max-width: 767px)" srcSet={f.srcSetMovil} sizes="100vw" />}
+          {f.srcSetMovil && <source media="(max-width: 767px)" srcSet={f.srcSetMovil} sizes={sizes} />}
           <img
             src={f.src}
             srcSet={f.srcSet}
-            sizes="100vw"
+            sizes={sizes}
             alt={k === actual ? f.alt : ""}
             aria-hidden={k !== actual}
             fetchPriority={k === 0 ? "high" : "low"}
@@ -69,8 +121,11 @@ export default function HeroFotos({ fotos, t }) {
       ))}
 
       {varias && (
-        <div className="absolute inset-x-0 bottom-5 z-10 md:bottom-8">
-          <div className="contenedor flex items-center justify-end gap-3">
+        <div className={`absolute inset-x-0 z-10 ${marco ? "bottom-3 md:bottom-4" : "bottom-5 md:bottom-8"}`}>
+          {/* Puntos: discretos, sin barra de progreso ni botón de pausa */}
+          <div
+            className={`flex items-center justify-end gap-2 ${marco ? "px-3 md:px-4" : "contenedor"}`}
+          >
             {fotos.map((f, k) => (
               <button
                 key={f.src}
@@ -78,27 +133,15 @@ export default function HeroFotos({ fotos, t }) {
                 aria-label={`${t.foto} ${k + 1}`}
                 aria-current={k === actual ? "true" : undefined}
                 onClick={() => setActual(k)}
-                className="group/punto flex h-6 items-center"
+                className="group/punto flex size-6 items-center justify-center"
               >
                 <span
-                  className={`block h-[3px] rounded-full bg-crema transition-all duration-500 ${
-                    k === actual ? "w-10 opacity-100" : "w-5 opacity-50 group-hover/punto:opacity-80"
+                  className={`block size-2 rounded-full bg-crema transition-opacity duration-500 ${
+                    k === actual ? "opacity-100" : "opacity-40 group-hover/punto:opacity-75"
                   }`}
                 />
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => setPausa(!pausa)}
-              aria-label={pausa ? t.reanudar : t.pausar}
-              className="ml-1 flex size-6 items-center justify-center text-crema/80 hover:text-crema"
-            >
-              {pausa ? (
-                <svg viewBox="0 0 10 12" className="h-3 w-3 fill-current" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg>
-              ) : (
-                <svg viewBox="0 0 10 12" className="h-3 w-3 fill-current" aria-hidden="true"><path d="M0 0h3v12H0zM7 0h3v12H7z" /></svg>
-              )}
-            </button>
           </div>
         </div>
       )}

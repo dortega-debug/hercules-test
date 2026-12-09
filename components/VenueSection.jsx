@@ -1,0 +1,284 @@
+import {
+  storyblokEditable,
+  StoryblokServerComponent,
+} from "@storyblok/react/rsc";
+import { foto, srcSet, srcSetMovil, estiloFoto } from "@/lib/utilidades";
+import { variablesDeColor } from "@/lib/color";
+import Acciones from "./Acciones";
+import FotosEnMarco from "./FotosEnMarco";
+
+const textos = {
+  es: { foto: "Foto", fotos: "Fotos", anterior: "Anterior", siguiente: "Siguiente" },
+  en: { foto: "Photo", fotos: "Photos", anterior: "Previous", siguiente: "Next" },
+};
+
+// Un venue dentro de la página de Venues. Cada uno es una sección con su
+// propia ancla ("ancla" en Storyblok), para que el menú pueda llevar
+// directo a él: /venues#lagerbar.
+//
+// La sección se arma siempre con las mismas tres piezas —banner de color,
+// foto y cuadro de texto— y lo único que cambia es cómo se acomodan:
+//
+//   "lado"  — foto de un lado, cuadro del otro. El de siempre.
+//   "banda" — foto a lo ancho de la página y el cuadro encimado sobre ella.
+//
+// Alternándolos, la página deja de ser ocho veces lo mismo. "invertir"
+// cambia de lado dentro de cada uno, así que entre las dos opciones hay
+// cuatro maneras distintas de que caiga un venue.
+//
+// El color del lugar se captura en Storyblok y de él sale todo: la banda,
+// la tinta que se lee encima y el barrido de los botones.
+//
+// Todo campo es opcional: sin foto el cuadro ocupa el ancho, sin color la
+// banda se queda en carbón, sin datos ni botones no quedan huecos.
+// "columna" lo pone el bloque de Venues en columnas: ahí el venue va
+// angosto, con todo apilado, y el aire y la retícula los pone el bloque que
+// lo contiene, no cada venue por su cuenta.
+export default function VenueSection({ blok, columna = false, desfase = 0 }) {
+  const ancla = blok.anchor?.trim() || undefined;
+  const lang = blok._idioma || "es";
+  const t = textos[lang] || textos.es;
+  const conLogo = Boolean(blok.logo?.filename);
+  const color = variablesDeColor(blok.color);
+
+  // Las fotos del venue.
+  //
+  // Si marketing cargó varias en "Fotos", se funden una en otra como en la
+  // portada. Si solo está la "Foto" de siempre, se queda fija, igual que
+  // antes: así el campo viejo sigue funcionando y nadie tiene que migrar
+  // nada de golpe.
+  const galeria = (blok.images || []).filter((f) => f?.filename);
+  const conFoto = Boolean(galeria.length || blok.image?.filename);
+  const variasFotos = galeria.length > 1;
+  const paraMarco = galeria.map((f) => ({
+    src: foto(f, 1200),
+    srcSet: srcSet(f, [600, 1000, 1400]),
+    alt: f.alt || "",
+    estilo: estiloFoto(f),
+  }));
+  const filas = blok.rows?.filter(Boolean) || [];
+  const invertir = blok.invert === true || blok.invert === "true";
+
+  // El layout a lo ancho se apoya en la foto: sin foto no hay banda que
+  // poner, así que ese venue cae en el acomodo de siempre aunque esté
+  // marcado "banda". En columna no aplica ninguno de los dos: ahí todo va
+  // apilado, que es lo único que cabe en media página.
+  const aLoAncho = !columna && blok.layout === "banda" && conFoto;
+
+  // La foto. Solo cambia de proporción y de tamaño pedido según cuánto
+  // espacio le toca: toda la página, media, o una columna.
+  const proporcion = aLoAncho
+    ? "aspect-[4/3] sm:aspect-[21/9]"
+    : "aspect-[4/3]";
+  const medidas = aLoAncho
+    ? "92vw"
+    : "(min-width: 768px) 46vw, 92vw";
+
+  const fotos = !conFoto ? null : variasFotos ? (
+    <FotosEnMarco
+      fotos={paraMarco}
+      t={t}
+      proporcion={proporcion}
+      sizes={medidas}
+      desfase={desfase}
+    />
+  ) : (
+    <picture className="contents">
+      {blok.image_mobile?.filename && (
+        <source
+          media="(max-width: 767px)"
+          srcSet={srcSetMovil(blok.image_mobile)}
+          sizes="100vw"
+        />
+      )}
+      <img
+        src={foto(galeria[0] || blok.image, 1600)}
+        srcSet={srcSet(galeria[0] || blok.image, [600, 1000, 1400, 1800])}
+        sizes={medidas}
+        alt={(galeria[0] || blok.image)?.alt || ""}
+        style={estiloFoto(galeria[0] || blok.image, blok.image_mobile)}
+        loading="lazy"
+        className={`[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza w-full object-cover ${proporcion}`}
+      />
+    </picture>
+  );
+
+  // El cuadro de texto, firmado con el logo del lugar.
+  //
+  // El logo va negro: los archivos de los venues son color crema, hechos
+  // para ir sobre una foto, y sobre el fondo claro del cuadro se veían
+  // fantasma. El filtro lo aplana conservando la transparencia.
+  //
+  // El nombre va en el "alt" porque arriba, en la banda, ya está escrito:
+  // leerlo dos veces seguidas con lector de pantalla sobra.
+  const datos =
+    filas.length > 0 ? (
+      <dl className="@container">
+        {filas.map((fila) => (
+          <StoryblokServerComponent blok={fila} key={fila._uid} />
+        ))}
+      </dl>
+    ) : null;
+
+  // "conDatos" va en falso en el layout a lo ancho: ahí los datos salen del
+  // cuadro y se van a la columna de al lado. El cuadro queda corto, que es
+  // lo que le permite encimarse sobre la foto sin colgar media página.
+  const logo = conLogo ? (
+    <img
+      src={blok.logo.filename}
+      alt=""
+      aria-hidden="true"
+      className="h-[var(--logo-caja)] w-auto max-w-[14rem] object-contain [filter:brightness(0)]"
+    />
+  ) : null;
+
+  const texto = blok.text ? (
+    <p className="max-w-[56ch] whitespace-pre-line">{blok.text}</p>
+  ) : null;
+
+  // "ranuras" es para las columnas: las cuatro piezas del cuadro salen
+  // siempre, cada una en su hueco, aunque alguna venga vacía. Así el logo,
+  // el texto, los datos y los botones caen en el mismo renglón de la
+  // retícula en todas las columnas. Fuera de las columnas no hace falta y
+  // se dibuja solo lo que hay, sin divs de relleno.
+  const cuadro = (conDatos, extra = "", ranuras = false) => {
+    const losDatos = conDatos && datos ? datos : null;
+    const botones = <Acciones blok={blok} variante="venue" />;
+
+    if (ranuras) {
+      return (
+        <div className={`caja-venue ${extra}`}>
+          <div>{logo}</div>
+          <div className="mt-5">{texto}</div>
+          <div className="mt-6">{losDatos}</div>
+          <div className="mt-6 self-end">{botones}</div>
+        </div>
+      );
+    }
+
+    return (
+      <div className={`caja-venue ${extra}`}>
+        {logo && <div className="mb-5">{logo}</div>}
+        {texto}
+        {losDatos && <div className={texto ? "mt-6" : ""}>{losDatos}</div>}
+        <div className="mt-6">{botones}</div>
+      </div>
+    );
+  };
+
+  // El banner y la bajada son iguales en los tres casos.
+  //
+  // El banner lleva el nombre sobre el color del lugar. La bajada se queda
+  // fuera, sobre el fondo claro, porque es texto chico y así su contraste
+  // no depende del color que capturen en Storyblok.
+  const encabezado = (
+    <>
+      {blok.name && (
+        <div className="banda-venue">
+          <h2 className={columna ? "titulo-3" : "titulo-2"}>{blok.name}</h2>
+        </div>
+      )}
+      {blok.tagline && (
+        <p className="texto-apoyo mt-4 max-w-[46ch] text-tenue">
+          {blok.tagline}
+        </p>
+      )}
+    </>
+  );
+
+  // En columna todo va apilado: banner, bajada, foto y cuadro, uno bajo
+  // otro. No hay retícula propia ni contenedor —los pone el bloque de
+  // columnas— ni relleno de sección, que si no cada venue abriría su propio
+  // aire dentro de la columna y se descuadraría contra el de al lado.
+  //
+  // Las siete piezas van cada una en su renglón de la retícula del bloque
+  // ("subgrid"), así que el banner, la bajada, la foto, el logo, el texto,
+  // los datos y los botones quedan a la misma altura en todas las columnas
+  // aunque un nombre ocupe dos renglones y el de al lado uno. El cuadro
+  // abarca los cuatro últimos renglones sin dejar de ser una sola pieza con
+  // su borde.
+  //
+  // Si el navegador no entendiera "subgrid", cada renglón se mide solo: las
+  // columnas se ven igual de bien, nada más que sin cuadrar entre ellas.
+  if (columna) {
+    return (
+      <section
+        {...storyblokEditable(blok)}
+        id={ancla}
+        style={color}
+        className="grid md:row-span-7 md:grid-rows-subgrid"
+      >
+        <div>{blok.name && (
+          <div className="banda-venue h-full">
+            <h2 className="titulo-3">{blok.name}</h2>
+          </div>
+        )}</div>
+        <div>{blok.tagline && (
+          <p className="texto-apoyo mt-4 max-w-[46ch] text-tenue">{blok.tagline}</p>
+        )}</div>
+        <div className={conFoto ? "bajo-cabecera" : ""}>{fotos}</div>
+        {cuadro(true, "mt-6 grid md:row-span-4 md:grid-rows-subgrid", true)}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      {...storyblokEditable(blok)}
+      id={ancla}
+      style={color}
+      // El hueco bajo el menú fijo ya lo pone "scroll-padding-top" en el
+      // html; no hace falta margen aquí, y si se pusiera se sumarían.
+      className="seccion"
+    >
+      <div className="contenedor">
+        {encabezado}
+
+        {aLoAncho ? (
+          // Foto a todo lo ancho y, debajo, dos columnas desparejas: el
+          // cuadro ancho de un lado y los datos en una columna angosta del
+          // otro.
+          //
+          // Nada se encima: lo de arriba termina donde termina y lo de
+          // abajo arranca en su propia línea, como cualquier otro bloque
+          // del sitio.
+          <div className="bajo-cabecera">
+            {fotos}
+            <div className="mt-6 grid gap-6 md:mt-10 md:grid-cols-12 md:gap-10">
+              <div
+                className={
+                  invertir
+                    ? "md:col-span-7 md:col-start-6"
+                    : "md:col-span-7 md:col-start-1"
+                }
+              >
+                {cuadro(false)}
+              </div>
+              {datos && (
+                <div
+                  className={
+                    invertir
+                      ? "md:col-span-4 md:col-start-1 md:row-start-1"
+                      : "md:col-span-4 md:col-start-9 md:row-start-1"
+                  }
+                >
+                  {datos}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          // Foto de un lado, cuadro del otro. En celular la foto va arriba.
+          <div
+            className={`bajo-cabecera grid items-start gap-6 md:gap-10 ${
+              conFoto ? "md:grid-cols-2" : ""
+            }`}
+          >
+            {conFoto && <div className={invertir ? "md:order-2" : ""}>{fotos}</div>}
+            <div className={invertir ? "md:order-1" : ""}>{cuadro(true)}</div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

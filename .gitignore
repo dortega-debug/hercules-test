@@ -1,5 +1,48 @@
-node_modules
-.next
-.env*.local
+# Dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# Lo que arma Next al compilar
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# Variables de entorno.
+#
+# Esto es lo más importante de este archivo: .env.local guarda el token
+# personal de Storyblok, que puede escribir y borrar en el espacio. Si se
+# sube a GitHub, cualquiera que vea el repositorio puede tocar el contenido
+# del cliente. Solo .env.example va a git, y ese no lleva valores.
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
 .vercel
-certificates
+
+# Registros y basura del sistema
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Pruebas
+/coverage
+/test-results/
+/playwright-report/
+
+# El registro de cuándo vence el permiso de Instagram (no lleva el permiso
+# dentro, solo la fecha, pero es de tu máquina y no del repositorio)
+.instagram.json

@@ -1,7 +1,8 @@
 // Carga inicial del demo en Storyblok:
 //   1. Activa el inglés en el espacio (traducción por campo)
 //   2. Crea (o actualiza) los bloques del sitio: page, hero, feature, cards...
-//   3. Sube las fotos de /public/fotos a la biblioteca de Storyblok
+//   3. Conserva las fotos que ya están elegidas en Storyblok (no sube nada,
+//      salvo que se pase --con-fotos)
 //   4. Crea (o reemplaza) cada página de storyblok/paginas y la publica
 //
 // Uso: completa .env.local (ver .env.example) y corre:  npm run seed
@@ -9,6 +10,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { recogerFotos, crearCambiarFotos } from "./fotos.mjs";
 
 const TOKEN = process.env.STORYBLOK_PERSONAL_TOKEN;
 const ESPACIO = process.env.STORYBLOK_SPACE_ID;
@@ -112,26 +114,11 @@ async function subirFoto(rutaPublica) {
   return asset;
 }
 
-// Recorre el contenido y cambia cada foto local por la foto en Storyblok
-async function cambiarFotos(nodo) {
-  if (Array.isArray(nodo)) {
-    for (const n of nodo) await cambiarFotos(n);
-    return;
-  }
-  if (!nodo || typeof nodo !== "object") return;
-  if (nodo.fieldtype === "asset" && nodo.filename?.startsWith("/") && fs.existsSync(path.join("public", nodo.filename))) {
-    try {
-      Object.assign(nodo, await subirFoto(nodo.filename));
-    } catch (e) {
-      // Si falla la subida, la foto se sirve desde el propio sitio
-      console.warn(`  aviso: ${e.message}. Se usará la foto del sitio.`);
-      nodo.id = null;
-      if (SITIO) nodo.filename = `${SITIO.replace(/\/$/, "")}${nodo.filename}`;
-    }
-    return;
-  }
-  for (const v of Object.values(nodo)) await cambiarFotos(v);
-}
+// El cambiador de fotos: sabe subir (si se pide) y conservar las que ya
+// están en Storyblok. La lógica vive en scripts/fotos.mjs, aparte, para
+// poder probarla sin conectarse a nada.
+const SUBIR_FOTOS = process.argv.includes("--con-fotos");
+const cambiarFotos = crearCambiarFotos({ subirFoto, subir: SUBIR_FOTOS, sitio: SITIO, fs, path });
 
 // ---------- 4. Páginas ----------
 const NOMBRES = {
@@ -144,6 +131,11 @@ const NOMBRES = {
   venues: "Venues",
   historia: "Historia",
   cartelera: "Cartelera",
+  contacto: "Contacto",
+  "preguntas-frecuentes": "Preguntas frecuentes",
+  facturacion: "Facturación",
+  "terminos-y-condiciones": "Términos y condiciones",
+  "politica-de-privacidad": "Política de privacidad",
   configuracion: "Configuración del sitio",
 };
 
@@ -152,10 +144,18 @@ async function paginas(solo) {
     const slug = archivo.replace(".json", "");
     if (solo && !solo.includes(slug)) continue;
     const contenido = JSON.parse(fs.readFileSync(`storyblok/paginas/${archivo}`, "utf8"));
-    await cambiarFotos(contenido);
+
+    // Primero se mira qué hay en Storyblok, para no pisar sus fotos
+    const { stories = [] } = await api("GET", `/stories/?with_slug=${slug}`);
+    let vivas = new Map();
+    if (stories[0]) {
+      const { story: actual } = await api("GET", `/stories/${stories[0].id}`);
+      vivas = recogerFotos(actual?.content || {});
+    }
+
+    const cuenta = await cambiarFotos(contenido, vivas);
     const story = { name: NOMBRES[slug] || slug, slug, content: contenido };
 
-    const { stories = [] } = await api("GET", `/stories/?with_slug=${slug}`);
     if (stories[0]) {
       await api("PUT", `/stories/${stories[0].id}`, { story, publish: 1 });
       console.log(`  página actualizada: ${slug}`);
@@ -163,6 +163,8 @@ async function paginas(solo) {
       await api("POST", "/stories/", { story, publish: 1 });
       console.log(`  página creada: ${slug}`);
     }
+    if (cuenta.conservadas) console.log(`    ${cuenta.conservadas} fotos conservadas tal como estaban`);
+    if (cuenta.sinSubir) console.log(`    ${cuenta.sinSubir} fotos nuevas sin subir (se sirven desde el sitio)`);
   }
 }
 
@@ -181,9 +183,14 @@ async function cervezas() {
   }
   for (const c of lista) {
     const contenido = structuredClone(c.content);
-    await cambiarFotos(contenido);
-    const story = { name: c.name, slug: c.slug, parent_id: carpeta.id, position: c.position, content: contenido };
     const { stories = [] } = await api("GET", `/stories/?with_slug=cervezas/${c.slug}`);
+    let vivas = new Map();
+    if (stories[0]) {
+      const { story: actual } = await api("GET", `/stories/${stories[0].id}`);
+      vivas = recogerFotos(actual?.content || {});
+    }
+    await cambiarFotos(contenido, vivas);
+    const story = { name: c.name, slug: c.slug, parent_id: carpeta.id, position: c.position, content: contenido };
     if (stories[0]) {
       await api("PUT", `/stories/${stories[0].id}`, { story, publish: 1 });
       console.log(`  cerveza actualizada: ${c.name}`);
@@ -243,6 +250,22 @@ if (argPaginas) {
   console.log("Solo bloques (el contenido no se toca)");
   await bloques();
   console.log("Listo. Los bloques están actualizados.");
+} else if (!process.argv.includes("--reemplazar-todo")) {
+  // Red de seguridad: el seed completo reemplaza TODAS las páginas y borra
+  // lo que el equipo haya escrito en Storyblok. Hay que pedirlo a propósito.
+  console.error(`
+  ALTO. Este comando reemplaza TODAS las páginas de Storyblok con el
+  contenido de ejemplo y borra lo que el equipo haya escrito.
+
+  Lo que casi seguro quieres:
+    npm run seed:bloques                        actualiza los bloques, no toca el contenido
+    npm run seed:pagina -- --pagina=home        reemplaza solo esa página
+    npm run seed:cervezas                       bloques y cervezas de ejemplo
+
+  Si de verdad quieres borrar y reemplazar todo:
+    npm run seed -- --reemplazar-todo
+`);
+  process.exit(1);
 } else {
   console.log("1/3 Idiomas");
   await ingles();

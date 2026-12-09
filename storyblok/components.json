@@ -23,7 +23,11 @@
           "beer_list",
           "details",
           "cta",
-          "newsletter"
+          "newsletter",
+          "venue_section",
+          "beer_families",
+          "venues_columnas",
+          "agenda"
         ]
       },
       "seo_title": {
@@ -121,6 +125,21 @@
         "type": "multilink",
         "display_name": "Términos y condiciones (enlace a su página)",
         "pos": 12
+      },
+      "faq_link": {
+        "type": "multilink",
+        "pos": 13,
+        "display_name": "Preguntas frecuentes (enlace a su página)"
+      },
+      "contact_link": {
+        "type": "multilink",
+        "pos": 14,
+        "display_name": "Contacto (enlace a su página)"
+      },
+      "billing_link": {
+        "type": "multilink",
+        "pos": 15,
+        "display_name": "Facturación (enlace a su página)"
       }
     }
   },
@@ -141,6 +160,16 @@
         "type": "multilink",
         "pos": 1,
         "display_name": "Enlace"
+      },
+      "children": {
+        "type": "bloks",
+        "pos": 2,
+        "display_name": "Subsecciones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "nav_link"
+        ],
+        "description": "Enlaces que se despliegan debajo de este. Déjalo vacío si no tiene submenú."
       }
     }
   },
@@ -225,6 +254,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "image": {
         "type": "asset",
         "pos": 0,
@@ -309,6 +344,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "style": {
         "type": "option",
         "pos": 0,
@@ -471,6 +512,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "title": {
         "type": "text",
         "pos": 0,
@@ -681,6 +728,22 @@
           "images"
         ]
       },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos para la ventana",
+        "description": "Las que se ven al abrir la vista rápida. Se van fundiendo una en otra cada 3 segundos. Si se deja vacío, la ventana enseña la misma lata de arriba."
+      },
+      "icon": {
+        "type": "asset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Icono de estilo",
+        "description": "Ale, lager, salvaje… El icono chico que sale junto al nombre de la familia en la vista rápida. Si se deja vacío, sale el logo de Hércules."
+      },
       "style": {
         "type": "text",
         "pos": 2,
@@ -699,43 +762,52 @@
         "pos": 4,
         "display_name": "% alcohol (solo el número, ej. 5.5)"
       },
-      "ibu": {
-        "type": "text",
-        "pos": 5,
-        "display_name": "IBU"
-      },
-      "srm": {
-        "type": "text",
-        "pos": 6,
-        "display_name": "SRM (color, del 1 al 40)"
-      },
       "notes": {
         "type": "richtext",
         "pos": 7,
         "display_name": "Notas de cata e historia (página de la cerveza)",
         "translatable": true
       },
-      "pairing": {
-        "type": "textarea",
-        "pos": 8,
-        "display_name": "Marida con",
-        "translatable": true
-      },
       "line": {
         "type": "option",
         "pos": 9,
-        "display_name": "Tipo",
+        "display_name": "Familia",
         "options": [
           {
-            "name": "De línea",
+            "name": "Estilos de línea",
             "value": "linea"
           },
           {
-            "name": "De temporada",
+            "name": "Estilos de temporada",
             "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
+          },
+          {
+            "name": "Cask Ale",
+            "value": "cask"
+          },
+          {
+            "name": "Sidra Maravilla",
+            "value": "sidra"
+          },
+          {
+            "name": "Súper Tónico",
+            "value": "tonico"
           }
         ],
-        "default_value": "linea"
+        "default_value": "linea",
+        "description": "A qué familia pertenece. Decide en qué sección aparece."
       },
       "available": {
         "type": "boolean",
@@ -773,12 +845,24 @@
             "value": "todas"
           },
           {
-            "name": "Solo de línea",
+            "name": "Estilos de línea",
             "value": "linea"
           },
           {
-            "name": "Solo de temporada",
+            "name": "Estilos de temporada",
             "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
           }
         ],
         "default_value": "todas"
@@ -1003,6 +1087,22 @@
         "component_whitelist": [
           "mosaic_tile"
         ]
+      },
+      "display": {
+        "type": "option",
+        "pos": 1,
+        "display_name": "Cómo se muestra",
+        "default_value": "cuadricula",
+        "options": [
+          {
+            "name": "Carrusel (se desliza)",
+            "value": "carrusel"
+          },
+          {
+            "name": "Cuadrícula (todas a la vista)",
+            "value": "cuadricula"
+          }
+        ]
       }
     }
   },
@@ -1078,6 +1178,11 @@
         "pos": 1,
         "display_name": "Ciudad (ej. QRO, CDMX)",
         "translatable": true
+      },
+      "hours": {
+        "type": "textarea",
+        "pos": 45,
+        "description": "Horarios que aparecen al pasar el cursor sobre la foto"
       }
     }
   },
@@ -1087,6 +1192,12 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
       "title": {
         "type": "text",
         "pos": 0,
@@ -1118,6 +1229,26 @@
         "type": "multilink",
         "pos": 4,
         "display_name": "Enlace del botón"
+      },
+      "display": {
+        "type": "option",
+        "pos": 25,
+        "default_value": "carrusel",
+        "description": "Cómo se muestra",
+        "options": [
+          {
+            "name": "Carrusel (dos columnas con flechas)",
+            "value": "carrusel"
+          },
+          {
+            "name": "Cuadrícula completa",
+            "value": "cuadricula"
+          },
+          {
+            "name": "Flyers (cartel y ventana con el detalle)",
+            "value": "flyers"
+          }
+        ]
       }
     }
   },
@@ -1140,42 +1271,763 @@
         "translatable": true,
         "required": true
       },
+      "day": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Día",
+        "translatable": true,
+        "description": "Para lo que se repite cada semana: Lunes, Martes… Si lo llenas, se usa en vez de la fecha."
+      },
+      "weekday": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Día de la semana",
+        "description": "Para la agenda semanal. Fija el orden sin depender de cómo esté escrito el día.",
+        "options": [
+          {
+            "name": "Lunes",
+            "value": "lun"
+          },
+          {
+            "name": "Martes",
+            "value": "mar"
+          },
+          {
+            "name": "Miércoles",
+            "value": "mie"
+          },
+          {
+            "name": "Jueves",
+            "value": "jue"
+          },
+          {
+            "name": "Viernes",
+            "value": "vie"
+          },
+          {
+            "name": "Sábado",
+            "value": "sab"
+          },
+          {
+            "name": "Domingo",
+            "value": "dom"
+          }
+        ]
+      },
+      "image": {
+        "type": "asset",
+        "pos": 4,
+        "display_name": "Foto del evento (opcional)",
+        "filetypes": [
+          "images"
+        ]
+      },
       "time": {
         "type": "text",
-        "pos": 3,
+        "pos": 5,
         "display_name": "Hora (ej. 21:00)",
         "translatable": true
       },
       "place": {
         "type": "text",
-        "pos": 4,
+        "pos": 6,
         "display_name": "Lugar (ej. Jardín Hércules)",
         "translatable": true
       },
       "text": {
         "type": "textarea",
-        "pos": 5,
+        "pos": 7,
         "display_name": "Descripción corta",
         "translatable": true
       },
       "link_label": {
         "type": "text",
-        "pos": 6,
+        "pos": 8,
         "display_name": "Texto del botón (ej. Boletos)",
         "translatable": true
       },
       "link": {
         "type": "multilink",
-        "pos": 7,
+        "pos": 9,
         "display_name": "Enlace"
+      }
+    }
+  },
+  {
+    "name": "venue_section",
+    "display_name": "Venue (sección)",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. lagerbar. Es a donde lleva el menú: /venues#lagerbar"
       },
-      "image": {
-        "type": "asset",
+      "name": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Nombre",
+        "translatable": true,
+        "required": true
+      },
+      "tagline": {
+        "type": "text",
         "pos": 2,
-        "display_name": "Foto del evento (opcional)",
+        "display_name": "Bajada",
+        "translatable": true
+      },
+      "logo": {
+        "type": "asset",
+        "pos": 3,
+        "display_name": "Logo",
         "filetypes": [
           "images"
         ]
+      },
+      "color": {
+        "type": "text",
+        "pos": 4,
+        "display_name": "Color del lugar",
+        "description": "Código hex, p. ej. dd5842 (con o sin #). De aquí salen la banda del título y el color con el que se llenan los botones. Si se deja vacío, la banda va en negro."
+      },
+      "layout": {
+        "type": "option",
+        "pos": 5,
+        "display_name": "Acomodo",
+        "default_value": "",
+        "description": "Cómo cae la sección cuando el venue va solo, a toda la página. Alternarlos entre un venue y el siguiente es lo que hace que la página no se vea toda igual. Dentro de \"Venues en columnas\" no aplica: ahí va todo apilado.",
+        "options": [
+          {
+            "name": "Foto al lado del texto",
+            "value": ""
+          },
+          {
+            "name": "Foto a lo ancho",
+            "value": "banda"
+          }
+        ]
+      },
+      "image": {
+        "type": "asset",
+        "pos": 6,
+        "display_name": "Foto",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos",
+        "description": "Varias fotos se van fundiendo una en otra cada 3 segundos, como en la portada. Con una sola, queda fija. Si se deja vacío, se usa el campo Foto de abajo.",
+        "pos": 7
+      },
+      "image_mobile": {
+        "type": "asset",
+        "pos": 8,
+        "display_name": "Foto para celular",
+        "filetypes": [
+          "images"
+        ]
+      },
+      "text": {
+        "type": "textarea",
+        "pos": 9,
+        "display_name": "Texto",
+        "translatable": true
+      },
+      "rows": {
+        "type": "bloks",
+        "pos": 10,
+        "display_name": "Datos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "detail_row"
+        ]
+      },
+      "invert": {
+        "type": "boolean",
+        "pos": 11,
+        "display_name": "Foto a la derecha"
+      },
+      "button_label": {
+        "type": "text",
+        "pos": 12,
+        "display_name": "Texto del botón",
+        "translatable": true
+      },
+      "button_link": {
+        "type": "multilink",
+        "pos": 13,
+        "display_name": "Enlace del botón"
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 14,
+        "display_name": "Texto del enlace",
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 15,
+        "display_name": "Enlace"
+      }
+    }
+  },
+  {
+    "name": "beer_family",
+    "display_name": "Familia de cervezas",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "family": {
+        "type": "option",
+        "pos": 0,
+        "display_name": "Familia",
+        "required": true,
+        "default_value": "linea",
+        "options": [
+          {
+            "name": "Estilos de línea",
+            "value": "linea"
+          },
+          {
+            "name": "Estilos de temporada",
+            "value": "temporada"
+          },
+          {
+            "name": "Lager Apparatus",
+            "value": "lager"
+          },
+          {
+            "name": "Hefe-Techniques",
+            "value": "hefe"
+          },
+          {
+            "name": "Cervezas salvajes",
+            "value": "salvajes"
+          },
+          {
+            "name": "Cask Ale",
+            "value": "cask"
+          },
+          {
+            "name": "Sidra Maravilla",
+            "value": "sidra"
+          },
+          {
+            "name": "Súper Tónico",
+            "value": "tonico"
+          }
+        ],
+        "description": "El color y las cervezas salen de aquí"
+      },
+      "anchor": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Ancla",
+        "description": "Para el menú: /cerveceria#lager. Si se deja vacío usa el nombre de la familia"
+      },
+      "name": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Nombre (opcional)",
+        "translatable": true,
+        "description": "Solo si quieres llamarla distinto"
+      },
+      "color": {
+        "type": "text",
+        "pos": 3,
+        "display_name": "Color",
+        "description": "Opcional. Código hex, p. ej. 8a6a3b (con o sin #). Manda sobre el color que trae la familia por defecto. Pinta la pleca de la sección y el punto del menú."
+      },
+      "text": {
+        "type": "textarea",
+        "pos": 4,
+        "display_name": "Texto",
+        "translatable": true,
+        "description": "Un párrafo sobre la familia. Va debajo del título."
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 5,
+        "display_name": "Texto del enlace",
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 6,
+        "display_name": "Enlace (Almacén)"
+      },
+      "top": {
+        "type": "option",
+        "display_name": "Qué va arriba de las cervezas",
+        "default_value": "",
+        "description": "Qué va arriba, antes del carrusel de cervezas. \"Carrusel de fotos\" son fotos sueltas a lo ancho. \"Tarjetas con pie de info\" son fotos con su título y su texto debajo. En blanco, la familia arranca directo con sus cervezas.",
+        "options": [
+          {
+            "name": "Nada",
+            "value": ""
+          },
+          {
+            "name": "Tarjetas con pie de info",
+            "value": "tarjetas"
+          },
+          {
+            "name": "Carrusel de fotos",
+            "value": "fotos"
+          }
+        ],
+        "pos": 7
+      },
+      "cards": {
+        "type": "bloks",
+        "display_name": "Tarjetas",
+        "restrict_components": true,
+        "component_whitelist": [
+          "tarjeta_foto"
+        ],
+        "description": "Solo se usan si arriba elegiste Tarjetas.",
+        "pos": 8
+      },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos",
+        "description": "Solo se usan si arriba elegiste Carrusel de fotos.",
+        "pos": 9
+      }
+    }
+  },
+  {
+    "name": "beer_families",
+    "display_name": "Nuestras cervezas",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. tours. Es a donde lleva el menú: /cerveceria#tours"
+      },
+      "title": {
+        "type": "text",
+        "pos": 0,
+        "translatable": true
+      },
+      "intro": {
+        "type": "textarea",
+        "pos": 1,
+        "translatable": true
+      },
+      "items": {
+        "type": "bloks",
+        "pos": 2,
+        "display_name": "Familias",
+        "restrict_components": true,
+        "component_whitelist": [
+          "beer_family"
+        ]
+      },
+      "button_label": {
+        "type": "text",
+        "pos": 3,
+        "translatable": true
+      },
+      "button_link": {
+        "type": "multilink",
+        "pos": 4
+      },
+      "link_label": {
+        "type": "text",
+        "pos": 5,
+        "translatable": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 6
+      },
+      "legend": {
+        "type": "bloks",
+        "display_name": "Leyenda de iconos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "leyenda_item"
+        ],
+        "description": "Ale, lager, salvaje, cask ale… Sale debajo del texto, antes de las familias."
+      }
+    }
+  },
+  {
+    "name": "logo_item",
+    "display_name": "Logo",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Logo",
+        "description": "De preferencia SVG o PNG con fondo transparente. Se dibuja en un solo color, así que no importa de qué color venga el archivo."
+      },
+      "name": {
+        "type": "text",
+        "display_name": "Nombre",
+        "description": "No se ve; es para quien navega con lector de pantalla y para el globito al pasar el cursor."
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace",
+        "description": "Opcional. Si se pone, el logo se vuelve clicable."
+      }
+    }
+  },
+  {
+    "name": "logos",
+    "display_name": "Muro de logos",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios, p. ej. donde-encontrarnos. Es a donde lleva el menú."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "text": {
+        "type": "textarea",
+        "display_name": "Texto"
+      },
+      "items": {
+        "type": "bloks",
+        "display_name": "Logos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "logo_item"
+        ]
+      },
+      "link_label": {
+        "type": "text",
+        "display_name": "Texto del botón"
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace del botón"
+      },
+      "groups": {
+        "type": "bloks",
+        "display_name": "Grupos (pestañas)",
+        "restrict_components": true,
+        "component_whitelist": [
+          "logo_grupo"
+        ],
+        "description": "Si pones grupos, salen botones arriba para cambiar entre ellos. Si lo dejas vacío, se usan los logos sueltos."
+      }
+    }
+  },
+  {
+    "name": "galeria",
+    "display_name": "Galería",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios. Es a donde lleva el menú."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "intro": {
+        "type": "text",
+        "display_name": "Texto del encabezado"
+      },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Fotos",
+        "description": "Se van fundiendo una en otra cada 3.5 segundos. Con una sola foto, queda fija."
+      },
+      "ratio": {
+        "type": "option",
+        "display_name": "Proporción",
+        "default_value": "16:9",
+        "options": [
+          {
+            "name": "16:9 (panorámica)",
+            "value": "16:9"
+          },
+          {
+            "name": "3:2",
+            "value": "3:2"
+          },
+          {
+            "name": "4:3",
+            "value": "4:3"
+          },
+          {
+            "name": "21:9 (muy ancha)",
+            "value": "21:9"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "tarjeta_foto",
+    "display_name": "Tarjeta con foto",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Foto"
+      },
+      "label": {
+        "type": "text",
+        "display_name": "Antetítulo",
+        "description": "Opcional, chiquito y arriba del título. Por ejemplo: Proceso, Temporada, Ingredientes."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "text": {
+        "type": "textarea",
+        "display_name": "Texto"
+      },
+      "link_label": {
+        "type": "text",
+        "display_name": "Texto del botón"
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace"
+      }
+    }
+  },
+  {
+    "name": "tarjetas",
+    "display_name": "Carrusel de tarjetas",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios. Es a donde lleva el menú."
+      },
+      "title": {
+        "type": "text",
+        "display_name": "Título"
+      },
+      "intro": {
+        "type": "text",
+        "display_name": "Texto del encabezado"
+      },
+      "text": {
+        "type": "textarea",
+        "display_name": "Texto largo",
+        "description": "Va debajo de la línea, antes de las tarjetas."
+      },
+      "items": {
+        "type": "bloks",
+        "display_name": "Tarjetas",
+        "restrict_components": true,
+        "component_whitelist": [
+          "tarjeta_foto"
+        ]
+      },
+      "button_label": {
+        "type": "text",
+        "display_name": "Texto del botón"
+      },
+      "button_link": {
+        "type": "multilink",
+        "display_name": "Enlace del botón"
+      },
+      "link_label": {
+        "type": "text",
+        "display_name": "Texto del botón secundario"
+      },
+      "link": {
+        "type": "multilink",
+        "display_name": "Enlace del botón secundario"
+      }
+    }
+  },
+  {
+    "name": "leyenda_item",
+    "display_name": "Renglón de leyenda",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "icon": {
+        "type": "asset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Icono"
+      },
+      "label": {
+        "type": "text",
+        "display_name": "Nombre",
+        "description": "Ale, Lager, Salvaje, Cask Ale…"
+      }
+    }
+  },
+  {
+    "name": "leyenda",
+    "display_name": "Leyenda de iconos",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "items": {
+        "type": "bloks",
+        "display_name": "Iconos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "leyenda_item"
+        ]
+      }
+    }
+  },
+  {
+    "name": "logo_grupo",
+    "display_name": "Grupo de logos",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "label": {
+        "type": "text",
+        "display_name": "Nombre del botón",
+        "description": "Querétaro y CDMX, Resto de la república…"
+      },
+      "items": {
+        "type": "bloks",
+        "display_name": "Logos",
+        "restrict_components": true,
+        "component_whitelist": [
+          "logo_item"
+        ]
+      }
+    }
+  },
+  {
+    "name": "venues_columnas",
+    "display_name": "Venues en columnas",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla",
+        "description": "Nombre corto sin espacios. Opcional: cada venue de adentro ya trae la suya."
+      },
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Título",
+        "translatable": true,
+        "description": "Opcional. Un encabezado para el grupo, p. ej. \"Más espacios\"."
+      },
+      "intro": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Bajada",
+        "translatable": true
+      },
+      "columns": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Columnas",
+        "default_value": "2",
+        "description": "Cuántos venues por renglón en laptop. En celular siempre va uno debajo de otro.",
+        "options": [
+          {
+            "name": "Dos",
+            "value": "2"
+          },
+          {
+            "name": "Tres",
+            "value": "3"
+          }
+        ]
+      },
+      "items": {
+        "type": "bloks",
+        "pos": 4,
+        "display_name": "Venues",
+        "restrict_components": true,
+        "component_whitelist": [
+          "venue_section"
+        ],
+        "description": "Arrastra aquí los venues que quieras emparejar. Cada uno conserva su color, su logo, su ancla y sus datos."
+      }
+    }
+  },
+  {
+    "name": "agenda",
+    "display_name": "Agenda semanal",
+    "is_root": false,
+    "is_nestable": true,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla"
+      },
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Título",
+        "translatable": true
+      },
+      "intro": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Bajada",
+        "translatable": true
+      },
+      "items": {
+        "type": "bloks",
+        "pos": 3,
+        "display_name": "Actividades",
+        "restrict_components": true,
+        "component_whitelist": [
+          "evento"
+        ],
+        "description": "Lo que se repite cada semana. Usa el campo \"Día de la semana\" de cada actividad; los siete días salen siempre, aunque estén vacíos."
+      },
+      "note": {
+        "type": "textarea",
+        "pos": 4,
+        "display_name": "Nota al pie",
+        "translatable": true,
+        "description": "Opcional. P. ej. \"Horarios sujetos a cambio\"."
       }
     }
   }

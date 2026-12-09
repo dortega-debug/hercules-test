@@ -1,106 +1,101 @@
 {
-  "_uid": "page-61",
+  "_uid": "page-historia",
   "component": "page",
   "seo_title": "Historia | Compañía Cervecera Hércules",
   "seo_title__i18n__en": "History | Compañía Cervecera Hércules",
-  "seo_description": "De fábrica textil de 1846 a cervecería, jardín y hotel en Querétaro.",
-  "seo_description__i18n__en": "From an 1846 textile mill to a brewery, beer garden and hotel in Querétaro.",
+  "seo_description": "La historia del barrio de Hércules, en Querétaro: el Molino Colorado, la fábrica textil de 1846 y la cervecería de hoy.",
+  "seo_description__i18n__en": "The history of the Hércules neighbourhood in Querétaro: the Molino Colorado, the 1846 textile mill and today's brewery.",
   "body": [
     {
-      "_uid": "hero-55",
+      "_uid": "hero-historia",
       "component": "hero",
-      "image": {
-        "id": null,
-        "filename": "/fotos/fabrica.jpg",
-        "alt": "Interior de la fábrica",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
       "size": "media",
-      "title": "Historia",
-      "title__i18n__en": "History",
-      "subtitle": "De fábrica textil a cervecería.",
-      "subtitle__i18n__en": "From textile mill to brewery."
-    },
-    {
-      "_uid": "text-56",
-      "component": "text_block",
-      "style": "destacado",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Hércules ocupa una fábrica textil fundada en 1846, en la colonia que lleva su nombre."
-              }
-            ]
-          }
-        ]
-      },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Hércules occupies a textile mill founded in 1846, in the neighborhood that bears its name."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "_uid": "feature-57",
-      "component": "feature",
+      "title": "La historia de nuestro barrio",
+      "title__i18n__en": "The history of our neighbourhood",
+      "subtitle": "Nuestra cervecería se encuentra en el barrio con el que compartimos nombre, en un valle al noreste de la ciudad de Querétaro. Hércules se desarrolla en el siglo XIX y desde sus inicios crea una historia que se define por su vocación obrera.",
+      "subtitle__i18n__en": "Our brewery sits in the neighbourhood we share a name with, in a valley northeast of Querétaro. Hércules grew in the 19th century, and from the start built a history defined by its working-class calling.",
       "image": {
         "id": null,
-        "filename": "/fotos/letrero.jpg",
-        "alt": "Letrero antiguo pintado a mano en la fábrica",
+        "filename": "/fotos/historia/fabrica-valle.jpg",
+        "alt": "La fábrica de Hércules en el valle, a finales del siglo XIX",
         "fieldtype": "asset",
         "name": "",
         "title": "",
         "focus": ""
       },
-      "image_side": "izquierda",
-      "title": "La fábrica",
-      "title__i18n__en": "The mill",
-      "text": "Texto de ejemplo: la historia de la fábrica textil y de la colonia Hércules.",
-      "text__i18n__en": "Sample text: the story of the textile mill and the Hércules neighborhood."
+      "images": []
     },
     {
-      "_uid": "gallery-58",
+      "_uid": "historia-inicios",
+      "component": "feature",
+      "title": "Los inicios",
+      "title__i18n__en": "The beginnings",
+      "text": "Previo a esto, en 1592, Diego de Tapia, hijo de Fernando de Tapia “Conín”, comenzó la construcción del Molino Colorado, en el que se produjo harina de trigo durante más de 200 años.\n\nDe la mano de Cayetano Rubio, industrial español, se inaugura en 1846 la Fábrica de Hilados y Tejidos “El Hércules”, y se funda el barrio de Hércules, inspirados por el escudo de armas de la familia Tapia.",
+      "text__i18n__en": "Earlier, in 1592, Diego de Tapia — son of Fernando de Tapia, “Conín” — began building the Molino Colorado, which milled wheat flour for over 200 years.\n\nIn 1846, under the Spanish industrialist Cayetano Rubio, the “El Hércules” spinning and weaving mill opened and the Hércules neighbourhood was founded, named after the Tapia family coat of arms.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/historia/postal-color.jpg",
+        "alt": "Postal coloreada de la fábrica de Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "image_side": "izquierda"
+    },
+    {
+      "_uid": "historia-fabrica",
+      "component": "feature",
+      "title": "La fábrica textil",
+      "title__i18n__en": "The textile mill",
+      "text": "La fábrica es un lugar con mucha historia, que ha sobrevivido guerras, crisis y huelgas. Un hito de la Revolución Industrial en México, visitado por personalidades como Porfirio Díaz y Venustiano Carranza.\n\n165 años después, mientras la fábrica textil seguía en funcionamiento, se fundó la Compañía Cervecera Hércules con el objetivo de recuperar la grandeza de este lugar.",
+      "text__i18n__en": "The mill has survived wars, crises and strikes. A landmark of Mexico's Industrial Revolution, visited by figures such as Porfirio Díaz and Venustiano Carranza.\n\n165 years later, while the textile mill was still running, Compañía Cervecera Hércules was founded to bring this place back to its former greatness.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/historia/chimeneas.jpg",
+        "alt": "Las chimeneas de la fábrica textil",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "image_side": "derecha"
+    },
+    {
+      "_uid": "historia-barrio",
+      "component": "feature",
+      "title": "El barrio de Hércules",
+      "title__i18n__en": "The Hércules neighbourhood",
+      "text": "La fábrica ha sido el epicentro de la vida económica y social del barrio de Hércules, donde habita una comunidad rica en patrimonio cultural, fiestas populares y un profundo sentido de pertenencia.\n\nJuntos, fábrica y barrio iniciamos una nueva etapa.",
+      "text__i18n__en": "The mill has been the heart of economic and social life in Hércules, home to a community rich in cultural heritage, popular festivals and a deep sense of belonging.\n\nTogether, mill and neighbourhood are starting a new chapter.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/historia/entrada-fiesta.jpg",
+        "alt": "Celebración a las puertas de la Compañía Industrial Manufacturera",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "image_side": "izquierda"
+    },
+    {
+      "_uid": "galeria-historia",
       "component": "gallery",
       "images": [
         {
-          "id": 1,
-          "filename": "/fotos/muro.jpg",
-          "alt": "Muro original de la fábrica",
+          "id": null,
+          "filename": "/fotos/historia/aerea-sepia.jpg",
+          "alt": "Vista aérea de la fábrica y el barrio",
           "fieldtype": "asset",
           "name": "",
           "title": "",
           "focus": ""
         },
         {
-          "id": 2,
-          "filename": "/fotos/edificio.jpg",
-          "alt": "Fachada con el logo de Hércules",
-          "fieldtype": "asset",
-          "name": "",
-          "title": "",
-          "focus": ""
-        },
-        {
-          "id": 3,
-          "filename": "/fotos/vista-aerea.jpg",
-          "alt": "Vista aérea de la colonia",
+          "id": null,
+          "filename": "/fotos/historia/aerea-barrio.jpg",
+          "alt": "El conjunto de la fábrica desde el cerro",
           "fieldtype": "asset",
           "name": "",
           "title": "",
@@ -109,57 +104,22 @@
       ]
     },
     {
-      "_uid": "text-59",
-      "component": "text_block",
-      "style": "normal",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto de ejemplo: cómo nació la cervecería y lo que la fábrica significa hoy para la comunidad."
-              }
-            ]
-          }
-        ]
-      },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample text: how the brewery began and what the mill means to the community today."
-              }
-            ]
-          }
-        ]
-      },
-      "title": "Hoy",
-      "title__i18n__en": "Today"
-    },
-    {
-      "_uid": "cta-60",
+      "_uid": "cta-historia",
       "component": "cta",
       "background": "carbon",
+      "title": "Ven a conocer la fábrica",
+      "title__i18n__en": "Come see the mill",
+      "text": "Texto de ejemplo: una línea sobre los recorridos por la planta.",
+      "text__i18n__en": "Sample text: one line about the brewery tours.",
+      "button_label": "Ver los tours",
+      "button_label__i18n__en": "See the tours",
       "link": {
         "id": "",
-        "url": "/tours",
+        "url": "/cerveceria#tours",
         "linktype": "url",
         "fieldtype": "multilink",
-        "cached_url": "/tours"
-      },
-      "title": "Conoce la fábrica en persona",
-      "title__i18n__en": "See the mill in person",
-      "text": "Los tours recorren la fábrica y terminan con una cerveza.",
-      "text__i18n__en": "Tours walk through the mill and end with a beer.",
-      "button_label": "Reservar tour",
-      "button_label__i18n__en": "Book a tour"
+        "cached_url": "/cerveceria#tours"
+      }
     }
   ]
 }

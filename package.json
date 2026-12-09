@@ -10,10 +10,21 @@
     "seed": "node --env-file=.env.local scripts/seed-storyblok.mjs",
     "seed:bloques": "node --env-file=.env.local scripts/seed-storyblok.mjs --solo-bloques",
     "seed:cervezas": "node --env-file=.env.local scripts/seed-storyblok.mjs --solo-cervezas",
-    "seed:pagina": "node --env-file=.env.local scripts/seed-storyblok.mjs"
+    "seed:pagina": "node --env-file=.env.local scripts/seed-storyblok.mjs",
+    "menu": "node --env-file=.env.local scripts/menu-storyblok.mjs",
+    "prueba:fotos": "node scripts/fotos.prueba.mjs",
+    "prueba:menu": "node scripts/menu.prueba.mjs",
+    "diagnostico": "node --env-file=.env.local scripts/diagnostico.mjs",
+    "enlaces": "node scripts/enlaces.mjs",
+    "prueba": "npm run prueba:fotos && npm run prueba:menu && npm run enlaces",
+    "robustez": "node scripts/robustez.mjs",
+    "aplicar": "node --env-file=.env.local scripts/aplicar.mjs",
+    "responsive": "node scripts/responsive.mjs",
+    "instagram": "node --env-file=.env.local scripts/instagram.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",
+    "@vercel/blob": "^2.9.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -21,5 +32,11 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "tailwindcss": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }

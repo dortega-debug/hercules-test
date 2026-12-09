@@ -12,8 +12,6 @@
       "description": "Saison silvestre con notas terrosas y frutales.",
       "description__i18n__en": "Wild saison with earthy, fruity notes.",
       "abv": "5",
-      "ibu": "",
-      "srm": "",
       "notes": {
         "type": "doc",
         "content": [
@@ -42,8 +40,6 @@
           }
         ]
       },
-      "pairing": "Por confirmar",
-      "pairing__i18n__en": "To be confirmed",
       "image": {
         "id": null,
         "filename": "/cervezas/terricola.svg",
@@ -53,8 +49,37 @@
         "title": "",
         "focus": ""
       },
-      "line": "linea",
-      "available": true
+      "line": "salvajes",
+      "available": true,
+      "images": [
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/cerveza-espuma.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/cerveza-grifo.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/cerveza-vaso.jpg",
+          "fieldtype": "asset"
+        }
+      ]
     }
   },
   {
@@ -69,9 +94,7 @@
       "style__i18n__en": "Style to be confirmed",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
-      "srm": "",
+      "abv": "5.4",
       "notes": {
         "type": "doc",
         "content": [
@@ -100,8 +123,6 @@
           }
         ]
       },
-      "pairing": "Por confirmar",
-      "pairing__i18n__en": "To be confirmed",
       "image": {
         "id": null,
         "filename": "/cervezas/hombre-pajaro.svg",
@@ -111,7 +132,7 @@
         "title": "",
         "focus": ""
       },
-      "line": "linea",
+      "line": "hefe",
       "available": true
     }
   },
@@ -127,9 +148,7 @@
       "style__i18n__en": "IPA",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
-      "srm": "",
+      "abv": "6.8",
       "notes": {
         "type": "doc",
         "content": [
@@ -158,8 +177,6 @@
           }
         ]
       },
-      "pairing": "Por confirmar",
-      "pairing__i18n__en": "To be confirmed",
       "image": {
         "id": null,
         "filename": "/cervezas/super-lupe.svg",
@@ -185,9 +202,7 @@
       "style__i18n__en": "Vienna Lager",
       "description": "Descripción corta de ejemplo para la tarjeta.",
       "description__i18n__en": "Short sample description for the card.",
-      "abv": "",
-      "ibu": "",
-      "srm": "",
+      "abv": "4.8",
       "notes": {
         "type": "doc",
         "content": [
@@ -216,8 +231,6 @@
           }
         ]
       },
-      "pairing": "Por confirmar",
-      "pairing__i18n__en": "To be confirmed",
       "image": {
         "id": null,
         "filename": "/cervezas/astro.svg",
@@ -227,8 +240,251 @@
         "title": "",
         "focus": ""
       },
-      "line": "temporada",
+      "line": "lager",
       "available": true
+    }
+  },
+  {
+    "slug": "mazorca-sonica",
+    "name": "Mazorca Sónica",
+    "position": 5,
+    "content": {
+      "_uid": "cerveza-mazorca-sonica",
+      "component": "cerveza",
+      "name": "Mazorca Sónica",
+      "style": "Cerveza de maíz",
+      "style__i18n__en": "Corn ale",
+      "description": "Texto de ejemplo: a qué sabe y qué la hace distinta.",
+      "description__i18n__en": "Sample text: what it tastes like.",
+      "abv": "4.5",
+      "line": "linea",
+      "available": true,
+      "image": {
+        "id": null,
+        "filename": "/cervezas/mazorca-sonica.svg",
+        "alt": "Lata de Mazorca Sónica",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
+    }
+  },
+  {
+    "slug": "helada-de-invierno",
+    "name": "Helada de Invierno",
+    "position": 6,
+    "content": {
+      "_uid": "cerveza-helada-de-invierno",
+      "component": "cerveza",
+      "name": "Helada de Invierno",
+      "style": "Dunkel de temporada",
+      "style__i18n__en": "Seasonal dunkel",
+      "description": "Texto de ejemplo: a qué sabe y cuándo se consigue.",
+      "description__i18n__en": "Sample text: what it tastes like and when.",
+      "abv": "5.8",
+      "line": "temporada",
+      "available": true,
+      "image": {
+        "id": null,
+        "filename": "/cervezas/helada-de-invierno.svg",
+        "alt": "Lata de Helada de Invierno",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
+    }
+  },
+  {
+    "slug": "clara-de-trigo",
+    "name": "Clara de Trigo",
+    "position": 7,
+    "content": {
+      "_uid": "cerveza-clara-de-trigo",
+      "component": "cerveza",
+      "name": "Clara de Trigo",
+      "style": "Hefeweizen",
+      "style__i18n__en": "Hefeweizen",
+      "description": "Texto de ejemplo: plátano, clavo y espuma densa.",
+      "description__i18n__en": "Sample text: banana, clove and a thick head.",
+      "abv": "5.1",
+      "line": "hefe",
+      "available": true,
+      "image": {
+        "id": null,
+        "filename": "/cervezas/clara-de-trigo.svg",
+        "alt": "Lata de Clara de Trigo",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      }
+    }
+  },
+  {
+    "slug": "cask-del-mes",
+    "name": "Cask del mes",
+    "position": 8,
+    "content": {
+      "_uid": "cerveza-cask-del-mes",
+      "component": "cerveza",
+      "name": "Cask del mes",
+      "style": "Cask ale",
+      "style__i18n__en": "Cask ale",
+      "description": "Texto de ejemplo: el barril que esté abierto esta semana.",
+      "description__i18n__en": "Sample text: whichever cask is open this week.",
+      "abv": "4.2",
+      "notes": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: notas completas, ingredientes y la historia detrás."
+              }
+            ]
+          }
+        ]
+      },
+      "notes__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: full notes, ingredients and the story behind it."
+              }
+            ]
+          }
+        ]
+      },
+      "image": {
+        "id": null,
+        "filename": "/cervezas/cask-del-mes.svg",
+        "alt": "Lata de Cask del mes",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "line": "cask",
+      "available": true,
+      "images": []
+    }
+  },
+  {
+    "slug": "sidra-maravilla",
+    "name": "Sidra Maravilla",
+    "position": 9,
+    "content": {
+      "_uid": "cerveza-sidra-maravilla",
+      "component": "cerveza",
+      "name": "Sidra Maravilla",
+      "style": "Sidra natural",
+      "style__i18n__en": "Natural cider",
+      "description": "Texto de ejemplo: manzana fermentada, seca y con burbuja fina.",
+      "description__i18n__en": "Sample text: fermented apple, dry, with a fine bubble.",
+      "abv": "5.5",
+      "notes": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: notas completas, ingredientes y la historia detrás."
+              }
+            ]
+          }
+        ]
+      },
+      "notes__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: full notes, ingredients and the story behind it."
+              }
+            ]
+          }
+        ]
+      },
+      "image": {
+        "id": null,
+        "filename": "/cervezas/sidra-maravilla.svg",
+        "alt": "Lata de Sidra Maravilla",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "line": "sidra",
+      "available": true,
+      "images": []
+    }
+  },
+  {
+    "slug": "super-tonico",
+    "name": "Súper Tónico",
+    "position": 10,
+    "content": {
+      "_uid": "cerveza-super-tonico",
+      "component": "cerveza",
+      "name": "Súper Tónico",
+      "style": "Fermento de jitomate",
+      "style__i18n__en": "Fermented tomato",
+      "description": "Texto de ejemplo: jitomate, tomate y jalapeño fermentados.",
+      "description__i18n__en": "Sample text: fermented tomato, tomatillo and jalapeño.",
+      "abv": "0",
+      "notes": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Texto de ejemplo: notas completas, ingredientes y la historia detrás."
+              }
+            ]
+          }
+        ]
+      },
+      "notes__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sample text: full notes, ingredients and the story behind it."
+              }
+            ]
+          }
+        ]
+      },
+      "image": {
+        "id": null,
+        "filename": "/cervezas/super-tonico.svg",
+        "alt": "Lata de Súper Tónico",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "line": "tonico",
+      "available": true,
+      "images": []
     }
   }
 ]

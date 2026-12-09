@@ -24,13 +24,47 @@
   --color-ladrillo: #913826;
   --color-malta: #5d2100;
   --color-coral: #db4a36;
+  /* Los tres de abajo los elegí yo para que las familias nuevas no salieran
+     en negro. No son colores de marca: en cuanto el cliente diga los suyos
+     se cambian aquí, o desde Storyblok en el campo "Color" de la familia */
+  --color-roble: #8a6a3b;    /* Cask Ale: la barrica */
+  --color-manzana: #6f8f45;  /* Sidra */
+  --color-tonico: #1f6f5c;   /* Súper Tónico */
 
-  /* Tipografía (moodboard): Roboto Condensed para títulos, Archivo para texto */
-  --font-display: "Roboto Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  /* Tipografía (moodboard): Roboto Condensed para títulos, Archivo para texto.
+     Los dos archivos viven en app/fuentes y los carga el layout; aquí solo
+     se les pone nombre. El respaldo es por si el archivo no cargara. */
+  --font-display: var(--fuente-titulos), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
 
   /* Esquinas redondeadas de fotos y tarjetas */
   --radius-pieza: 0.375rem;
+
+  /* Tamaños de logo.
+     Van por el PAPEL que juega el logo, no por la página donde cae. Así
+     dos logos que hacen lo mismo se ven del mismo tamaño aunque estén en
+     secciones distintas, y para cambiarlos hay un solo lugar: aquí.
+
+       titulo — el logo hace de título de una sección (los venues)
+       pieza  — el logo manda sobre una foto (el mosaico de la portada)
+       muro   — una marca entre muchas (Dónde encontrarnos)
+       caja   — el logo firma un cuadro de texto (cada venue)
+
+     Las medidas de laptop están más abajo, en su media query. */
+  --logo-titulo: 2.75rem;
+  --logo-pieza: 6rem;
+  --logo-muro: 3rem;
+  --logo-caja: 2.25rem;
+  /* icono — una marca chica al lado de un texto (el estilo de cerveza) */
+  --logo-icono: 2rem;
+
+  /* Espacio entre una línea y el texto que tiene arriba o abajo */
+  --espacio-linea: 1.25rem;
+  /* Aire entre el borde de una tarjeta con foto y su contenedor */
+  --espacio-tarjeta: 1.25rem;
+  /* Las mayúsculas dejan un hueco bajo la línea base, así que el título se
+     baja un poco para que se vea a la mitad de su banda */
+  --ajuste-optico: 0.375rem;
 }
 
 /* ---------- Espacios: una sola regla para todo el sitio ---------- */
@@ -42,6 +76,8 @@
   margin: 0.625rem auto;
   width: calc(100% - 1.25rem);
   border: 1px solid var(--color-linea);
+  /* Arriba no lleva línea: la dibuja el menú, que se queda fija al hacer scroll */
+  border-top: 0;
   @media (width >= 48rem) {
     margin-block: 1.25rem;
     width: calc(100% - 2.5rem);
@@ -61,8 +97,7 @@
    48 px en laptop). La primera sección de la página no lleva línea. */
 @utility seccion {
   border-top: 1px solid var(--color-linea);
-  padding-block: 2rem;
-  @media (width >= 48rem) { padding-block: 2.5rem; }
+  padding-block: var(--espacio-linea);
 }
 main > * > .seccion:first-child,
 main > .seccion:first-child {
@@ -71,8 +106,7 @@ main > .seccion:first-child {
 
 /* Separación estándar entre el encabezado de una sección y su contenido */
 @utility bajo-cabecera {
-  margin-top: 1.5rem;
-  @media (width >= 48rem) { margin-top: 2rem; }
+  margin-top: var(--espacio-linea);
 }
 
 /* Cancela los márgenes laterales: el bloque llega hasta los dos rieles */
@@ -80,6 +114,12 @@ main > .seccion:first-child {
   margin-inline: -1.25rem;
   @media (width >= 48rem) { margin-inline: -2rem; }
   @media (width >= 64rem) { margin-inline: -3rem; }
+}
+
+/* Hueco de una tarjeta con foto dentro de su celda, igual en todo el sitio */
+@utility celda-tarjeta {
+  padding: var(--espacio-tarjeta);
+  border-color: var(--color-linea);
 }
 
 /* Fotos y tarjetas: borde fino con las esquinas redondeadas */
@@ -94,16 +134,167 @@ main > .seccion:first-child {
 @utility cabecera {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  /* A la izquierda y centrados verticalmente entre sí */
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-bottom: 1rem;
+  /* Mismo aire arriba y abajo: el título queda a la mitad de su banda */
+  padding-top: var(--ajuste-optico);
+  padding-bottom: calc(var(--espacio-linea) - var(--ajuste-optico));
   border-bottom: 1px solid var(--color-linea);
   /* El texto se queda en su margen, pero la línea llega hasta los rieles */
   margin-inline: -1.25rem;
   padding-inline: 1.25rem;
   @media (width >= 48rem) { margin-inline: -2rem; padding-inline: 2rem; }
   @media (width >= 64rem) { margin-inline: -3rem; padding-inline: 3rem; }
+}
+
+/* Una banda de contenido con su línea fina abajo, que llega hasta los dos
+   rieles igual que la de .cabecera. A diferencia de .cabecera, no impone
+   cómo se acomoda lo de adentro: sirve para una retícula, una columna o lo
+   que haga falta. */
+@utility banda {
+  padding-bottom: var(--espacio-linea);
+  border-bottom: 1px solid var(--color-linea);
+  /* El texto se queda en su margen, pero la línea llega hasta los rieles */
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { margin-inline: -2rem; padding-inline: 2rem; }
+  @media (width >= 64rem) { margin-inline: -3rem; padding-inline: 3rem; }
+}
+
+/* Igual que .cabecera, pero el título y su texto van uno debajo del otro.
+   Para portadas, donde el subtítulo es una bajada y no una columna aparte. */
+@utility cabecera-bloque {
+  display: block;
+  padding-top: var(--ajuste-optico);
+  padding-bottom: calc(var(--espacio-linea) - var(--ajuste-optico));
+  border-bottom: 1px solid var(--color-linea);
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { margin-inline: -2rem; padding-inline: 2rem; }
+  @media (width >= 64rem) { margin-inline: -3rem; padding-inline: 3rem; }
+}
+
+/* La misma línea, pero dentro de una tarjeta: no llega a los rieles, se
+   queda en el ancho de la tarjeta. Separa el título de su texto. */
+@utility bajo-titulo {
+  padding-bottom: 0.875rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+/* ---------- Familias de cerveza ---------- */
+/* Cada familia trae su color en --familia. La pleca es la barra gruesa que
+   encabeza su sección: es lo único de color sólido en la página, y por eso
+   basta para identificarla sin recargar el resto. */
+@utility pleca {
+  height: 0.5rem;
+  background-color: var(--familia, var(--color-carbon));
+}
+
+/* El punto de color del menú de familias y de las fichas */
+@utility punto-familia {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--familia, var(--color-carbon));
+}
+
+/* ---------- Venues ----------
+   Cada lugar trae su color en --venue y, calculada desde él, la tinta que
+   se lee encima en --venue-tinta (ver lib/color.js). Las dos salen del
+   style de la sección, así que todo lo de adentro las hereda sin repetir
+   el color en ninguna clase. Sin color capturado, el respaldo es el carbón
+   de siempre y nada se ve roto. */
+
+/* El banner del título: la banda de color que encabeza al venue. Es lo
+   único de color sólido de la sección —igual que la pleca de las familias
+   de cerveza—, y con eso basta para identificar el lugar. */
+.banda-venue {
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-pieza);
+  background-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+@media (width >= 48rem) {
+  .banda-venue {
+    min-height: 6.5rem;
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* El cuadro de texto: el logo, lo que se cuenta del lugar, sus datos y sus
+   botones, todo dentro de un marco igual al de las fotos. */
+.caja-venue {
+  padding: 1.5rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pieza);
+  background-color: var(--color-crema);
+}
+@media (width >= 48rem) {
+  .caja-venue { padding: 2rem; }
+}
+
+/* ---------- Vista rápida: la ventana que se abre encima ---------- */
+/* Se usa <dialog> del navegador: trae gratis el cierre con Escape, el foco
+   atrapado dentro y el fondo inerte. Solo hay que vestirlo. */
+.ventana {
+  width: min(58rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  /* Centrada en la pantalla: sin esto el navegador la pega arriba */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--color-carbon);
+}
+.ventana::backdrop {
+  background-color: rgb(26 26 24 / 0.55);
+}
+.ventana-marco {
+  position: relative;
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pieza);
+  background-color: var(--color-crema);
+}
+.ventana-cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-crema);
+  border: 1px solid var(--color-linea);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ventana-cerrar:hover,
+.ventana-cerrar:focus-visible {
+  background-color: var(--color-carbon);
+  color: var(--color-crema);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ventana[open] {
+    animation: ventana-entra 0.22s ease-out;
+  }
+}
+@keyframes ventana-entra {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ---------- Tipografía: escala fija ---------- */
@@ -135,10 +326,17 @@ main > .seccion:first-child {
 /* Frase grande y ligera (Archivo Thin en el moodboard) */
 @utility texto-lead {
   font-family: var(--font-sans);
-  font-weight: 200;
+  font-weight: 100;
   font-size: clamp(1.375rem, 2.4vw, 2rem);
   line-height: 1.2;
 }
+/* Texto de apoyo (h3 de la guía): Archivo Thin */
+@utility texto-apoyo {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  line-height: 1.45;
+}
+
 /* Etiquetas pequeñas: ESTILO, ABV, CONTACTO… */
 @utility etiqueta {
   font-family: var(--font-sans);
@@ -155,13 +353,16 @@ html {
   background-color: var(--color-crema);
   color: var(--color-carbon);
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem; /* que los anclas no queden debajo del menú fijo */
+  /* Que las anclas no queden debajo del menú fijo. Es el alto de la barra
+     (64 px en celular, 72 en laptop) más un respiro, para que el título de
+     la sección no llegue pegado al menú. */
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -172,12 +373,51 @@ h1, h2, h3 {
   line-height: 1;
 }
 
+/* Un solo interlineado para todo el texto corrido del sitio */
+p, li, dd, address { line-height: 1.45; }
+
+/* Texto justificado, con separación silábica automática para que no se
+   abran huecos grandes entre palabras. Se quedan fuera:
+   - los textos centrados (tarjetas sobre foto) y las etiquetas en mayúsculas;
+   - todo lo que va dentro de una tarjeta.
+   Esto último importa: la justificación se HEREDA. Si se justifica el <li>
+   que envuelve una tarjeta, se justifican también su título, su etiqueta y
+   su botón, y en una columna angosta —dos eventos en un celular, 184 px—
+   las palabras quedan separadas por huecos enormes. En las tarjetas el
+   texto va alineado a la izquierda y se lee igual en celular y en laptop. */
+p:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+li:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Red de seguridad: un título, una etiqueta o un botón nunca se justifican,
+   venga de donde venga la herencia. */
+:where(.titulo-1, .titulo-2, .titulo-3, .etiqueta, .boton, .boton-secundario) {
+  text-align: start;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+:where(.text-center) :where(.titulo-1, .titulo-2, .titulo-3, .etiqueta) {
+  text-align: center;
+}
+
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-/* ---------- Botones: blancos con línea negra; negros al pasar el mouse ---------- */
+/* ---------- Botones ----------
+   Pastilla con una flecha delante del texto. El principal va relleno en hueso
+   con el texto oscuro; el secundario solo lleva el borde. Al pasar el mouse
+   los dos cambian al color contrario (negativo). Dentro de .sobre-foto o del
+   pie de página toman la versión para fondo oscuro, sin tocar el componente.
+   Los botones son solo texto: sin flecha ni ícono añadido. Un botón que
+   lleva únicamente un signo (las flechas del carrusel) añade .boton-icono
+   para quedar redondo. */
 
 .boton,
 .boton-secundario {
@@ -185,37 +425,125 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem; /* 44 px: área cómoda para el dedo */
-  padding: 0.625rem 1.25rem;
-  border: 1px solid var(--color-carbon);
-  border-radius: 0;
-  background-color: var(--color-crema);
-  color: var(--color-carbon);
+  min-height: 2.25rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* En pantallas táctiles el botón crece a 44 px de alto, el área cómoda
+   para el dedo; con mouse se queda del tamaño chico. */
+@media (hover: none) {
+  .boton,
+  .boton-secundario { min-height: 2.75rem; }
+}
+/* Sobre fondo claro */
+.boton {
+  background-color: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-crema);
 }
 .boton:hover,
-.boton-secundario:hover {
+.boton:focus-visible {
+  background-color: transparent;
+  color: var(--color-carbon);
+}
+.boton-secundario {
+  background-color: transparent;
+  border-color: var(--color-carbon);
+  color: var(--color-carbon);
+}
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
   background-color: var(--color-carbon);
   color: var(--color-crema);
 }
 
-/* Sobre fotos oscuras: botón blanco; al pasar el mouse, negro */
+/* Sobre foto o fondo oscuro: el negativo al revés */
 .sobre-foto .boton,
-.sobre-foto .boton-secundario {
+footer .boton {
+  background-color: var(--color-crema);
   border-color: var(--color-crema);
+  color: var(--color-carbon);
 }
 .sobre-foto .boton:hover,
-.sobre-foto .boton-secundario:hover {
-  background-color: var(--color-carbon);
-  border-color: var(--color-carbon);
+.sobre-foto .boton:focus-visible,
+footer .boton:hover,
+footer .boton:focus-visible {
+  background-color: transparent;
   color: var(--color-crema);
+}
+.sobre-foto .boton-secundario,
+footer .boton-secundario {
+  background-color: transparent;
+  border-color: var(--color-crema);
+  color: var(--color-crema);
+}
+.sobre-foto .boton-secundario:hover,
+.sobre-foto .boton-secundario:focus-visible,
+footer .boton-secundario:hover,
+footer .boton-secundario:focus-visible {
+  background-color: var(--color-crema);
+  color: var(--color-carbon);
+}
+
+/* Botones de un venue: el color del lugar entra barriendo de izquierda a
+   derecha, no aparece de golpe. Es el mismo botón de siempre —mismo alto,
+   misma pastilla, mismo foco—, solo cambia con qué se llena.
+
+   El barrido es una capa detrás del texto (::before) que crece en X. Se
+   anima "transform", que el navegador resuelve sin volver a pintar la
+   página, así que no cuesta nada ni en celular. El "overflow: hidden" es
+   lo que recorta esa capa a la pastilla. */
+.boton-venue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.boton-venue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--venue, var(--color-carbon));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Al barrer, el fondo propio del botón se queda quieto: lo que se ve es la
+   capa de color encima de él. Por eso se fija el background-color, que si
+   no la regla de ".boton:hover" lo volvería transparente a media animación */
+.boton-venue:hover,
+.boton-venue:focus-visible {
+  background-color: var(--color-carbon);
+  border-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+.boton-venue:hover::before,
+.boton-venue:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* El secundario no barre —dos barridos juntos marean—: se rellena del color
+   del lugar de un tirón, con la misma transición que cualquier botón */
+.boton-venue-sec:hover,
+.boton-venue-sec:focus-visible {
+  background-color: var(--venue, var(--color-carbon));
+  border-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+
+/* Quien pidió menos movimiento ve el color, no el barrido */
+@media (prefers-reduced-motion: reduce) {
+  .boton-venue::before { transition: none; }
 }
 
 /* Enlace de texto con flecha (enlaces secundarios, pie de página) */
@@ -266,7 +594,7 @@ h1, h2, h3 {
   inset-inline: calc(-0.625rem - 1px);
   border-top: 1px solid var(--color-linea);
 }
-.linea-pasante::before { top: -1px; }
+.linea-pasante::before { top: 0; }
 .linea-pasante::after { bottom: -1px; }
 @media (width >= 48rem) {
   .linea-pasante::before,
@@ -279,4 +607,131 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* Saltar al contenido.
+   Para quien navega con teclado: el primer tabulador de la página ofrece
+   brincarse el menú entero. No se ve hasta que se le pone el foco, y
+   entonces aparece arriba a la izquierda como un botón normal del sitio. */
+.salto-contenido {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  /* Fuera de la pantalla mientras no tenga el foco. No se usa display:none
+     ni visibility:hidden porque eso también lo sacaría del recorrido del
+     tabulador, que es justo para lo que sirve. */
+  transform: translateY(calc(-100% - 1.5rem));
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--color-carbon);
+  color: var(--color-crema);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 150ms ease-out;
+}
+/* Va con :focus y no con :focus-visible a propósito: a este enlace solo se
+   llega con teclado, así que cualquier foco debe mostrarlo. Con
+   :focus-visible algunos navegadores lo dejaban enfocado pero invisible, y
+   entonces no sirve de nada. */
+.salto-contenido:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-crema);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .salto-contenido { transition: none; }
+}
+
+/* Al seleccionar texto, el ámbar de la marca en vez del azul del navegador.
+   Es un detalle chico, pero el azul del sistema es lo único en todo el
+   sitio que no sale de la paleta de Hércules. */
+::selection {
+  background-color: var(--color-ambar);
+  color: var(--color-carbon);
+}
+
+/* Subrayado que crece.
+   Para los sublinks del menú: al pasar el cursor, una raya fina sale desde
+   la izquierda hasta cubrir la palabra, en vez de prenderse de golpe. Es el
+   mismo gesto de las líneas que dividen el sitio, pero en movimiento.
+   Sale igual al llegar con el tabulador y se queda puesta en la página
+   donde uno está. */
+.subraya {
+  position: relative;
+}
+.subraya::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.375rem;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.subraya:hover::after,
+.subraya:focus-visible::after,
+.subraya[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+/* En celular la fila arranca con sangría y no tiene hueco a la derecha */
+@media (width < 80rem) {
+  .subraya::after { left: 1rem; right: auto; width: calc(100% - 1rem); bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subraya::after { transition: none; }
+}
+
+/* Botón redondo de red social, en el pie de página.
+   Sigue la misma línea que los demás botones del sitio —pastilla, borde
+   fino, se rellena al pasar el cursor— pero en círculo, porque adentro va
+   un ícono y no una palabra. */
+.boton-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-crema) 40%, transparent);
+  border-radius: 9999px;
+  color: var(--color-crema);
+  transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+.boton-red:focus-visible {
+  outline: 2px solid var(--color-crema);
+  outline-offset: 3px;
+}
+/* Al pasar el cursor NO se invierte, a diferencia de los demás botones:
+   invertirlo obligaría a cambiarle el color al logo de Facebook, y sus
+   reglas de marca lo prohíben. En vez de eso se marca el borde y se pone
+   un velo tenue detrás. El logo se queda como su dueño lo publicó. */
+@media (hover: hover) and (pointer: fine) {
+  .boton-red:hover {
+    border-color: var(--color-crema);
+    background-color: color-mix(in srgb, var(--color-crema) 14%, transparent);
+  }
+}
+
+/* Los logos crecen de tableta en adelante. Es el único lugar donde se
+   ajustan: los componentes solo piden --logo-titulo, --logo-pieza o
+   --logo-muro según el papel que haga el logo ahí. */
+@media (width >= 48rem) {
+  :root {
+    --logo-titulo: 3.5rem;
+    --logo-pieza: 7rem;
+    --logo-muro: 4rem;
+    --logo-icono: 2.5rem;
+    --logo-caja: 2.75rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --logo-pieza: 8rem;
+  }
 }
