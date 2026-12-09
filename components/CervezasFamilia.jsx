@@ -1,6 +1,8 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import Carril from "./Carril";
+import Ventana from "./Ventana";
+import FotosEnMarco from "./FotosEnMarco";
 
 // Las cervezas de una familia, en fichas de dos columnas que se recorren con
 // las flechas — las mismas que la cartelera, para que el sitio se comporte
@@ -17,31 +19,14 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
     comprar: "Comprar",
     cerrar: "Cerrar",
     estilo: "Estilo",
+    foto: "Foto",
     anterior: "Anterior",
     siguiente: "Siguiente",
     ...textos,
   };
 
   const [ventana, setVentana] = useState(null);
-  const dialogo = useRef(null);
   const cerrar = useCallback(() => setVentana(null), []);
-
-  useEffect(() => {
-    const d = dialogo.current;
-    if (!d) return;
-    if (ventana && !d.open) d.showModal();
-    if (!ventana && d.open) d.close();
-  }, [ventana]);
-
-  // Con la ventana abierta, la página de atrás no se mueve
-  useEffect(() => {
-    if (!ventana) return;
-    const previo = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previo;
-    };
-  }, [ventana]);
 
   // Familia sin cervezas todavía.
   //
@@ -85,7 +70,15 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
         // Dos en celular, tres en tableta, cuatro en laptop. La lata es
         // vertical: entre más angosta la columna, mejor le queda, y así se
         // comparan varias a la vez, que es para lo que sirve esta retícula.
-        anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l [&>*:last-child]:border-r"
+        //
+        // La línea que cierra la última columna solo se pone cuando hay
+        // cervezas suficientes para llenar el renglón. Con una o dos, esa
+        // línea quedaba flotando a un cuarto del ancho, con media página en
+        // blanco a su derecha, y se leía como un error en vez de como un
+        // remate. Esto se nota en las familias que apenas arrancan.
+        anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l ${
+          cervezas.length >= 4 ? "[&>*:last-child]:border-r" : ""
+        }`}
       >
         {cervezas.map((c) => (
           <article key={c.slug} className="celda-tarjeta flex flex-col">
@@ -124,30 +117,43 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
       </Carril>
 
       {/* Vista rápida: la ficha completa encima de la página */}
-      <dialog
-        ref={dialogo}
-        onClose={cerrar}
-        onClick={(e) => {
-          if (e.target === dialogo.current) cerrar();
-        }}
-        aria-label={ventana?.nombre || t.vistaRapida}
-        className="ventana"
+      <Ventana
+        abierta={Boolean(ventana)}
+        cerrar={cerrar}
+        etiqueta={ventana?.nombre || t.vistaRapida}
+        textoCerrar={t.cerrar}
       >
         {ventana && (
-          <div className="ventana-marco">
-            <button type="button" onClick={cerrar} aria-label={t.cerrar} className="ventana-cerrar">
-              <span aria-hidden="true">✕</span>
-            </button>
+          <>
 
             {/* En laptop: el texto a la izquierda y la lata a la derecha.
                 En celular la lata va arriba, que es como se mira un
                 teléfono: primero la foto, luego la ficha. */}
             <div className="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:divide-x md:divide-linea">
               <div className="order-2 flex flex-col justify-center bg-crema px-6 pb-7 pt-2 md:order-1 md:p-10">
-                <p className="etiqueta flex items-center gap-2 text-tenue">
-                  <span aria-hidden="true" className="punto-familia" />
-                  {ventana.familia}
-                </p>
+                {/* El renglón de arriba: la familia con su punto de color a
+                    la izquierda y, a la derecha, el icono del estilo —ale,
+                    lager, salvaje—. Ese espacio estaba vacío y es donde el
+                    icono cae sin estorbarle al nombre.
+
+                    Se dibuja en un solo tono, como el muro de logos: así
+                    los tres iconos se ven parejos suba quien suba el
+                    archivo. Si marketing no carga ninguno, sale el logo de
+                    la casa, que es lo que hay hasta que tengan los suyos. */}
+                <div className="flex items-center justify-between gap-4">
+                  <p className="etiqueta flex items-center gap-2 text-tenue">
+                    <span aria-hidden="true" className="punto-familia" />
+                    {ventana.familia}
+                  </p>
+                  {ventana.icono && (
+                    <img
+                      src={ventana.icono}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-[var(--logo-icono)] w-auto max-w-[var(--logo-icono)] shrink-0 object-contain opacity-70 [filter:brightness(0)]"
+                    />
+                  )}
+                </div>
                 <h3 className="titulo-2 bajo-titulo mt-3">{ventana.nombre}</h3>
 
                 {/* Estilo, grados y descripción son un mismo listado: cada
@@ -181,19 +187,39 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
                 )}
               </div>
 
+              {/* Con varias fotos cargadas, la ventana enseña una galería
+                  que se va fundiendo sola, igual que la portada: la lata
+                  recortada sirve para elegir en la tarjeta, pero aquí hay
+                  lugar para enseñar la cerveza servida, la etiqueta de
+                  cerca, dónde se toma.
+
+                  Con una sola foto se queda la lata como estaba, flotando
+                  sobre el fondo sin marco: una lata recortada metida en un
+                  marco con fondo se ve peor que suelta. */}
               <div className="order-1 flex items-center justify-center px-8 pb-4 pt-8 md:order-2 md:p-10">
-                {ventana.foto && (
-                  <img
-                    src={ventana.foto}
-                    alt={ventana.nombre}
-                    className="max-h-[32vh] w-auto max-w-full object-contain md:max-h-[52vh]"
-                  />
+                {ventana.fotos?.length > 1 ? (
+                  <div className="w-full">
+                    <FotosEnMarco
+                      fotos={ventana.fotos}
+                      t={t}
+                      proporcion="aspect-[4/3]"
+                      sizes="(min-width: 768px) 42vw, 84vw"
+                    />
+                  </div>
+                ) : (
+                  ventana.foto && (
+                    <img
+                      src={ventana.foto}
+                      alt={ventana.nombre}
+                      className="max-h-[32vh] w-auto max-w-full object-contain md:max-h-[52vh]"
+                    />
+                  )
                 )}
               </div>
             </div>
-          </div>
+          </>
         )}
-      </dialog>
+      </Ventana>
     </>
   );
 }

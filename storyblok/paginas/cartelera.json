@@ -26,9 +26,132 @@
       "images": []
     },
     {
+      "_uid": "37e6b749-fde7-4c8d-a0c8-d19ec9d5260c",
+      "component": "agenda",
+      "anchor": "agenda",
+      "title": "Actividades semanales",
+      "title__i18n__en": "Weekly activities",
+      "intro": "Lo que se repite cada semana. No hace falta boleto.",
+      "intro__i18n__en": "What happens every week. No ticket needed.",
+      "items": [
+        {
+          "_uid": "actividad-0",
+          "component": "evento",
+          "day": "Lunes",
+          "day__i18n__en": "Monday",
+          "title": "Lunes de tacos",
+          "title__i18n__en": "Taco Monday",
+          "place": "Jardín Hércules",
+          "time": "14:00 a 22:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-grifo.jpg",
+            "alt": "Lunes de tacos",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "lun"
+        },
+        {
+          "_uid": "actividad-1",
+          "component": "evento",
+          "day": "Martes",
+          "day__i18n__en": "Tuesday",
+          "title": "Martes de barril",
+          "title__i18n__en": "Keg Tuesday",
+          "place": "Taberna Hércules",
+          "time": "17:00 a 23:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/edificio.jpg",
+            "alt": "Martes de barril",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "mar"
+        },
+        {
+          "_uid": "actividad-2",
+          "component": "evento",
+          "day": "Miércoles",
+          "day__i18n__en": "Wednesday",
+          "title": "Miércoles de mercado",
+          "title__i18n__en": "Market Wednesday",
+          "place": "Jardín Hércules",
+          "time": "12:00 a 20:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Miércoles de mercado",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "mie"
+        },
+        {
+          "_uid": "actividad-3",
+          "component": "evento",
+          "day": "Jueves",
+          "day__i18n__en": "Thursday",
+          "title": "Jueves de catas",
+          "title__i18n__en": "Tasting Thursday",
+          "place": "Salón Salvaje",
+          "time": "19:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "Jueves de catas",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "jue"
+        },
+        {
+          "_uid": "actividad-4",
+          "component": "evento",
+          "day": "Viernes",
+          "day__i18n__en": "Friday",
+          "title": "Viernes de música en vivo",
+          "title__i18n__en": "Live music Friday",
+          "place": "Jardín Hércules",
+          "time": "20:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "Viernes de música en vivo",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "vie"
+        }
+      ],
+      "note": "Texto de ejemplo: horarios sujetos a cambio.",
+      "note__i18n__en": "Sample text: times may change."
+    },
+    {
       "_uid": "conciertos",
       "component": "cartelera",
-      "display": "carrusel",
+      "display": "flyers",
       "title": "Conciertos",
       "title__i18n__en": "Concerts",
       "intro": "Las fechas grandes del año. Los boletos se apartan desde cada evento.",
@@ -206,122 +329,6 @@
             "linktype": "url",
             "fieldtype": "multilink",
             "cached_url": "/contacto"
-          }
-        }
-      ]
-    },
-    {
-      "_uid": "actividades",
-      "component": "cartelera",
-      "display": "carrusel",
-      "title": "Actividades semanales",
-      "title__i18n__en": "Weekly activities",
-      "intro": "Lo que se repite cada semana. No hace falta boleto.",
-      "intro__i18n__en": "What happens every week. No ticket needed.",
-      "items": [
-        {
-          "_uid": "actividad-0",
-          "component": "evento",
-          "day": "Lunes",
-          "day__i18n__en": "Monday",
-          "title": "Lunes de tacos",
-          "title__i18n__en": "Taco Monday",
-          "place": "Jardín Hércules",
-          "time": "14:00 a 22:00",
-          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-          "text__i18n__en": "Sample text: what it is and whether to book.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/cerveza-grifo.jpg",
-            "alt": "Lunes de tacos",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "actividad-1",
-          "component": "evento",
-          "day": "Martes",
-          "day__i18n__en": "Tuesday",
-          "title": "Martes de barril",
-          "title__i18n__en": "Keg Tuesday",
-          "place": "Taberna Hércules",
-          "time": "17:00 a 23:00",
-          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-          "text__i18n__en": "Sample text: what it is and whether to book.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/edificio.jpg",
-            "alt": "Martes de barril",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "actividad-2",
-          "component": "evento",
-          "day": "Miércoles",
-          "day__i18n__en": "Wednesday",
-          "title": "Miércoles de mercado",
-          "title__i18n__en": "Market Wednesday",
-          "place": "Jardín Hércules",
-          "time": "12:00 a 20:00",
-          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-          "text__i18n__en": "Sample text: what it is and whether to book.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/muro.jpg",
-            "alt": "Miércoles de mercado",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "actividad-3",
-          "component": "evento",
-          "day": "Jueves",
-          "day__i18n__en": "Thursday",
-          "title": "Jueves de catas",
-          "title__i18n__en": "Tasting Thursday",
-          "place": "Salón Salvaje",
-          "time": "19:00",
-          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-          "text__i18n__en": "Sample text: what it is and whether to book.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/almacen.jpg",
-            "alt": "Jueves de catas",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          }
-        },
-        {
-          "_uid": "actividad-4",
-          "component": "evento",
-          "day": "Viernes",
-          "day__i18n__en": "Friday",
-          "title": "Viernes de música en vivo",
-          "title__i18n__en": "Live music Friday",
-          "place": "Jardín Hércules",
-          "time": "20:00",
-          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-          "text__i18n__en": "Sample text: what it is and whether to book.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/jardin-noche.jpg",
-            "alt": "Viernes de música en vivo",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
           }
         }
       ]

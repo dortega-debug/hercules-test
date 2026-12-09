@@ -1,6 +1,13 @@
 import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
+import { encuadre, enlace, foto, srcSet } from "@/lib/utilidades";
 import Acciones from "./Acciones";
 import Carril from "./Carril";
+import Flyers from "./Flyers";
+
+const MESES = {
+  es: ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
+  en: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
+};
 
 const textos = {
   es: {
@@ -8,12 +15,28 @@ const textos = {
     siguiente: "Siguiente",
     eventos: "Eventos",
     vacia: "Estamos armando la próxima cartelera. Vuelve en unos días.",
+    verMas: "Ver más",
+    cerrar: "Cerrar",
+    detalle: "Detalle del evento",
+    cuando: "Cuándo",
+    hora: "Hora",
+    lugar: "Lugar",
+    deQueVa: "De qué va",
+    comprar: "Comprar boletos",
   },
   en: {
     anterior: "Previous",
     siguiente: "Next",
     eventos: "Events",
     vacia: "We're putting the next listings together. Check back in a few days.",
+    verMas: "See more",
+    cerrar: "Close",
+    detalle: "Event details",
+    cuando: "When",
+    hora: "Time",
+    lugar: "Where",
+    deQueVa: "About",
+    comprar: "Buy tickets",
   },
 };
 
@@ -62,6 +85,51 @@ export default function Cartelera({ blok }) {
   // siguiente sección: así el divisor entre fichas llega de borde a borde
   // en vez de morirse en el aire.
   const hayAcciones = Boolean((blok.button_label && blok.button_link) || (blok.link_label && blok.link));
+
+  // Flyers: el cartel manda y el detalle se abre encima.
+  //
+  // Los datos se preparan aquí, en el servidor, y la pieza de abajo solo
+  // pinta: así las fotos salen ya con sus medidas y el navegador no tiene
+  // que resolver nada antes de enseñar la primera.
+  if (blok.display === "flyers") {
+    const paraFlyers = eventos.map((ev) => {
+      const trozos = typeof ev.date === "string" ? ev.date.slice(0, 10).split("-") : null;
+      const href = enlace(ev.link, blok._idioma);
+      return {
+        key: ev._uid,
+        dia: trozos?.[2],
+        mes: trozos ? MESES[blok._idioma]?.[Number(trozos[1]) - 1] : null,
+        cuando: trozos ? `${trozos[2]} ${MESES[blok._idioma]?.[Number(trozos[1]) - 1] || ""}`.trim() : null,
+        diaSemana: ev.day?.trim() || null,
+        title: ev.title,
+        place: ev.place,
+        time: ev.time,
+        text: ev.text,
+        href,
+        fuera: Boolean(href?.startsWith("http")),
+        linkLabel: ev.link_label,
+        foto: ev.image?.filename
+          ? {
+              src: foto(ev.image, 900),
+              srcSet: srcSet(ev.image, [400, 800, 1200]),
+              alt: ev.image.alt || ev.title || "",
+              estilo: { objectPosition: encuadre(ev.image) },
+            }
+          : null,
+      };
+    });
+
+    return (
+      <section {...storyblokEditable(blok)} id={ancla} className={`seccion ${hayAcciones ? "" : "pb-0!"}`}>
+        <Flyers eventos={paraFlyers} t={t} cabecera={cabecera} etiqueta={blok.title || t.eventos} />
+        {hayAcciones && (
+          <div className="contenedor">
+            <Acciones blok={blok} className="mt-8" />
+          </div>
+        )}
+      </section>
+    );
+  }
 
   if (blok.display !== "cuadricula") {
     return (

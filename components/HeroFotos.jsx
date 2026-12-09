@@ -16,19 +16,37 @@ import { useEffect, useRef, useState } from "react";
 // interactuando con ella (el cursor encima, el dedo sobre la foto o el
 // teclado en los puntos) y vuelve a andar al soltarla. Los puntos sirven
 // para saltar a una foto.
-export default function HeroFotos({ fotos, t, sizes = "100vw", marco = false, espera = 3500 }) {
+export default function HeroFotos({
+  fotos,
+  t,
+  sizes = "100vw",
+  marco = false,
+  espera = 3500,
+  // Milisegundos de retraso antes del primer cambio. Sirve cuando hay dos
+  // galerías a la vista —los venues en columnas—: sin esto cambian las dos
+  // en el mismo instante y se leen como una sola pieza en vez de como dos
+  // lugares distintos. Después del primer cambio el ritmo es el de siempre.
+  desfase = 0,
+}) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
+  const [arrancado, setArrancado] = useState(desfase === 0);
   const varias = fotos.length > 1;
   const ancla = useRef(null);
+
+  useEffect(() => {
+    if (arrancado) return;
+    const id = setTimeout(() => setArrancado(true), desfase);
+    return () => clearTimeout(id);
+  }, [arrancado, desfase]);
 
   // Cambio automático. Se reinicia cada vez que cambia la foto, así que
   // después de deslizar o de tocar un punto vuelve a esperar completo.
   useEffect(() => {
-    if (!varias || enUso) return;
+    if (!varias || enUso || !arrancado) return;
     const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), espera);
     return () => clearTimeout(id);
-  }, [actual, varias, enUso, fotos.length, espera]);
+  }, [actual, varias, enUso, arrancado, fotos.length, espera]);
 
   // Se detiene mientras la portada está "en uso": cursor encima, dedo sobre
   // la foto o foco del teclado dentro. Al salir, sigue sola.

@@ -1,4 +1,5 @@
 import Carril from "./Carril";
+import { tokenDeInstagram } from "@/lib/instagram-token";
 
 // Las fotos de Instagram en vivo, arriba del pie de página en todo el sitio.
 //
@@ -53,7 +54,9 @@ async function desdeBehold() {
 
 // La API de Instagram directo
 async function desdeInstagram() {
-  const token = process.env.INSTAGRAM_TOKEN;
+  // No se lee la variable directo: si la tarea diaria ya renovó el permiso,
+  // el bueno es el guardado, no el que se pegó a mano hace dos meses
+  const token = await tokenDeInstagram();
   if (!token) return null;
   const campos = "id,caption,media_type,media_url,permalink,thumbnail_url,username";
   try {
@@ -65,7 +68,8 @@ async function desdeInstagram() {
       // El caso típico: el permiso caducó (error 190)
       console.error(
         `[instagram] la API contestó ${res.status}. ` +
-          "Si es 400 o 401, lo más probable es que el token haya caducado: se renueva en developers.facebook.com.",
+          "Si es 400 o 401, lo más probable es que el permiso haya caducado. " +
+          "Revisa GET /api/instagram/refrescar para ver cuántos días le quedan.",
       );
       return null;
     }

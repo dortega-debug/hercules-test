@@ -19,7 +19,7 @@
           "_uid": "nav-1",
           "component": "nav_link",
           "label": "Quiénes somos",
-          "label__i18n__en": "Tours",
+          "label__i18n__en": "About us",
           "link": {
             "id": "",
             "url": "/cerveceria#quienes-somos",
@@ -30,10 +30,24 @@
           "children": []
         },
         {
+          "_uid": "2d93effa-2899-4571-ad01-843233fd2eca",
+          "component": "nav_link",
+          "label": "Producción",
+          "label__i18n__en": "Production",
+          "link": {
+            "id": "",
+            "url": "/cerveceria#tradicion",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria#tradicion"
+          },
+          "children": []
+        },
+        {
           "_uid": "nav-1",
           "component": "nav_link",
           "label": "Nuestras cervezas",
-          "label__i18n__en": "Tours",
+          "label__i18n__en": "Our beers",
           "link": {
             "id": "",
             "url": "/cerveceria#nuestras-cervezas",
@@ -44,10 +58,24 @@
           "children": []
         },
         {
+          "_uid": "3a6010e2-964b-4c96-bf50-15de5328fcad",
+          "component": "nav_link",
+          "label": "Otras bebidas fermentadas",
+          "label__i18n__en": "Other fermented drinks",
+          "link": {
+            "id": "",
+            "url": "/cerveceria#fermentadas",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria#fermentadas"
+          },
+          "children": []
+        },
+        {
           "_uid": "nav-1",
           "component": "nav_link",
           "label": "Dónde encontrarnos",
-          "label__i18n__en": "Tours",
+          "label__i18n__en": "Where to find us",
           "link": {
             "id": "",
             "url": "/cerveceria#donde-encontrarnos",
@@ -245,7 +273,7 @@
           "_uid": "nav-1",
           "component": "nav_link",
           "label": "Conocer más",
-          "label__i18n__en": "Tours",
+          "label__i18n__en": "Learn more",
           "link": {
             "id": "",
             "url": "https://hotelhercules.com/queretaro",
@@ -259,7 +287,7 @@
           "_uid": "nav-1",
           "component": "nav_link",
           "label": "Reservar",
-          "label__i18n__en": "Tours",
+          "label__i18n__en": "Book a room",
           "link": {
             "id": "",
             "url": "https://hotelhercules.com/queretaro",

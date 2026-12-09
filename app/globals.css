@@ -24,6 +24,12 @@
   --color-ladrillo: #913826;
   --color-malta: #5d2100;
   --color-coral: #db4a36;
+  /* Los tres de abajo los elegí yo para que las familias nuevas no salieran
+     en negro. No son colores de marca: en cuanto el cliente diga los suyos
+     se cambian aquí, o desde Storyblok en el campo "Color" de la familia */
+  --color-roble: #8a6a3b;    /* Cask Ale: la barrica */
+  --color-manzana: #6f8f45;  /* Sidra */
+  --color-tonico: #1f6f5c;   /* Súper Tónico */
 
   /* Tipografía (moodboard): Roboto Condensed para títulos, Archivo para texto.
      Los dos archivos viven en app/fuentes y los carga el layout; aquí solo
@@ -42,11 +48,15 @@
        titulo — el logo hace de título de una sección (los venues)
        pieza  — el logo manda sobre una foto (el mosaico de la portada)
        muro   — una marca entre muchas (Dónde encontrarnos)
+       caja   — el logo firma un cuadro de texto (cada venue)
 
      Las medidas de laptop están más abajo, en su media query. */
   --logo-titulo: 2.75rem;
   --logo-pieza: 6rem;
   --logo-muro: 3rem;
+  --logo-caja: 2.25rem;
+  /* icono — una marca chica al lado de un texto (el estilo de cerveza) */
+  --logo-icono: 2rem;
 
   /* Espacio entre una línea y el texto que tiene arriba o abajo */
   --espacio-linea: 1.25rem;
@@ -190,6 +200,44 @@ main > .seccion:first-child {
   height: 0.5rem;
   border-radius: 9999px;
   background-color: var(--familia, var(--color-carbon));
+}
+
+/* ---------- Venues ----------
+   Cada lugar trae su color en --venue y, calculada desde él, la tinta que
+   se lee encima en --venue-tinta (ver lib/color.js). Las dos salen del
+   style de la sección, así que todo lo de adentro las hereda sin repetir
+   el color en ninguna clase. Sin color capturado, el respaldo es el carbón
+   de siempre y nada se ve roto. */
+
+/* El banner del título: la banda de color que encabeza al venue. Es lo
+   único de color sólido de la sección —igual que la pleca de las familias
+   de cerveza—, y con eso basta para identificar el lugar. */
+.banda-venue {
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-pieza);
+  background-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+@media (width >= 48rem) {
+  .banda-venue {
+    min-height: 6.5rem;
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* El cuadro de texto: el logo, lo que se cuenta del lugar, sus datos y sus
+   botones, todo dentro de un marco igual al de las fotos. */
+.caja-venue {
+  padding: 1.5rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-pieza);
+  background-color: var(--color-crema);
+}
+@media (width >= 48rem) {
+  .caja-venue { padding: 2rem; }
 }
 
 /* ---------- Vista rápida: la ventana que se abre encima ---------- */
@@ -447,6 +495,57 @@ footer .boton-secundario:focus-visible {
   color: var(--color-carbon);
 }
 
+/* Botones de un venue: el color del lugar entra barriendo de izquierda a
+   derecha, no aparece de golpe. Es el mismo botón de siempre —mismo alto,
+   misma pastilla, mismo foco—, solo cambia con qué se llena.
+
+   El barrido es una capa detrás del texto (::before) que crece en X. Se
+   anima "transform", que el navegador resuelve sin volver a pintar la
+   página, así que no cuesta nada ni en celular. El "overflow: hidden" es
+   lo que recorta esa capa a la pastilla. */
+.boton-venue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.boton-venue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--venue, var(--color-carbon));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Al barrer, el fondo propio del botón se queda quieto: lo que se ve es la
+   capa de color encima de él. Por eso se fija el background-color, que si
+   no la regla de ".boton:hover" lo volvería transparente a media animación */
+.boton-venue:hover,
+.boton-venue:focus-visible {
+  background-color: var(--color-carbon);
+  border-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+.boton-venue:hover::before,
+.boton-venue:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* El secundario no barre —dos barridos juntos marean—: se rellena del color
+   del lugar de un tirón, con la misma transición que cualquier botón */
+.boton-venue-sec:hover,
+.boton-venue-sec:focus-visible {
+  background-color: var(--venue, var(--color-carbon));
+  border-color: var(--venue, var(--color-carbon));
+  color: var(--venue-tinta, var(--color-crema));
+}
+
+/* Quien pidió menos movimiento ve el color, no el barrido */
+@media (prefers-reduced-motion: reduce) {
+  .boton-venue::before { transition: none; }
+}
+
 /* Enlace de texto con flecha (enlaces secundarios, pie de página) */
 .enlace {
   text-decoration: underline;
@@ -608,11 +707,14 @@ footer .boton-secundario:focus-visible {
   outline: 2px solid var(--color-crema);
   outline-offset: 3px;
 }
+/* Al pasar el cursor NO se invierte, a diferencia de los demás botones:
+   invertirlo obligaría a cambiarle el color al logo de Facebook, y sus
+   reglas de marca lo prohíben. En vez de eso se marca el borde y se pone
+   un velo tenue detrás. El logo se queda como su dueño lo publicó. */
 @media (hover: hover) and (pointer: fine) {
   .boton-red:hover {
-    background-color: var(--color-crema);
     border-color: var(--color-crema);
-    color: var(--color-carbon);
+    background-color: color-mix(in srgb, var(--color-crema) 14%, transparent);
   }
 }
 
@@ -624,6 +726,8 @@ footer .boton-secundario:focus-visible {
     --logo-titulo: 3.5rem;
     --logo-pieza: 7rem;
     --logo-muro: 4rem;
+    --logo-icono: 2.5rem;
+    --logo-caja: 2.75rem;
   }
 }
 @media (width >= 64rem) {

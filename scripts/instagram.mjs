@@ -1,0 +1,177 @@
+// El permiso de Instagram, a mano pero sin sufrir.
+//
+// El permiso dura 60 días. Se puede renovar por otros 60 cuantas veces
+// quieras, pero con una condición que es la que arruina a la gente:
+//
+//   SI SE VENCE, YA NO SE PUEDE RENOVAR.
+//
+// Un permiso vencido no se arregla renovándolo: hay que volver al panel de
+// Meta y sacar uno nuevo desde cero. Por eso este script existe — para que
+// renovar cueste un minuto y para avisar antes, no después.
+//
+//   npm run instagram              ver cuántos días quedan
+//   npm run instagram -- --renovar renovar y escupir el permiso nuevo
+//
+// La fecha de vencimiento se guarda en .instagram.json, en esta carpeta.
+// Ese archivo NO lleva el permiso dentro, solo la fecha, y no va a git.
+
+import fs from "node:fs";
+import path from "node:path";
+
+const REGISTRO = path.join(process.cwd(), ".instagram.json");
+const DIA = 86400000;
+
+const token = (process.env.INSTAGRAM_TOKEN || "").trim();
+const renovar = process.argv.includes("--renovar");
+
+const leer = () => {
+  try {
+    return JSON.parse(fs.readFileSync(REGISTRO, "utf8"));
+  } catch {
+    return null;
+  }
+};
+
+const dias = (iso) => Math.floor((new Date(iso) - Date.now()) / DIA);
+
+if (!token) {
+  console.log("Falta INSTAGRAM_TOKEN en .env.local.");
+  console.log("");
+  console.log("Se saca en developers.facebook.com:");
+  console.log("  Tu app > Instagram > API setup with Instagram business login > Generate token");
+  process.exit(1);
+}
+
+// ─────────────────────────── Ver cómo va ───────────────────────────
+if (!renovar) {
+  const reg = leer();
+
+  // ¿El permiso sigue sirviendo? Se le pregunta a Instagram, que es el único
+  // que sabe de verdad.
+  // Tres respuestas posibles, y la diferencia importa: que Instagram diga
+  // que no es muy distinto de no poder preguntarle. Si se mezclaran, un
+  // corte de internet de diez segundos mandaría a alguien a rehacer un
+  // trámite de quince minutos por nada.
+  let estado = "sin-respuesta";
+  let usuario = null;
+  let detalle = "";
+  try {
+    const res = await fetch(
+      `https://graph.instagram.com/me?fields=username&access_token=${encodeURIComponent(token)}`,
+    );
+    const datos = await res.json().catch(() => ({}));
+    if (res.ok && datos.username) {
+      estado = "sirve";
+      usuario = datos.username;
+    } else {
+      estado = "rechazado";
+      detalle = `Instagram contestó ${res.status}: ${JSON.stringify(datos).slice(0, 200)}`;
+    }
+  } catch (error) {
+    detalle = error?.message || String(error);
+  }
+
+  console.log("");
+  if (estado === "sin-respuesta") {
+    console.log("Permiso de Instagram   ? no se pudo comprobar");
+    console.log("");
+    console.log(`No hubo manera de hablar con Instagram: ${detalle}`);
+    console.log("Eso NO quiere decir que el permiso esté mal. Revisa tu conexión y");
+    console.log("vuelve a correrlo; si de verdad estuviera vencido, Instagram lo diría.");
+    const guardado = leer();
+    if (guardado?.expira) console.log(`Según lo último que anoté, vence el ${guardado.expira.slice(0, 10)}.`);
+    process.exit(2);
+  }
+
+  console.log(`Permiso de Instagram   ${estado === "sirve" ? `✓ sirve (@${usuario})` : "✗ NO SIRVE"}`);
+
+  if (estado === "rechazado") {
+    console.log("");
+    console.log(detalle);
+    console.log("");
+    console.log("Si ya se venció, renovar no lo arregla: hay que sacar uno nuevo en");
+    console.log("developers.facebook.com y pegarlo en Vercel y en .env.local.");
+    process.exit(1);
+  }
+
+  if (!reg?.expira) {
+    console.log("Vence                  no lo sé todavía");
+    console.log("");
+    console.log("Corre esto una vez y a partir de ahí llevo la cuenta sola:");
+    console.log("  npm run instagram -- --renovar");
+    console.log("");
+    console.log("(Instagram no deja renovar un permiso con menos de 24 h de vida.");
+    console.log(" Si lo acabas de sacar, espera a mañana.)");
+    process.exit(0);
+  }
+
+  const quedan = dias(reg.expira);
+  console.log(`Vence                  ${reg.expira.slice(0, 10)}  (${quedan} días)`);
+  console.log(`Renovado por última vez ${reg.renovado?.slice(0, 10) || "—"}`);
+  console.log("");
+
+  if (quedan <= 0) {
+    console.log("✗ VENCIDO. Saca uno nuevo en developers.facebook.com.");
+    process.exit(1);
+  }
+  if (quedan <= 15) {
+    console.log("✗ RENUÉVALO YA:  npm run instagram -- --renovar");
+    process.exit(1);
+  }
+  if (quedan <= 30) {
+    console.log("Ya puedes renovarlo:  npm run instagram -- --renovar");
+  } else {
+    console.log("Nada que hacer todavía. Vuelve a correr esto cuando falten 30 días.");
+  }
+  process.exit(0);
+}
+
+// ─────────────────────────── Renovar ───────────────────────────
+let res;
+try {
+  res = await fetch(
+    "https://graph.instagram.com/refresh_access_token" +
+      `?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`,
+  );
+} catch (error) {
+  console.log("");
+  console.log(`No hubo manera de hablar con Instagram: ${error?.message || error}`);
+  console.log("El permiso no se tocó. Revisa tu conexión y vuelve a intentarlo.");
+  process.exit(2);
+}
+const cuerpo = await res.text();
+
+if (!res.ok) {
+  console.log("");
+  console.log(`Instagram dijo que no (${res.status}):`);
+  console.log(`  ${cuerpo.slice(0, 300)}`);
+  console.log("");
+  console.log("Las dos razones de siempre:");
+  console.log("  · El permiso tiene menos de 24 h de vida. Espera a mañana.");
+  console.log("  · El permiso ya venció. Entonces no hay renovación posible:");
+  console.log("    saca uno nuevo en developers.facebook.com.");
+  process.exit(1);
+}
+
+const datos = JSON.parse(cuerpo);
+const segundos = Number(datos.expires_in) || 60 * DIA / 1000;
+const expira = new Date(Date.now() + segundos * 1000);
+
+fs.writeFileSync(
+  REGISTRO,
+  JSON.stringify({ renovado: new Date().toISOString(), expira: expira.toISOString() }, null, 2) + "\n",
+);
+
+console.log("");
+console.log("Permiso nuevo. Cópialo tal cual:");
+console.log("");
+console.log(datos.access_token);
+console.log("");
+console.log(`Vence el ${expira.toISOString().slice(0, 10)} — ${Math.floor(segundos / 86400)} días.`);
+console.log("");
+console.log("Pégalo en DOS lados, o se queda a medias:");
+console.log("  1. Vercel > el proyecto > Settings > Environment Variables > INSTAGRAM_TOKEN");
+console.log("     y vuelve a desplegar, que si no el sitio sigue con el viejo.");
+console.log("  2. Tu .env.local, para que este script siga funcionando.");
+console.log("");
+console.log(`Ponte un recordatorio para el ${new Date(expira.getTime() - 20 * DIA).toISOString().slice(0, 10)}.`);

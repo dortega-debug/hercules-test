@@ -26,6 +26,17 @@ export default function Carril({
   anterior,
   siguiente,
   anchos = "",
+  // Aire entre la línea que cierra el encabezado y lo que viene.
+  //
+  // Depende de qué lleve el carril. Las fichas de cerveza son celdas de una
+  // retícula: sus líneas verticales continúan la horizontal de arriba y
+  // forman una tabla, así que van pegadas a propósito. Las tarjetas con
+  // foto y las fotos sueltas son piezas con su propio marco, y pegadas al
+  // ras se leen como si se hubieran caído encima de la línea.
+  //
+  // Es el mismo hueco que el sitio deja entre cualquier línea y su texto
+  // (--espacio-linea), no una medida nueva.
+  aire = false,
   children,
 }) {
   const pista = useRef(null);
@@ -53,9 +64,16 @@ export default function Carril({
     return () => observador.disconnect();
   }, [children]);
 
-  // El ancho de una tarjeta, que es lo que avanza cada flechazo
+  // Lo que avanza cada flechazo: la distancia de una tarjeta a la
+  // siguiente, no el ancho de la tarjeta. No es lo mismo cuando la pista
+  // lleva separación entre piezas —las tarjetas con foto sí la llevan—, y
+  // midiendo solo el ancho se quedaba corto un poquito en cada paso y la
+  // pista se iba desalineando.
   const pasoDe = (el) => {
-    const primera = el.firstElementChild;
+    const [primera, segunda] = el.children;
+    if (primera && segunda) {
+      return segunda.getBoundingClientRect().left - primera.getBoundingClientRect().left;
+    }
     return primera ? primera.getBoundingClientRect().width : el.clientWidth * 0.8;
   };
 
@@ -112,10 +130,23 @@ export default function Carril({
 
   const flecha = "boton boton-icono size-11 px-0";
 
-  const flechas = cabenTodos ? null : (
-    <div className="flex shrink-0 gap-2">
-      <button type="button" aria-label={anterior} onClick={() => mover(-1)} className={flecha}>←</button>
-      <button type="button" aria-label={siguiente} onClick={() => mover(1)} className={flecha}>→</button>
+  // Las flechas guardan su lugar aunque no se vean.
+  //
+  // Si cuando caben todas se quitaran del árbol, el renglón del título
+  // encogería 27 px al hidratar —de lo que mide un botón a lo que mide su
+  // texto—, porque "caben todas" solo se sabe ya en el navegador. En una
+  // página con ocho carruseles eso son 234 px menos, y un enlace del menú a
+  // una sección de abajo caía detrás de la barra: el navegador salta a la
+  // altura buena y, un parpadeo después, la página se encoge bajo él.
+  //
+  // Reservando el hueco, la página mide lo mismo antes y después.
+  const flechas = (
+    <div
+      className={`flex shrink-0 gap-2 ${cabenTodos ? "invisible" : ""}`}
+      {...(cabenTodos && { "aria-hidden": "true", inert: true })}
+    >
+      <button type="button" aria-label={anterior} onClick={() => mover(-1)} className={flecha} tabIndex={cabenTodos ? -1 : undefined}>←</button>
+      <button type="button" aria-label={siguiente} onClick={() => mover(1)} className={flecha} tabIndex={cabenTodos ? -1 : undefined}>→</button>
     </div>
   );
 
@@ -140,7 +171,7 @@ export default function Carril({
           // arrancaban pegadas al último renglón del texto.
           <div className="banda bajo-cabecera grid gap-5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8 lg:col-span-7">{bajoCabecera}</div>
-            {flechas && <div className="flex justify-end md:col-span-4 lg:col-span-5">{flechas}</div>}
+            <div className="flex justify-end md:col-span-4 lg:col-span-5">{flechas}</div>
           </div>
         )}
       </div>
@@ -149,7 +180,9 @@ export default function Carril({
         role="region"
         aria-label={etiqueta}
         tabIndex={0}
-        className={`flex snap-x snap-mandatory overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${anchos}`}
+        className={`flex snap-x snap-mandatory overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          aire ? "mt-[var(--espacio-linea)]" : ""
+        } ${anchos}`}
       >
         {enOrden}
       </div>

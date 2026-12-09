@@ -28,7 +28,7 @@ export default function Details({ blok }) {
             )}
           </div>
         )}
-        <dl className="bajo-cabecera">
+        <dl className="@container bajo-cabecera">
           {blok.rows?.map((fila) => (
             <StoryblokServerComponent blok={fila} key={fila._uid} />
           ))}

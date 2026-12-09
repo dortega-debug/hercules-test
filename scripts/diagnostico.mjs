@@ -78,3 +78,52 @@ if (r.some((x) => !x)) {
 }
 
 console.log(r.every(Boolean) ? "Storyblok responde bien a todo lo que el sitio pide." : "Ahí está el problema: lo marcado con ✗ es lo que el sitio no puede leer.");
+
+// ─────────────────────────── Instagram ───────────────────────────
+//
+// Las tareas programadas de Vercel no avisan cuando fallan. Si el permiso de
+// Instagram se venciera, el carrusel se quedaría vacío sin decir nada, así
+// que aquí se puede preguntar en voz alta cómo va.
+//
+// Necesita SITE_URL y CRON_SECRET en .env.local. Sin eso, solo dice qué hay
+// configurado y se calla.
+console.log("");
+console.log("Instagram");
+
+const feed = process.env.INSTAGRAM_FEED_URL?.trim();
+const tokenIg = process.env.INSTAGRAM_TOKEN?.trim();
+
+if (feed) {
+  console.log("  Modo: Behold (INSTAGRAM_FEED_URL). El permiso lo mantiene Behold, aquí no hay nada que vigilar.");
+} else if (!tokenIg) {
+  console.log("  Sin conectar: el carrusel sale con el título y el botón al perfil, sin fotos.");
+} else {
+  console.log("  Modo: API de Instagram directo (INSTAGRAM_TOKEN).");
+  const sitio = process.env.SITE_URL?.trim()?.replace(/\/+$/, "");
+  const secreto = process.env.CRON_SECRET?.trim();
+
+  if (!sitio || !secreto) {
+    console.log("  Para ver cuántos días le quedan al permiso, pon SITE_URL y CRON_SECRET en .env.local.");
+  } else {
+    try {
+      const res = await fetch(`${sitio}/api/instagram/refrescar`, {
+        headers: { Authorization: `Bearer ${secreto}` },
+      });
+      const datos = await res.json();
+      const e = datos.estado || {};
+      console.log(`  Almacén para el token renovado: ${e.hayBlob ? "conectado" : "FALTA ← sin esto el permiso caduca a los 60 días"}`);
+      if (e.diasRestantes === null || e.diasRestantes === undefined) {
+        console.log("  Todavía no se ha renovado ninguna vez; la tarea diaria lo hará sola.");
+      } else if (e.diasRestantes < 0) {
+        console.log(`  ✗ EL PERMISO YA VENCIÓ. Hay que sacar uno nuevo en developers.facebook.com.`);
+      } else if (e.diasRestantes < 10) {
+        console.log(`  ✗ Le quedan ${e.diasRestantes} días y no se está renovando. Revisa la tarea en Vercel.`);
+      } else {
+        console.log(`  ✓ Le quedan ${e.diasRestantes} días (origen: ${e.origen}).`);
+      }
+      console.log(`  Última respuesta de la tarea: ${datos.mensaje || datos.motivo}`);
+    } catch (error) {
+      console.log(`  No se pudo preguntarle al sitio: ${error?.message || error}`);
+    }
+  }
+}

@@ -11,8 +11,12 @@ import { enlace } from "@/lib/utilidades";
 // public/redes/facebook.svg, los botones los usan solos. Mientras no estén,
 // el botón enseña las siglas, que se ve igual de ordenado.
 //
-// El archivo se pinta con "mask", no como imagen: así toma el color del pie
-// de página y cambia al pasar el cursor, como cualquier otro botón.
+// Se dibujan tal cual vienen, sin recolorear. Es a propósito: las reglas de
+// marca de Facebook prohíben cambiarle el color al logo, y publican una
+// versión blanca justo para fondos oscuros como este pie. Por eso hay que
+// guardar las versiones BLANCAS de los dos archivos: una negra aquí no se
+// vería. Instagram sí permite teñir su glifo de un color sólido, pero se
+// trata igual que el otro para que los dos botones se comporten parejo.
 const ICONOS = Object.fromEntries(
   [
     ["Instagram", "/redes/instagram.svg"],
@@ -147,15 +151,7 @@ export default function Footer({ lang, config, t }) {
                         className="boton-red"
                       >
                         {ICONOS[r.nombre] ? (
-                          <span
-                            aria-hidden="true"
-                            className="size-5"
-                            style={{
-                              backgroundColor: "currentColor",
-                              WebkitMask: `url(${ICONOS[r.nombre]}) center / contain no-repeat`,
-                              mask: `url(${ICONOS[r.nombre]}) center / contain no-repeat`,
-                            }}
-                          />
+                          <img src={ICONOS[r.nombre]} alt="" aria-hidden="true" className="size-5 object-contain" />
                         ) : (
                           <span aria-hidden="true" className="etiqueta text-[0.6875rem] leading-none">
                             {r.corto}

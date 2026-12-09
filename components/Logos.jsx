@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { enlace } from "@/lib/utilidades";
+import GruposLogos from "./GruposLogos";
 
 // Un muro de logos: dónde encontrar la cerveza, dicho con las marcas en vez
 // de con una lista de texto.
@@ -18,9 +19,13 @@ export default function Logos({ blok }) {
   const ancla = blok.anchor?.trim() || undefined;
   const lang = blok._idioma || "es";
   const items = (blok.items || []).filter((i) => i?.image?.filename);
+  const grupos = (blok.groups || [])
+    .filter((g) => g?.label && (g.items || []).some((i) => i?.image?.filename))
+    .map((g) => ({ ...g, items: g.items.filter((i) => i?.image?.filename) }));
+
   const masInfo = enlace(blok.link, lang);
 
-  if (!items.length && !blok.title) return null;
+  if (!items.length && !grupos.length && !blok.title) return null;
 
   return (
     <section {...storyblokEditable(blok)} id={ancla} className="seccion">
@@ -36,23 +41,50 @@ export default function Logos({ blok }) {
           </div>
         )}
 
-        {blok.text && <p className="bajo-cabecera max-w-[68ch] whitespace-pre-line">{blok.text}</p>}
+        {blok.text && (
+          <p className="bajo-cabecera max-w-[68ch] whitespace-pre-line">
+            {blok.text}
+          </p>
+        )}
 
-        {items.length > 0 && (
-          // Las líneas van entre celda y celda, no alrededor: el borde de
-          // arriba y el de la izquierda se salen del marco y los recorta el
-          // overflow. Así funciona igual con dos columnas que con cuatro,
-          // sin tener que contar cuál celda lleva qué borde.
-          <div className="bajo-cabecera a-rieles overflow-hidden">
-            <div className="-ml-px -mt-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {items.map((item) => (
-                <Celda key={item._uid} item={item} lang={lang} />
+        {/* Con grupos salen botones arriba —Querétaro y CDMX, resto de la
+            república— y cada uno enseña su propia retícula. Sin grupos, los
+            logos van todos juntos como hasta ahora. */}
+        {grupos.length > 0 ? (
+          <div className="bajo-cabecera">
+            <GruposLogos
+              etiquetaLista={blok.title || "Grupos"}
+              etiquetas={grupos.map((g) => g.label)}
+              paneles={grupos.map((g) => (
+                <Reticula key={g._uid} items={g.items} lang={lang} />
               ))}
-            </div>
+            />
           </div>
+        ) : (
+          items.length > 0 && (
+            <div className="bajo-cabecera">
+              <Reticula items={items} lang={lang} />
+            </div>
+          )
         )}
       </div>
     </section>
+  );
+}
+
+// Las líneas van entre celda y celda, no alrededor: el borde de arriba y
+// el de la izquierda se salen del marco y los recorta el overflow. Así
+// funciona igual con dos columnas que con cuatro, sin tener que contar
+// cuál celda lleva qué borde.
+function Reticula({ items, lang }) {
+  return (
+    <div className="a-rieles overflow-hidden">
+      <div className="-ml-px -mt-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {items.map((item) => (
+          <Celda key={item._uid} item={item} lang={lang} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -75,7 +107,8 @@ function Celda({ item, lang }) {
     />
   );
 
-  const celda = "flex min-h-28 items-center justify-center border-l border-t border-linea px-5 py-8 md:min-h-32 md:px-6";
+  const celda =
+    "flex min-h-28 items-center justify-center border-l border-t border-linea px-5 py-8 md:min-h-32 md:px-6";
 
   if (!href) {
     return (

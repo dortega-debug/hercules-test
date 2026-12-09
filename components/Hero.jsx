@@ -2,6 +2,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { foto, srcSet, encuadre, srcSetMovil, estiloFoto } from "@/lib/utilidades";
 import HerculesScroll from "./HerculesScroll";
 import HeroFotos from "./HeroFotos";
+import FotosEnMarco from "./FotosEnMarco";
 
 const textos = {
   es: { foto: "Foto" },
@@ -50,6 +51,8 @@ export default function Hero({ blok }) {
 
 function HeroMedia({ blok }) {
   const conHercules = blok.hercules;
+  const galeria = (blok.images || []).filter((f) => f?.filename);
+  const unaFoto = galeria[0] || blok.image;
   return (
     <section {...storyblokEditable(blok)} className="seccion">
       <div className="contenedor">
@@ -63,23 +66,43 @@ function HeroMedia({ blok }) {
               {blok.subtitle && <p className="texto-lead mt-4 max-w-[36ch]">{blok.subtitle}</p>}
             </div>
           </div>
-          {blok.image?.filename && (
-            <div className="bajo-cabecera a-rieles celda-tarjeta">
-              <picture className="contents">
-                {blok.image_mobile?.filename && (
-                  <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
-                )}
-                <img
-                  src={foto(blok.image, 2200)}
-                  srcSet={srcSet(blok.image)}
-                  sizes="(min-width: 1440px) 1312px, 100vw"
-                  alt={blok.image.alt || ""}
-                  style={estiloFoto(blok.image, blok.image_mobile)}
-                  fetchPriority="high"
-                  className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover md:aspect-[16/9]"
-                />
-              </picture>
+          {/* Con varias fotos en "Fotos", la portada se funde sola cada 3 s
+              y se puede deslizar, como las galerías del resto del sitio. Con
+              una sola —o solo la "Foto" de siempre— se queda fija, que es
+              como estaba: el campo viejo sigue sirviendo igual. */}
+          {galeria.length > 1 ? (
+            <div className="bajo-cabecera a-rieles">
+              <FotosEnMarco
+                fotos={galeria.map((f) => ({
+                  src: foto(f, 2200),
+                  srcSet: srcSet(f),
+                  alt: f.alt || "",
+                  estilo: estiloFoto(f),
+                }))}
+                t={textos[blok._idioma] || textos.es}
+                proporcion="aspect-[4/3] md:aspect-[16/9]"
+                sizes="(min-width: 1440px) 1312px, 100vw"
+              />
             </div>
+          ) : (
+            unaFoto?.filename && (
+              <div className="bajo-cabecera a-rieles celda-tarjeta">
+                <picture className="contents">
+                  {blok.image_mobile?.filename && (
+                    <source media="(max-width: 767px)" srcSet={srcSetMovil(blok.image_mobile)} sizes="100vw" />
+                  )}
+                  <img
+                    src={foto(unaFoto, 2200)}
+                    srcSet={srcSet(unaFoto)}
+                    sizes="(min-width: 1440px) 1312px, 100vw"
+                    alt={unaFoto.alt || ""}
+                    style={estiloFoto(unaFoto, blok.image_mobile)}
+                    fetchPriority="high"
+                    className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover md:aspect-[16/9]"
+                  />
+                </picture>
+              </div>
+            )
           )}
         </div>
       </div>

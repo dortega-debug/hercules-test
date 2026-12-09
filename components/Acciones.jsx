@@ -8,15 +8,27 @@ import { enlace } from "@/lib/utilidades";
 // En celular van apilados a ancho completo (más fáciles de tocar) y de tableta
 // en adelante lado a lado. El color lo decide el fondo: dentro de .sobre-foto
 // o del pie de página toman la versión clara, sin tener que indicarlo aquí.
-export default function Acciones({ blok, className = "", alineacion = "" }) {
+// "variante" es para los venues: los mismos botones, pero el color del lugar
+// entra barriendo al pasar el cursor. El color no se pasa aquí, se hereda de
+// la sección (--venue), así que esto solo decide si la animación va o no.
+export default function Acciones({ blok, className = "", alineacion = "", variante = "" }) {
   const lang = blok._idioma;
   const principal = enlace(blok.button_link, lang);
   const secundario = enlace(blok.link, lang);
   const externo = (url) => (url?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+  const venue = variante === "venue";
 
   const botones = [
-    principal && blok.button_label && { href: principal, texto: blok.button_label, clase: "boton" },
-    secundario && blok.link_label && { href: secundario, texto: blok.link_label, clase: "boton-secundario" },
+    principal && blok.button_label && {
+      href: principal,
+      texto: blok.button_label,
+      clase: venue ? "boton boton-venue" : "boton",
+    },
+    secundario && blok.link_label && {
+      href: secundario,
+      texto: blok.link_label,
+      clase: venue ? "boton-secundario boton-venue-sec" : "boton-secundario",
+    },
   ].filter(Boolean);
 
   if (!botones.length) return null;

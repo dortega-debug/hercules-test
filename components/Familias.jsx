@@ -1,6 +1,7 @@
 import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
-import { anclaFamilia, colorFamilia, nombreFamilia } from "@/lib/familias";
+import { anclaFamilia, colorDeFamilia, nombreFamilia } from "@/lib/familias";
 import Acciones from "./Acciones";
+import Leyenda from "./Leyenda";
 
 // Las familias de cerveza, con su menú arriba.
 //
@@ -19,7 +20,7 @@ export default function Familias({ blok }) {
     .map((f) => ({
       ancla: anclaFamilia(f),
       nombre: nombreFamilia(f.family, lang, f.name),
-      color: colorFamilia(f.family),
+      color: colorDeFamilia(f),
     }))
     .filter((f) => f.ancla && f.nombre);
 
@@ -57,6 +58,15 @@ export default function Familias({ blok }) {
               ))}
             </ul>
           </nav>
+
+          {/* La leyenda de los iconos, debajo del menú de familias: ahí
+              explica de una vez qué significan los que luego salen en la
+              vista rápida de cada cerveza. */}
+          {blok.legend?.length > 0 && (
+            <div className="mt-7">
+              <Leyenda blok={{ items: blok.legend }} />
+            </div>
+          )}
 
           <Acciones blok={blok} className="mt-8" />
         </div>
