@@ -56,15 +56,12 @@ if (!TOKEN || !ESPACIO) {
   console.error("Falta STORYBLOK_PERSONAL_TOKEN o STORYBLOK_SPACE_ID en .env.local");
   process.exit(1);
 }
-if (!process.env.STORYBLOK_MANAGEMENT_HOST && !HOSTS[REGION]) {
+if (!HOSTS[REGION]) {
   console.error(`Región desconocida "${REGION}". Usa: ${Object.keys(HOSTS).join(", ")}`);
   process.exit(1);
 }
 
-// El host se puede sobrescribir para poder probar el script contra un
-// servidor de mentiras, sin tocar el Storyblok de verdad.
-const HOST = process.env.STORYBLOK_MANAGEMENT_HOST || HOSTS[REGION];
-const BASE = `${HOST}/v1/spaces/${ESPACIO}`;
+const BASE = `${HOSTS[REGION]}/v1/spaces/${ESPACIO}`;
 const guardar = process.argv.includes("--si");
 const uid = () => crypto.randomUUID();
 
@@ -99,15 +96,12 @@ async function api(metodo, ruta, cuerpo) {
   return res.json();
 }
 
-let yaEnseneLaLista = false;
-
-async function traer(slug, callado = false) {
+async function traer(slug) {
   const { stories = [] } = await api("GET", `/stories/?with_slug=${slug}`);
   if (!stories[0]) {
     // "No existe" a secas no ayuda: casi siempre la página SÍ está, pero con
     // otro nombre corto o dentro de una carpeta. Se enseña lo que hay para
     // que se vea de una.
-    if (callado) return null;
     try {
       const { stories: todas = [] } = await api("GET", "/stories/?per_page=100");
       const nombres = todas
@@ -115,16 +109,10 @@ async function traer(slug, callado = false) {
         .map((x) => x.full_slug)
         .sort();
       if (nombres.length) {
-        // La lista entera una sola vez: si faltan cuatro páginas, repetirla
-        // cuatro veces solo tapa lo que importa.
-        if (!yaEnseneLaLista) {
-          console.log(`\n   Páginas que sí hay en el espacio (${nombres.length}):`);
-          console.log("     " + nombres.join("  ·  "));
-          yaEnseneLaLista = true;
-        }
-        console.log(`   No hay ninguna con el nombre corto "${slug}".`);
-        console.log(`   Si una de las de arriba es esa página, cámbiale el nombre corto`);
-        console.log(`   a "${slug}" en Storyblok, o dime cuál es y ajusto el script.`);
+        console.log(`\n   Páginas que sí hay en el espacio (${nombres.length}):`);
+        console.log("     " + nombres.join("  ·  "));
+        console.log(`   Si una de esas es la cartelera, cámbiale el nombre corto a "${slug}"`);
+        console.log("   en Storyblok, o dime cuál es y ajusto el script.");
       }
     } catch {
       // si ni eso se puede, no pasa nada: se sigue con el aviso de siempre
@@ -633,141 +621,6 @@ const DIA_CLAVE = {
 const sinAcentos = (s) =>
   String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-// ─────────────────────────── Crear la Cartelera ───────────────────────────
-//
-// En este espacio la Cartelera no existe: el menú la enlaza y el sitio la
-// pide, pero no hay historia con el nombre corto "cartelera". Crearla a
-// mano en Storyblok deja una página vacía, y armar los siete días y las
-// tarjetas de evento bloque por bloque son como diez bloques a dedo.
-//
-// Así que la crea el script, con la estructura completa y textos de
-// ejemplo marcados como tales, para que solo haya que reescribirlos.
-//
-// Tres cosas que esta función NO hace, a propósito:
-//   · No sube ninguna foto. Reparte las que ya están en el espacio, igual
-//     que las franjas de las familias.
-//   · No toca nada si la página ya existe: ahí manda cartelera() de abajo.
-//   · No publica. Queda en borrador para que alguien la revise y le dé
-//     Publish, que es lo que pidieron.
-
-const DIAS_MUESTRA = [
-  { clave: "lun", es: "Lunes",     en: "Monday" },
-  { clave: "mar", es: "Martes",    en: "Tuesday" },
-  { clave: "mie", es: "Miércoles", en: "Wednesday" },
-  { clave: "jue", es: "Jueves",    en: "Thursday" },
-  { clave: "vie", es: "Viernes",   en: "Friday" },
-  { clave: "sab", es: "Sábado",    en: "Saturday" },
-  { clave: "dom", es: "Domingo",   en: "Sunday" },
-];
-
-// El pozo de fotos sale de otra página del espacio, porque la Cartelera
-// todavía no tiene ninguna de dónde sacarlas.
-async function fotosPrestadas() {
-  for (const slug of ["home", "venues", "cerveceria"]) {
-    const otra = await traer(slug, true);
-    if (!otra?.content?.body) continue;
-    const reparte = repartidorDeFotos(otra.content.body);
-    if (reparte.hay) return { reparte, de: slug };
-  }
-  return { reparte: repartidorDeFotos([]), de: null };
-}
-
-async function crearCartelera() {
-  if (await traer("cartelera", true)) return false;
-
-  console.log("\nCartelera: no existe en Storyblok, se va a crear.");
-  const { reparte, de } = await fotosPrestadas();
-  if (de) console.log(`   fotos de muestra tomadas de "${de}" (no se sube ninguna)`);
-  else console.log("   sin fotos de dónde sacar: las tarjetas quedan sin imagen");
-
-  const semanales = DIAS_MUESTRA.map((d) => ({
-    _uid: uid(),
-    component: "evento",
-    weekday: d.clave,
-    day: d.es,
-    day__i18n__en: d.en,
-    title: "Actividad de ejemplo",
-    title__i18n__en: "Sample activity",
-    place: "Jardín Hércules",
-    time: "18:00 a 23:00",
-    text: "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
-    text__i18n__en: "Sample text: what it is and whether to book.",
-    ...(reparte.hay ? { image: reparte.una() } : {}),
-  }));
-
-  const especiales = Array.from({ length: 4 }, (_, i) => ({
-    _uid: uid(),
-    component: "evento",
-    title: `Evento de ejemplo ${i + 1}`,
-    title__i18n__en: `Sample event ${i + 1}`,
-    date: "",
-    place: "Jardín Hércules",
-    time: "21:00",
-    text: "Texto de ejemplo: de qué va el evento, quién toca y qué incluye.",
-    text__i18n__en: "Sample text: what the event is, who plays, what is included.",
-    ...(reparte.hay ? { image: reparte.una() } : {}),
-  }));
-
-  const content = {
-    component: "page",
-    seo_title: "Cartelera | Compañía Cervecera Hércules",
-    seo_title__i18n__en: "What's on | Compañía Cervecera Hércules",
-    seo_description: "Conciertos y actividades semanales en la Compañía Cervecera Hércules.",
-    seo_description__i18n__en: "Concerts and weekly activities at Compañía Cervecera Hércules.",
-    body: [
-      {
-        _uid: uid(),
-        component: "hero",
-        size: "media",
-        title: "Cartelera",
-        title__i18n__en: "What's on",
-        subtitle: "Lo que pasa en la fábrica, semana con semana.",
-        subtitle__i18n__en: "What happens at the mill, week by week.",
-        ...(reparte.hay ? { image: reparte.una() } : {}),
-      },
-      {
-        _uid: uid(),
-        component: "agenda",
-        anchor: "agenda",
-        title: "Actividades semanales",
-        title__i18n__en: "Weekly activities",
-        intro: "Texto de ejemplo: una línea sobre lo que hay cada semana.",
-        intro__i18n__en: "Sample text: a line about what happens each week.",
-        items: semanales,
-        note: "",
-        note__i18n__en: "",
-      },
-      {
-        _uid: uid(),
-        component: "cartelera",
-        anchor: "eventos",
-        display: "flyers",
-        title: "Eventos especiales",
-        title__i18n__en: "Special events",
-        intro: "Texto de ejemplo: una línea sobre los conciertos y eventos.",
-        intro__i18n__en: "Sample text: a line about concerts and events.",
-        items: especiales,
-      },
-    ],
-  };
-
-  apunta("página Cartelera nueva: hero, agenda de los siete días y 4 eventos de ejemplo");
-
-  if (!guardar) {
-    console.log("   --- no se guardó nada (corre con --si para aplicarlo) ---");
-    return true;
-  }
-
-  const { story } = await api("POST", "/stories/", {
-    story: { name: "Cartelera", slug: "cartelera", content, parent_id: 0 },
-    publish: 0,
-  });
-  console.log(`   creada COMO BORRADOR (id ${story.id})`);
-  console.log("   ⚠ El sitio público NO la va a mostrar hasta que alguien");
-  console.log('     abra "Cartelera" en Storyblok y le dé Publish.');
-  return true;
-}
-
 async function cartelera() {
   const story = await traer("cartelera");
   if (!story) return console.log("\nCartelera: no existe en Storyblok, se salta.");
@@ -1021,8 +874,7 @@ async function escribir(story) {
 
 console.log(guardar ? "Aplicando cambios en Storyblok…" : "Vista previa: no se va a guardar nada.");
 await cerveceria();
-// Si la acaba de crear, ya nació con la forma final: no hay nada que convertir.
-if (!(await crearCartelera())) await cartelera();
+await cartelera();
 await venues();
 await configuracion();
 console.log(
