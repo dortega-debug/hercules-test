@@ -1,3 +1,4 @@
+import { alineacionDe, proporcionDe } from "@/lib/formato";
 import {
   storyblokEditable,
   StoryblokServerComponent,
@@ -67,9 +68,13 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
 
   // La foto. Solo cambia de proporción y de tamaño pedido según cuánto
   // espacio le toca: toda la página, media, o una columna.
-  const proporcion = aLoAncho
-    ? "aspect-[4/3] sm:aspect-[21/9]"
-    : "aspect-[4/3]";
+  // La proporción la elige Storyblok; si no eligieron, la de siempre de
+  // este acomodo: panorámica cuando la foto va a todo lo ancho, 4:3 cuando
+  // comparte renglón con el cuadro de texto.
+  const proporcion = proporcionDe(
+    blok.ratio,
+    aLoAncho ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]",
+  );
   const medidas = aLoAncho
     ? "92vw"
     : "(min-width: 768px) 46vw, 92vw";
@@ -103,14 +108,8 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
     </picture>
   );
 
-  // El cuadro de texto, firmado con el logo del lugar.
-  //
-  // El logo va negro: los archivos de los venues son color crema, hechos
-  // para ir sobre una foto, y sobre el fondo claro del cuadro se veían
-  // fantasma. El filtro lo aplana conservando la transparencia.
-  //
-  // El nombre va en el "alt" porque arriba, en la banda, ya está escrito:
-  // leerlo dos veces seguidas con lector de pantalla sobra.
+  // El cuadro de texto: lo que se cuenta del lugar, sus datos y sus botones.
+  // El logo no va aquí: vive arriba, en el banner, haciendo de título.
   const datos =
     filas.length > 0 ? (
       <dl className="@container">
@@ -123,23 +122,14 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   // "conDatos" va en falso en el layout a lo ancho: ahí los datos salen del
   // cuadro y se van a la columna de al lado. El cuadro queda corto, que es
   // lo que le permite encimarse sobre la foto sin colgar media página.
-  const logo = conLogo ? (
-    <img
-      src={blok.logo.filename}
-      alt=""
-      aria-hidden="true"
-      className="h-[var(--logo-caja)] w-auto max-w-[14rem] object-contain [filter:brightness(0)]"
-    />
-  ) : null;
-
   const texto = blok.text ? (
     <p className="max-w-[56ch] whitespace-pre-line">{blok.text}</p>
   ) : null;
 
-  // "ranuras" es para las columnas: las cuatro piezas del cuadro salen
-  // siempre, cada una en su hueco, aunque alguna venga vacía. Así el logo,
-  // el texto, los datos y los botones caen en el mismo renglón de la
-  // retícula en todas las columnas. Fuera de las columnas no hace falta y
+  // "ranuras" es para las columnas: las tres piezas del cuadro salen
+  // siempre, cada una en su hueco, aunque alguna venga vacía. Así el texto,
+  // los datos y los botones caen en el mismo renglón de la retícula en
+  // todas las columnas. Fuera de las columnas no hace falta y
   // se dibuja solo lo que hay, sin divs de relleno.
   const cuadro = (conDatos, extra = "", ranuras = false) => {
     const losDatos = conDatos && datos ? datos : null;
@@ -148,8 +138,7 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
     if (ranuras) {
       return (
         <div className={`caja-venue ${extra}`}>
-          <div>{logo}</div>
-          <div className="mt-5">{texto}</div>
+          <div>{texto}</div>
           <div className="mt-6">{losDatos}</div>
           <div className="mt-6 self-end">{botones}</div>
         </div>
@@ -158,7 +147,6 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
 
     return (
       <div className={`caja-venue ${extra}`}>
-        {logo && <div className="mb-5">{logo}</div>}
         {texto}
         {losDatos && <div className={texto ? "mt-6" : ""}>{losDatos}</div>}
         <div className="mt-6">{botones}</div>
@@ -171,18 +159,43 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   // El banner lleva el nombre sobre el color del lugar. La bajada se queda
   // fuera, sobre el fondo claro, porque es texto chico y así su contraste
   // no depende del color que capturen en Storyblok.
+  const banda = (conLogo || blok.name) && (
+        <div className={`banda-venue ${columna ? "h-full" : ""}`}>
+          {/* El logo ES el título cuando el venue lo tiene: es su firma y se
+              reconoce antes de leer. El nombre va en el "alt", así que para
+              un lector de pantalla y para Google la sección sigue teniendo
+              su encabezado de siempre.
+
+              El filtro lo aplana al color que se lee sobre la banda —negro
+              o hueso, según el contraste del color del lugar—, porque los
+              archivos vienen en hueso y sobre un banner claro se perderían. */}
+          <h2 className={columna ? "titulo-3" : "titulo-2"}>
+            {conLogo ? (
+              <img
+                src={blok.logo.filename}
+                alt={blok.name || ""}
+                className={`w-auto max-w-[min(100%,22rem)] object-contain [filter:var(--venue-filtro,brightness(0)_invert(1))] ${
+                  columna ? "h-[var(--logo-caja)]" : "h-[var(--logo-titulo)]"
+                }`}
+              />
+            ) : (
+              blok.name
+            )}
+          </h2>
+        </div>
+  );
+
+  const bajada = blok.tagline && (
+    <p className={`texto-apoyo mt-4 max-w-[46ch] text-tenue ${alineacionDe(blok.align)}`}>
+      {blok.tagline}
+    </p>
+  );
+
+  // Las dos piezas de arriba, juntas, para el venue que va a toda la página
   const encabezado = (
     <>
-      {blok.name && (
-        <div className="banda-venue">
-          <h2 className={columna ? "titulo-3" : "titulo-2"}>{blok.name}</h2>
-        </div>
-      )}
-      {blok.tagline && (
-        <p className="texto-apoyo mt-4 max-w-[46ch] text-tenue">
-          {blok.tagline}
-        </p>
-      )}
+      {banda}
+      {bajada}
     </>
   );
 
@@ -191,12 +204,11 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   // columnas— ni relleno de sección, que si no cada venue abriría su propio
   // aire dentro de la columna y se descuadraría contra el de al lado.
   //
-  // Las siete piezas van cada una en su renglón de la retícula del bloque
-  // ("subgrid"), así que el banner, la bajada, la foto, el logo, el texto,
-  // los datos y los botones quedan a la misma altura en todas las columnas
-  // aunque un nombre ocupe dos renglones y el de al lado uno. El cuadro
-  // abarca los cuatro últimos renglones sin dejar de ser una sola pieza con
-  // su borde.
+  // Las seis piezas van cada una en su renglón de la retícula del bloque
+  // ("subgrid"), así que el banner, la bajada, la foto, el texto, los datos
+  // y los botones quedan a la misma altura en todas las columnas aunque un
+  // logo sea más alto que el de al lado. El cuadro abarca los tres últimos
+  // renglones sin dejar de ser una sola pieza con su borde.
   //
   // Si el navegador no entendiera "subgrid", cada renglón se mide solo: las
   // columnas se ven igual de bien, nada más que sin cuadrar entre ellas.
@@ -206,18 +218,12 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
         {...storyblokEditable(blok)}
         id={ancla}
         style={color}
-        className="grid md:row-span-7 md:grid-rows-subgrid"
+        className="grid md:row-span-6 md:grid-rows-subgrid"
       >
-        <div>{blok.name && (
-          <div className="banda-venue h-full">
-            <h2 className="titulo-3">{blok.name}</h2>
-          </div>
-        )}</div>
-        <div>{blok.tagline && (
-          <p className="texto-apoyo mt-4 max-w-[46ch] text-tenue">{blok.tagline}</p>
-        )}</div>
+        <div>{banda}</div>
+        <div>{bajada}</div>
         <div className={conFoto ? "bajo-cabecera" : ""}>{fotos}</div>
-        {cuadro(true, "mt-6 grid md:row-span-4 md:grid-rows-subgrid", true)}
+        {cuadro(true, "mt-6 grid md:row-span-3 md:grid-rows-subgrid", true)}
       </section>
     );
   }

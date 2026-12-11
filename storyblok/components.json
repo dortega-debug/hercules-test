@@ -448,6 +448,27 @@
         "component_whitelist": [
           "card"
         ]
+      },
+      "align": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -878,6 +899,27 @@
         "display_name": "Texto del enlace de cada cerveza",
         "translatable": true,
         "default_value": "Ver más"
+      },
+      "align": {
+        "type": "option",
+        "pos": 5,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -907,6 +949,27 @@
         "component_whitelist": [
           "slide"
         ]
+      },
+      "align": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1103,6 +1166,27 @@
             "value": "cuadricula"
           }
         ]
+      },
+      "align": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1249,6 +1333,27 @@
             "value": "flyers"
           }
         ]
+      },
+      "align": {
+        "type": "option",
+        "pos": 26,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1475,6 +1580,56 @@
         "type": "multilink",
         "pos": 15,
         "display_name": "Enlace"
+      },
+      "ratio": {
+        "type": "option",
+        "pos": 16,
+        "display_name": "Proporción de la foto",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre en este bloque",
+            "value": ""
+          },
+          {
+            "name": "Vertical (3:4)",
+            "value": "vertical"
+          },
+          {
+            "name": "Horizontal (3:2)",
+            "value": "horizontal"
+          },
+          {
+            "name": "Cuadrada (1:1)",
+            "value": "cuadrada"
+          },
+          {
+            "name": "Panorámica (21:9)",
+            "value": "panoramica"
+          }
+        ],
+        "description": "Cómo se recorta la foto. En blanco, la que ese bloque usa de siempre."
+      },
+      "align": {
+        "type": "option",
+        "pos": 17,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1602,6 +1757,35 @@
         "display_name": "Fotos",
         "description": "Solo se usan si arriba elegiste Carrusel de fotos.",
         "pos": 9
+      },
+      "ratio": {
+        "type": "option",
+        "pos": 10,
+        "display_name": "Proporción de la foto",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre en este bloque",
+            "value": ""
+          },
+          {
+            "name": "Vertical (3:4)",
+            "value": "vertical"
+          },
+          {
+            "name": "Horizontal (3:2)",
+            "value": "horizontal"
+          },
+          {
+            "name": "Cuadrada (1:1)",
+            "value": "cuadrada"
+          },
+          {
+            "name": "Panorámica (21:9)",
+            "value": "panoramica"
+          }
+        ],
+        "description": "Cómo se recorta la foto. En blanco, la que ese bloque usa de siempre."
       }
     }
   },
@@ -1662,6 +1846,27 @@
           "leyenda_item"
         ],
         "description": "Ale, lager, salvaje, cask ale… Sale debajo del texto, antes de las familias."
+      },
+      "align": {
+        "type": "option",
+        "pos": 7,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1768,26 +1973,53 @@
       },
       "ratio": {
         "type": "option",
-        "display_name": "Proporción",
-        "default_value": "16:9",
+        "pos": 1,
+        "display_name": "Proporción de la foto",
+        "default_value": "",
         "options": [
           {
-            "name": "16:9 (panorámica)",
-            "value": "16:9"
+            "name": "La de siempre en este bloque",
+            "value": ""
           },
           {
-            "name": "3:2",
-            "value": "3:2"
+            "name": "Vertical (3:4)",
+            "value": "vertical"
           },
           {
-            "name": "4:3",
-            "value": "4:3"
+            "name": "Horizontal (3:2)",
+            "value": "horizontal"
           },
           {
-            "name": "21:9 (muy ancha)",
-            "value": "21:9"
+            "name": "Cuadrada (1:1)",
+            "value": "cuadrada"
+          },
+          {
+            "name": "Panorámica (21:9)",
+            "value": "panoramica"
           }
-        ]
+        ],
+        "description": "Cómo se recorta la foto. En blanco, la que ese bloque usa de siempre."
+      },
+      "align": {
+        "type": "option",
+        "pos": 2,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1824,6 +2056,35 @@
       "link": {
         "type": "multilink",
         "display_name": "Enlace"
+      },
+      "ratio": {
+        "type": "option",
+        "pos": 1,
+        "display_name": "Proporción de la foto",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre en este bloque",
+            "value": ""
+          },
+          {
+            "name": "Vertical (3:4)",
+            "value": "vertical"
+          },
+          {
+            "name": "Horizontal (3:2)",
+            "value": "horizontal"
+          },
+          {
+            "name": "Cuadrada (1:1)",
+            "value": "cuadrada"
+          },
+          {
+            "name": "Panorámica (21:9)",
+            "value": "panoramica"
+          }
+        ],
+        "description": "Cómo se recorta la foto. En blanco, la que ese bloque usa de siempre."
       }
     }
   },
@@ -1875,6 +2136,27 @@
       "link": {
         "type": "multilink",
         "display_name": "Enlace del botón secundario"
+      },
+      "align": {
+        "type": "option",
+        "pos": 1,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -1986,6 +2268,27 @@
           "venue_section"
         ],
         "description": "Arrastra aquí los venues que quieras emparejar. Cada uno conserva su color, su logo, su ancla y sus datos."
+      },
+      "align": {
+        "type": "option",
+        "pos": 5,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   },
@@ -2028,6 +2331,27 @@
         "display_name": "Nota al pie",
         "translatable": true,
         "description": "Opcional. P. ej. \"Horarios sujetos a cambio\"."
+      },
+      "align": {
+        "type": "option",
+        "pos": 5,
+        "display_name": "Alineación de la bajada",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre (justificada en pantalla ancha)",
+            "value": ""
+          },
+          {
+            "name": "Siempre justificada",
+            "value": "justificado"
+          },
+          {
+            "name": "Siempre a la izquierda",
+            "value": "izquierda"
+          }
+        ],
+        "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
       }
     }
   }

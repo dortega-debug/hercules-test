@@ -7,6 +7,7 @@ import { StoryblokServerComponent } from "@storyblok/react/rsc";
 import Carril from "./Carril";
 import CervezasFamilia from "./CervezasFamilia";
 
+import { proporcionDe } from "@/lib/formato";
 const textos = {
   es: {
     estilo: "Estilo",
@@ -160,7 +161,7 @@ export default async function FamiliaCervezas({ blok }) {
                       alt={f.alt || ""}
                       style={estiloFoto(f)}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
+                      className={`w-full object-cover ${proporcionDe(blok.ratio, "aspect-[4/3]")}`}
                     />
                   </figure>
                 ))}

@@ -390,8 +390,29 @@ li:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabe
 dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)) {
   text-align: justify;
   text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  /* Sin cortar palabras. El guion al final del renglón es una convención de
+     imprenta: en papel, con una columna angosta y un corrector al lado, se
+     lee bien. En pantalla, con nombres propios y palabras en inglés en
+     medio, parte donde no debe —"Her-cules", "Lager-bar"— y se lee como un
+     error de dedo.
+
+     El precio de quitarlo es que la justificación abre huecos más anchos
+     entre palabras. Se compensa abajo: en columnas angostas ya no se
+     justifica, que es donde esos huecos se vuelven zanjas. */
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* La justificación solo donde el renglón es largo.
+   Debajo de tableta, el texto a lo ancho de un teléfono cabe en unas seis
+   palabras: justificarlo sin cortar palabras deja huecos enormes y hace
+   "ríos" blancos que se leen peor que el borde irregular. */
+@media (width < 48rem) {
+  p:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+  li:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)),
+  dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabecera *, .ventana-marco *)) {
+    text-align: start;
+  }
 }
 
 /* Red de seguridad: un título, una etiqueta o un botón nunca se justifican,
@@ -444,6 +465,14 @@ dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabe
 @media (hover: none) {
   .boton,
   .boton-secundario { min-height: 2.75rem; }
+
+  /* Los interruptores de texto ("Ver más") se ven igual, pero en el celular
+     el área que responde al dedo crece a 44 px sin mover el texto. */
+  .toque {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
 }
 /* Sobre fondo claro */
 .boton {

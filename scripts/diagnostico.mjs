@@ -110,6 +110,17 @@ async function franjas(version) {
     };
     buscar(story?.content?.body);
 
+    if (version === "draft") {
+      // Qué secciones tiene la página. Sirve para ver de un vistazo si falta
+      // alguna —Tradición cervecera, Otras bebidas fermentadas— en vez de
+      // deducirlo por ausencia.
+      const secciones = (story?.content?.body || []).map(
+        (b) => (b.title || b.anchor || b.component) + (b.anchor ? ` (#${b.anchor})` : ""),
+      );
+      console.log("  secciones de Cervecería:");
+      for (const x of secciones) console.log(`    · ${x}`);
+    }
+
     if (!familias.length) {
       console.log(`  ✗ ${version}: no encontré ninguna familia en la página`);
       return;

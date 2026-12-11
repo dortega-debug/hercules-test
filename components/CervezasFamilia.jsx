@@ -89,8 +89,13 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
             >
               {/* La lata va sobre el fondo de la página, sin caja ni marco.
                   Altura fija, no proporción, para que se vea del mismo
-                  tamaño en las tres medidas de columna. */}
-              <div className="flex h-56 w-full items-center justify-center sm:h-64 lg:h-72">
+                  tamaño en las tres medidas de columna.
+
+                  Más chica que antes: a 288 px se comía la ficha entera y
+                  el nombre y los grados quedaban como un pie de foto. Lo
+                  que se compara aquí es la cerveza, no el dibujo de la lata;
+                  para verla en grande está la vista rápida. */}
+              <div className="flex h-44 w-full items-center justify-center sm:h-48 lg:h-56">
                 {c.foto ? (
                   <img
                     src={c.foto}

@@ -1,3 +1,4 @@
+import { alineacionDe } from "@/lib/formato";
 import {
   storyblokEditable,
   StoryblokServerComponent,
@@ -33,7 +34,7 @@ export default function Tarjetas({ blok }) {
     <>
       {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
       {blok.intro && (
-        <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>
+        <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>
       )}
     </>
   );

@@ -3,6 +3,7 @@ import { anclaFamilia, colorDeFamilia, nombreFamilia } from "@/lib/familias";
 import Acciones from "./Acciones";
 import Leyenda from "./Leyenda";
 
+import { alineacionDe } from "@/lib/formato";
 // Las familias de cerveza, con su menú arriba.
 //
 // El menú no se escribe aparte: se arma solo con las familias que haya
@@ -31,7 +32,7 @@ export default function Familias({ blok }) {
           {(blok.title || blok.intro) && (
             <div className="cabecera">
               {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
-              {blok.intro && <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>}
+              {blok.intro && <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>}
             </div>
           )}
 

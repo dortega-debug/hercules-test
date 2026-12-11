@@ -56,12 +56,15 @@ if (!TOKEN || !ESPACIO) {
   console.error("Falta STORYBLOK_PERSONAL_TOKEN o STORYBLOK_SPACE_ID en .env.local");
   process.exit(1);
 }
-if (!HOSTS[REGION]) {
+if (!process.env.STORYBLOK_MANAGEMENT_HOST && !HOSTS[REGION]) {
   console.error(`Región desconocida "${REGION}". Usa: ${Object.keys(HOSTS).join(", ")}`);
   process.exit(1);
 }
 
-const BASE = `${HOSTS[REGION]}/v1/spaces/${ESPACIO}`;
+// El host se puede sobrescribir para poder probar el script contra un
+// servidor de mentiras, sin tocar el Storyblok de verdad.
+const HOST = process.env.STORYBLOK_MANAGEMENT_HOST || HOSTS[REGION];
+const BASE = `${HOST}/v1/spaces/${ESPACIO}`;
 const guardar = process.argv.includes("--si");
 const uid = () => crypto.randomUUID();
 
@@ -71,13 +74,63 @@ async function api(metodo, ruta, cuerpo) {
     headers: { Authorization: TOKEN, "Content-Type": "application/json" },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   });
-  if (!res.ok) throw new Error(`${metodo} ${ruta} → ${res.status} ${await res.text()}`);
+  if (!res.ok) {
+    // El 401 pasó de ser raro a ser lo normal: Storyblok revocó los tokens
+    // viejos sin alcances el 7 de diciembre de 2026. Un rastro de pila no le
+    // dice eso a nadie, así que aquí se explica y se sale.
+    if (res.status === 401 || res.status === 403) {
+      console.error("");
+      console.error(`  Storyblok rechazó el token (${res.status}).`);
+      console.error("");
+      console.error("  Casi siempre es esto: los tokens personales viejos, los que no");
+      console.error("  empiezan con \"sb_pat_\", se revocaron el 7 de diciembre de 2026.");
+      console.error("");
+      console.error("  Saca uno nuevo en Storyblok > My account > Personal access tokens,");
+      console.error("  con permisos de Spaces (lectura), Stories (escritura) y Components");
+      console.error("  (escritura), y pégalo en .env.local.");
+      console.error("");
+      console.error(`  (El tuyo empieza con "${String(TOKEN).slice(0, 7)}…")`);
+      console.error("");
+      console.error("  NO se escribió nada en Storyblok.");
+      process.exit(1);
+    }
+    throw new Error(`${metodo} ${ruta} → ${res.status} ${await res.text()}`);
+  }
   return res.json();
 }
 
-async function traer(slug) {
+let yaEnseneLaLista = false;
+
+async function traer(slug, callado = false) {
   const { stories = [] } = await api("GET", `/stories/?with_slug=${slug}`);
-  if (!stories[0]) return null;
+  if (!stories[0]) {
+    // "No existe" a secas no ayuda: casi siempre la página SÍ está, pero con
+    // otro nombre corto o dentro de una carpeta. Se enseña lo que hay para
+    // que se vea de una.
+    if (callado) return null;
+    try {
+      const { stories: todas = [] } = await api("GET", "/stories/?per_page=100");
+      const nombres = todas
+        .filter((x) => !x.is_folder)
+        .map((x) => x.full_slug)
+        .sort();
+      if (nombres.length) {
+        // La lista entera una sola vez: si faltan cuatro páginas, repetirla
+        // cuatro veces solo tapa lo que importa.
+        if (!yaEnseneLaLista) {
+          console.log(`\n   Páginas que sí hay en el espacio (${nombres.length}):`);
+          console.log("     " + nombres.join("  ·  "));
+          yaEnseneLaLista = true;
+        }
+        console.log(`   No hay ninguna con el nombre corto "${slug}".`);
+        console.log(`   Si una de las de arriba es esa página, cámbiale el nombre corto`);
+        console.log(`   a "${slug}" en Storyblok, o dime cuál es y ajusto el script.`);
+      }
+    } catch {
+      // si ni eso se puede, no pasa nada: se sigue con el aviso de siempre
+    }
+    return null;
+  }
   const { story } = await api("GET", `/stories/${stories[0].id}`);
   return story;
 }
@@ -236,8 +289,19 @@ const TRATAMIENTO = [
 // Reparte las fotos que YA están en la página, sin repetir hasta agotarlas.
 // Sirve para que las franjas nuevas tengan con qué dibujarse sin subir nada.
 function repartidorDeFotos(body) {
+  // Solo fotos de verdad. "fotosDe" recoge cualquier cosa con nombre de
+  // archivo, y en esta página eso incluye los logos de los venues y las
+  // latas de las cervezas: dibujos con fondo transparente que, estirados en
+  // un marco de 4:3, se ven como un error.
+  const esFoto = (f) => {
+    const n = String(f.filename || "").toLowerCase();
+    if (n.endsWith(".svg")) return false;
+    return !/\/(logos?|cervezas|redes|iconos?)\//.test(n);
+  };
+
   const pozo = [];
   for (const foto of fotosDe(body)) {
+    if (!esFoto(foto)) continue;
     if (!pozo.some((f) => f.filename === foto.filename)) pozo.push(foto);
   }
   let i = 0;
@@ -295,7 +359,8 @@ function franjasConMaterial(body) {
 
     if (f.top === "fotos" && !(f.images || []).filter((x) => x?.filename).length) {
       if (!reparte.hay) {
-        console.log(`   ${nombre}: no hay fotos en la página de dónde sacar la franja`);
+        console.log(`   ${nombre}: no hay fotos en la página de dónde sacar la franja;`);
+        console.log(`      sube fotos al campo "Fotos" de esta familia en Storyblok.`);
       } else {
         f.images = reparte.varias(4);
         apunta(`${nombre}: 4 fotos de muestra, de las que ya están en la página`);
@@ -371,13 +436,18 @@ function familiasConSuTratamiento(body) {
 // bebida que les toca por su título. Si la sección ya está convertida, no
 // hace nada.
 function bebidasFermentadas(body) {
-  const i = body.findIndex((b) => b.component === "tarjetas" && b.anchor === "fermentadas");
-  if (i < 0) {
-    console.log("   las bebidas fermentadas ya estaban convertidas (o no existen)");
+  // Si ya está convertida, no hay nada que hacer
+  if (body.some((b) => b.component === "beer_families" && b.anchor === "fermentadas")) {
+    console.log("   las bebidas fermentadas ya estaban puestas");
     return false;
   }
-  const viejo = body[i];
-  const tarjetas = (viejo.items || []).filter(Boolean);
+
+  // Puede no existir en absoluto —es el caso de un espacio que nunca la tuvo—
+  // y entonces se crea de cero, delante de Tours si lo hay. Antes esto se
+  // saltaba en silencio y la sección no aparecía nunca.
+  const i = body.findIndex((b) => b.component === "tarjetas" && b.anchor === "fermentadas");
+  const viejo = i >= 0 ? body[i] : null;
+  const tarjetas = ((viejo?.items) || []).filter(Boolean);
   const suyas = (re) => tarjetas.filter((t) => re.test(`${t.title || ""} ${t.label || ""}`));
   const deSidra = suyas(/sidra/i);
   const deTonico = suyas(/t[oó]nico/i);
@@ -392,19 +462,28 @@ function bebidasFermentadas(body) {
     top, cards, images: [],
   });
 
-  body.splice(i, 1, {
+  const seccion = {
     _uid: uid(), component: "beer_families", anchor: "fermentadas",
-    title: viejo.title || "Otras bebidas fermentadas",
-    title__i18n__en: viejo.title__i18n__en || "Other fermented drinks",
-    intro: viejo.intro || "", intro__i18n__en: viejo.intro__i18n__en || "",
+    title: viejo?.title || "Otras bebidas fermentadas",
+    title__i18n__en: viejo?.title__i18n__en || "Other fermented drinks",
+    intro: viejo?.intro || "", intro__i18n__en: viejo?.intro__i18n__en || "",
     button_label: "", button_label__i18n__en: "", button_link: ml(""),
     legend: [],
     items: [
       bebida("sidra", "sidra", "Sidra Maravilla", "tarjetas", [...deSidra, ...sueltas]),
       bebida("tonico", "super-tonico", "Súper Tónico", "fotos", deTonico),
     ],
-  });
-  apunta(`bebidas fermentadas -> Sidra (tarjetas con pie de info) y Súper Tónico (carrusel de fotos), conservando las ${tarjetas.length} tarjeta(s) ya escritas`);
+  };
+
+  if (viejo) {
+    body.splice(i, 1, seccion);
+    apunta(`bebidas fermentadas -> Sidra y Súper Tónico, conservando las ${tarjetas.length} tarjeta(s) ya escritas`);
+  } else {
+    // delante de Tours, o al final si no hay
+    const tours = body.findIndex((b) => /tour/i.test(b.anchor || b.title || ""));
+    body.splice(tours >= 0 ? tours : body.length, 0, seccion);
+    apunta("sección nueva: Otras bebidas fermentadas, con Sidra Maravilla y Súper Tónico");
+  }
   return true;
 }
 
@@ -415,11 +494,41 @@ const GRUPOS = [
   { nuevo: "Aliados comerciales", nuevoEn: "Retail partners", viejos: ["", "Resto de la república"] },
 ];
 
+// Los logos de Hércules, para separarlos de los aliados comerciales. Se
+// compara sin acentos y en minúsculas, así que da igual cómo los escribieron.
+const NUESTROS = ["jardin", "almacen", "taberna", "lagerbar", "tienda", "buenavista", "hotel", "hercules", "salon", "barra"];
+
 function gruposDeLogos(body) {
   const muro = body.find((b) => b.component === "logos");
-  if (!muro || !Array.isArray(muro.groups) || !muro.groups.length) {
-    console.log("   el muro de logos todavía no tiene grupos, se salta");
+  if (!muro) {
+    console.log("   no hay muro de logos en esta página");
     return false;
+  }
+
+  // Si el muro está plano —todos los logos en una sola lista— se parte en
+  // los dos grupos. Antes esto se saltaba, y las dos pestañas no iban a
+  // existir nunca. Los logos son los mismos, solo se reparten.
+  if (!Array.isArray(muro.groups) || !muro.groups.length) {
+    const sueltos = (muro.items || []).filter(Boolean);
+    if (!sueltos.length) {
+      console.log("   el muro de logos está vacío, no hay qué agrupar");
+      return false;
+    }
+    const sinAcento = (x) =>
+      String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const esNuestro = (l) => NUESTROS.some((n) => sinAcento(l.name).includes(n));
+    const mios = sueltos.filter(esNuestro);
+    const otros = sueltos.filter((l) => !esNuestro(l));
+
+    muro.groups = [
+      { _uid: uid(), component: "logo_grupo", label: "Nuestros venues", label__i18n__en: "Our venues", items: mios },
+      { _uid: uid(), component: "logo_grupo", label: "Aliados comerciales", label__i18n__en: "Retail partners", items: otros },
+    ].filter((g) => g.items.length);
+
+    // Los sueltos se dejan quietos: el componente enseña los grupos cuando
+    // los hay, así que no se pierde nada y se puede deshacer en Storyblok.
+    apunta(`muro de logos repartido: ${mios.length} en "Nuestros venues", ${otros.length} en "Aliados comerciales"`);
+    return true;
   }
 
   let tocado = false;
@@ -523,6 +632,141 @@ const DIA_CLAVE = {
 
 const sinAcentos = (s) =>
   String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+// ─────────────────────────── Crear la Cartelera ───────────────────────────
+//
+// En este espacio la Cartelera no existe: el menú la enlaza y el sitio la
+// pide, pero no hay historia con el nombre corto "cartelera". Crearla a
+// mano en Storyblok deja una página vacía, y armar los siete días y las
+// tarjetas de evento bloque por bloque son como diez bloques a dedo.
+//
+// Así que la crea el script, con la estructura completa y textos de
+// ejemplo marcados como tales, para que solo haya que reescribirlos.
+//
+// Tres cosas que esta función NO hace, a propósito:
+//   · No sube ninguna foto. Reparte las que ya están en el espacio, igual
+//     que las franjas de las familias.
+//   · No toca nada si la página ya existe: ahí manda cartelera() de abajo.
+//   · No publica. Queda en borrador para que alguien la revise y le dé
+//     Publish, que es lo que pidieron.
+
+const DIAS_MUESTRA = [
+  { clave: "lun", es: "Lunes",     en: "Monday" },
+  { clave: "mar", es: "Martes",    en: "Tuesday" },
+  { clave: "mie", es: "Miércoles", en: "Wednesday" },
+  { clave: "jue", es: "Jueves",    en: "Thursday" },
+  { clave: "vie", es: "Viernes",   en: "Friday" },
+  { clave: "sab", es: "Sábado",    en: "Saturday" },
+  { clave: "dom", es: "Domingo",   en: "Sunday" },
+];
+
+// El pozo de fotos sale de otra página del espacio, porque la Cartelera
+// todavía no tiene ninguna de dónde sacarlas.
+async function fotosPrestadas() {
+  for (const slug of ["home", "venues", "cerveceria"]) {
+    const otra = await traer(slug, true);
+    if (!otra?.content?.body) continue;
+    const reparte = repartidorDeFotos(otra.content.body);
+    if (reparte.hay) return { reparte, de: slug };
+  }
+  return { reparte: repartidorDeFotos([]), de: null };
+}
+
+async function crearCartelera() {
+  if (await traer("cartelera", true)) return false;
+
+  console.log("\nCartelera: no existe en Storyblok, se va a crear.");
+  const { reparte, de } = await fotosPrestadas();
+  if (de) console.log(`   fotos de muestra tomadas de "${de}" (no se sube ninguna)`);
+  else console.log("   sin fotos de dónde sacar: las tarjetas quedan sin imagen");
+
+  const semanales = DIAS_MUESTRA.map((d) => ({
+    _uid: uid(),
+    component: "evento",
+    weekday: d.clave,
+    day: d.es,
+    day__i18n__en: d.en,
+    title: "Actividad de ejemplo",
+    title__i18n__en: "Sample activity",
+    place: "Jardín Hércules",
+    time: "18:00 a 23:00",
+    text: "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+    text__i18n__en: "Sample text: what it is and whether to book.",
+    ...(reparte.hay ? { image: reparte.una() } : {}),
+  }));
+
+  const especiales = Array.from({ length: 4 }, (_, i) => ({
+    _uid: uid(),
+    component: "evento",
+    title: `Evento de ejemplo ${i + 1}`,
+    title__i18n__en: `Sample event ${i + 1}`,
+    date: "",
+    place: "Jardín Hércules",
+    time: "21:00",
+    text: "Texto de ejemplo: de qué va el evento, quién toca y qué incluye.",
+    text__i18n__en: "Sample text: what the event is, who plays, what is included.",
+    ...(reparte.hay ? { image: reparte.una() } : {}),
+  }));
+
+  const content = {
+    component: "page",
+    seo_title: "Cartelera | Compañía Cervecera Hércules",
+    seo_title__i18n__en: "What's on | Compañía Cervecera Hércules",
+    seo_description: "Conciertos y actividades semanales en la Compañía Cervecera Hércules.",
+    seo_description__i18n__en: "Concerts and weekly activities at Compañía Cervecera Hércules.",
+    body: [
+      {
+        _uid: uid(),
+        component: "hero",
+        size: "media",
+        title: "Cartelera",
+        title__i18n__en: "What's on",
+        subtitle: "Lo que pasa en la fábrica, semana con semana.",
+        subtitle__i18n__en: "What happens at the mill, week by week.",
+        ...(reparte.hay ? { image: reparte.una() } : {}),
+      },
+      {
+        _uid: uid(),
+        component: "agenda",
+        anchor: "agenda",
+        title: "Actividades semanales",
+        title__i18n__en: "Weekly activities",
+        intro: "Texto de ejemplo: una línea sobre lo que hay cada semana.",
+        intro__i18n__en: "Sample text: a line about what happens each week.",
+        items: semanales,
+        note: "",
+        note__i18n__en: "",
+      },
+      {
+        _uid: uid(),
+        component: "cartelera",
+        anchor: "eventos",
+        display: "flyers",
+        title: "Eventos especiales",
+        title__i18n__en: "Special events",
+        intro: "Texto de ejemplo: una línea sobre los conciertos y eventos.",
+        intro__i18n__en: "Sample text: a line about concerts and events.",
+        items: especiales,
+      },
+    ],
+  };
+
+  apunta("página Cartelera nueva: hero, agenda de los siete días y 4 eventos de ejemplo");
+
+  if (!guardar) {
+    console.log("   --- no se guardó nada (corre con --si para aplicarlo) ---");
+    return true;
+  }
+
+  const { story } = await api("POST", "/stories/", {
+    story: { name: "Cartelera", slug: "cartelera", content, parent_id: 0 },
+    publish: 0,
+  });
+  console.log(`   creada COMO BORRADOR (id ${story.id})`);
+  console.log("   ⚠ El sitio público NO la va a mostrar hasta que alguien");
+  console.log('     abra "Cartelera" en Storyblok y le dé Publish.');
+  return true;
+}
 
 async function cartelera() {
   const story = await traer("cartelera");
@@ -777,7 +1021,8 @@ async function escribir(story) {
 
 console.log(guardar ? "Aplicando cambios en Storyblok…" : "Vista previa: no se va a guardar nada.");
 await cerveceria();
-await cartelera();
+// Si la acaba de crear, ya nació con la forma final: no hay nada que convertir.
+if (!(await crearCartelera())) await cartelera();
 await venues();
 await configuracion();
 console.log(
