@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { enlace, foto, srcSet, estiloFoto } from "@/lib/utilidades";
+import { proporcionDe } from "@/lib/formato";
+import TextoLargo from "./TextoLargo";
 
 // Tarjeta de foto con la información al pie.
 //
@@ -12,7 +14,13 @@ import { enlace, foto, srcSet, estiloFoto } from "@/lib/utilidades";
 //
 // Todo campo es opcional. Sin texto queda una foto con título; sin foto,
 // una tarjeta de puro texto. En los dos casos se acomoda sola.
+const textos = {
+  es: { verMas: "Ver más", verMenos: "Ver menos" },
+  en: { verMas: "See more", verMenos: "See less" },
+};
+
 export default function TarjetaFoto({ blok }) {
+  const t = textos[blok._idioma] || textos.es;
   const lang = blok._idioma || "es";
   const href = enlace(blok.link, lang);
   const fuera = href?.startsWith("http");
@@ -26,7 +34,7 @@ export default function TarjetaFoto({ blok }) {
         // lleva su propio marco. Así se lee como una pieza puesta dentro de
         // la tarjeta, no como una tarjeta que es una foto.
         <div className="p-[var(--espacio-tarjeta)] pb-0">
-          <div className="pieza aspect-[4/3] w-full bg-arena">
+          <div className={`pieza w-full bg-arena ${proporcionDe(blok.ratio, "aspect-[4/3]")}`}>
             <img
               src={foto(blok.image, 900)}
               srcSet={srcSet(blok.image, [400, 700, 1000])}
@@ -50,9 +58,19 @@ export default function TarjetaFoto({ blok }) {
           </h3>
         )}
         {blok.text && (
-          <p className="texto-apoyo mt-2 whitespace-pre-line text-tenue">
-            {blok.text}
-          </p>
+          // Recortado a cuatro renglones, con "Ver más" si sobra. Un pie
+          // largo estiraba la tarjeta y, como todas se emparejan al alto de
+          // la más alta, estiraba la fila entera.
+          <div className="mt-2 flex flex-col">
+            <TextoLargo
+              renglones={4}
+              verMas={t.verMas}
+              verMenos={t.verMenos}
+              className="texto-apoyo text-tenue"
+            >
+              {blok.text}
+            </TextoLargo>
+          </div>
         )}
         {href && blok.link_label && (
           <span className="mt-auto pt-[var(--espacio-tarjeta)]">

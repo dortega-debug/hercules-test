@@ -83,101 +83,101 @@
       ]
     },
     {
-      "_uid": "9ea560fb-9b3c-4179-b800-8d6103f9af47",
+      "_uid": "venue-jardin",
+      "component": "venue_section",
+      "anchor": "jardin",
+      "name": "Jardín Hércules",
+      "name__i18n__en": "Jardín Hércules",
+      "tagline": "Cerveza fresca, comida y la fábrica de fondo.",
+      "tagline__i18n__en": "Cerveza fresca, comida y la fábrica de fondo.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/jardin-noche.jpg",
+        "alt": "Jardín Hércules",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "text": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
+      "text__i18n__en": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
+      "invert": false,
+      "rows": [
+        {
+          "_uid": "row-jardin-horario",
+          "component": "detail_row",
+          "label": "Horario",
+          "label__i18n__en": "Hours",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-jardin-direccion",
+          "component": "detail_row",
+          "label": "Dirección",
+          "label__i18n__en": "Address",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "button_label": "Cómo llegar",
+      "button_label__i18n__en": "Get directions",
+      "button_link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      },
+      "logo": {
+        "id": null,
+        "alt": "Jardín Hércules",
+        "name": "",
+        "focus": "",
+        "title": "",
+        "filename": "/logos/jardin.svg",
+        "fieldtype": "asset"
+      },
+      "color": "dd5842",
+      "layout": "",
+      "images": [
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/jardin-noche.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/agave.jpg",
+          "fieldtype": "asset"
+        },
+        {
+          "id": null,
+          "alt": "",
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "/fotos/letrero.jpg",
+          "fieldtype": "asset"
+        }
+      ]
+    },
+    {
+      "_uid": "61ea9c87-f3ba-4fc9-9af7-b1aa37d859a5",
       "component": "venues_columnas",
       "anchor": "",
       "title": "",
       "intro": "",
       "columns": "2",
       "items": [
-        {
-          "_uid": "venue-jardin",
-          "component": "venue_section",
-          "anchor": "jardin",
-          "name": "Jardín Hércules",
-          "name__i18n__en": "Jardín Hércules",
-          "tagline": "Cerveza fresca, comida y la fábrica de fondo.",
-          "tagline__i18n__en": "Cerveza fresca, comida y la fábrica de fondo.",
-          "image": {
-            "id": null,
-            "filename": "/fotos/jardin-noche.jpg",
-            "alt": "Jardín Hércules",
-            "fieldtype": "asset",
-            "name": "",
-            "title": "",
-            "focus": ""
-          },
-          "text": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
-          "text__i18n__en": "Texto de ejemplo: el ambiente del jardín, la música, la comida y para quién es este lugar.",
-          "invert": false,
-          "rows": [
-            {
-              "_uid": "row-jardin-horario",
-              "component": "detail_row",
-              "label": "Horario",
-              "label__i18n__en": "Hours",
-              "value": "Por confirmar",
-              "value__i18n__en": "To be confirmed"
-            },
-            {
-              "_uid": "row-jardin-direccion",
-              "component": "detail_row",
-              "label": "Dirección",
-              "label__i18n__en": "Address",
-              "value": "Por confirmar",
-              "value__i18n__en": "To be confirmed"
-            }
-          ],
-          "button_label": "Cómo llegar",
-          "button_label__i18n__en": "Get directions",
-          "button_link": {
-            "id": "",
-            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-            "linktype": "url",
-            "fieldtype": "multilink",
-            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-          },
-          "logo": {
-            "id": null,
-            "alt": "Jardín Hércules",
-            "name": "",
-            "focus": "",
-            "title": "",
-            "filename": "/logos/jardin.svg",
-            "fieldtype": "asset"
-          },
-          "color": "dd5842",
-          "layout": "",
-          "images": [
-            {
-              "id": null,
-              "alt": "",
-              "name": "",
-              "focus": "",
-              "title": "",
-              "filename": "/fotos/jardin-noche.jpg",
-              "fieldtype": "asset"
-            },
-            {
-              "id": null,
-              "alt": "",
-              "name": "",
-              "focus": "",
-              "title": "",
-              "filename": "/fotos/agave.jpg",
-              "fieldtype": "asset"
-            },
-            {
-              "id": null,
-              "alt": "",
-              "name": "",
-              "focus": "",
-              "title": "",
-              "filename": "/fotos/letrero.jpg",
-              "fieldtype": "asset"
-            }
-          ]
-        },
         {
           "_uid": "venue-taberna",
           "component": "venue_section",
@@ -265,67 +265,67 @@
               "fieldtype": "asset"
             }
           ]
-        }
-      ]
-    },
-    {
-      "_uid": "venue-almacen",
-      "component": "venue_section",
-      "anchor": "almacen",
-      "name": "Almacén Hércules",
-      "name__i18n__en": "Almacén Hércules",
-      "tagline": "Cerveza y artículos de la marca, para llevar a casa.",
-      "tagline__i18n__en": "Cerveza y artículos de la marca, para llevar a casa.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/almacen.jpg",
-        "alt": "Almacén Hércules",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "text": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
-      "text__i18n__en": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
-      "invert": true,
-      "rows": [
-        {
-          "_uid": "row-almacen-horario",
-          "component": "detail_row",
-          "label": "Horario",
-          "label__i18n__en": "Hours",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
         },
         {
-          "_uid": "row-almacen-direccion",
-          "component": "detail_row",
-          "label": "Dirección",
-          "label__i18n__en": "Address",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
+          "_uid": "venue-almacen",
+          "component": "venue_section",
+          "anchor": "almacen",
+          "name": "Almacén Hércules",
+          "name__i18n__en": "Almacén Hércules",
+          "tagline": "Cerveza y artículos de la marca, para llevar a casa.",
+          "tagline__i18n__en": "Cerveza y artículos de la marca, para llevar a casa.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "Almacén Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
+          "text__i18n__en": "Texto de ejemplo: qué se vende en el Almacén y en qué presentaciones.",
+          "invert": true,
+          "rows": [
+            {
+              "_uid": "row-almacen-horario",
+              "component": "detail_row",
+              "label": "Horario",
+              "label__i18n__en": "Hours",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            },
+            {
+              "_uid": "row-almacen-direccion",
+              "component": "detail_row",
+              "label": "Dirección",
+              "label__i18n__en": "Address",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            }
+          ],
+          "button_label": "Cómo llegar",
+          "button_label__i18n__en": "Get directions",
+          "button_link": {
+            "id": "",
+            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+          },
+          "logo": {
+            "id": null,
+            "alt": "Almacén Hércules",
+            "name": "",
+            "focus": "",
+            "title": "",
+            "filename": "/logos/almacen.svg",
+            "fieldtype": "asset"
+          },
+          "color": "466084",
+          "layout": ""
         }
-      ],
-      "button_label": "Cómo llegar",
-      "button_label__i18n__en": "Get directions",
-      "button_link": {
-        "id": "",
-        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-      },
-      "logo": {
-        "id": null,
-        "alt": "Almacén Hércules",
-        "name": "",
-        "focus": "",
-        "title": "",
-        "filename": "/logos/almacen.svg",
-        "fieldtype": "asset"
-      },
-      "color": "466084",
-      "layout": ""
+      ]
     },
     {
       "_uid": "venue-lagerbar",
@@ -388,220 +388,240 @@
       "images": []
     },
     {
-      "_uid": "venue-tienda-de-cerveza",
-      "component": "venue_section",
-      "anchor": "tienda-de-cerveza",
-      "name": "Tienda de Cerveza Hércules",
-      "name__i18n__en": "Tienda de Cerveza Hércules",
-      "tagline": "Cerveza para llevar. Dos ubicaciones.",
-      "tagline__i18n__en": "Cerveza para llevar. Dos ubicaciones.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/botellas.jpg",
-        "alt": "Tienda de Cerveza Hércules",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "text": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
-      "text__i18n__en": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
-      "invert": false,
-      "rows": [
+      "_uid": "21e4a02a-7b11-44aa-ac1b-328072b96e91",
+      "component": "venues_columnas",
+      "anchor": "",
+      "title": "",
+      "intro": "",
+      "columns": "2",
+      "items": [
         {
-          "_uid": "row-tienda-de-cerveza-horario",
-          "component": "detail_row",
-          "label": "Horario",
-          "label__i18n__en": "Hours",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
+          "_uid": "venue-tienda-de-cerveza",
+          "component": "venue_section",
+          "anchor": "tienda-de-cerveza",
+          "name": "Tienda de Cerveza Hércules",
+          "name__i18n__en": "Tienda de Cerveza Hércules",
+          "tagline": "Cerveza para llevar. Dos ubicaciones.",
+          "tagline__i18n__en": "Cerveza para llevar. Dos ubicaciones.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/botellas.jpg",
+            "alt": "Tienda de Cerveza Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
+          "text__i18n__en": "Texto de ejemplo: qué se vende y en qué dos ubicaciones está la tienda.",
+          "invert": false,
+          "rows": [
+            {
+              "_uid": "row-tienda-de-cerveza-horario",
+              "component": "detail_row",
+              "label": "Horario",
+              "label__i18n__en": "Hours",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            },
+            {
+              "_uid": "row-tienda-de-cerveza-direccion",
+              "component": "detail_row",
+              "label": "Dirección",
+              "label__i18n__en": "Address",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            }
+          ],
+          "button_label": "Cómo llegar",
+          "button_label__i18n__en": "Get directions",
+          "button_link": {
+            "id": "",
+            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+          },
+          "logo": {
+            "id": null,
+            "alt": "Tienda de Cerveza Hércules",
+            "name": "",
+            "focus": "",
+            "title": "",
+            "filename": "/logos/tienda-cerveza.svg",
+            "fieldtype": "asset"
+          },
+          "color": "0d7e68",
+          "layout": ""
         },
         {
-          "_uid": "row-tienda-de-cerveza-direccion",
-          "component": "detail_row",
-          "label": "Dirección",
-          "label__i18n__en": "Address",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
+          "_uid": "venue-salon-salvaje",
+          "component": "venue_section",
+          "anchor": "salon-salvaje",
+          "name": "Salón Salvaje",
+          "name__i18n__en": "Salón Salvaje",
+          "tagline": "Las cervezas salvajes y su casa.",
+          "tagline__i18n__en": "Las cervezas salvajes y su casa.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Salón Salvaje",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
+          "text__i18n__en": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
+          "invert": true,
+          "rows": [
+            {
+              "_uid": "row-salon-salvaje-horario",
+              "component": "detail_row",
+              "label": "Horario",
+              "label__i18n__en": "Hours",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            },
+            {
+              "_uid": "row-salon-salvaje-direccion",
+              "component": "detail_row",
+              "label": "Dirección",
+              "label__i18n__en": "Address",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            }
+          ],
+          "button_label": "Cómo llegar",
+          "button_label__i18n__en": "Get directions",
+          "button_link": {
+            "id": "",
+            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+          },
+          "layout": ""
         }
-      ],
-      "button_label": "Cómo llegar",
-      "button_label__i18n__en": "Get directions",
-      "button_link": {
-        "id": "",
-        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-      },
-      "logo": {
-        "id": null,
-        "alt": "Tienda de Cerveza Hércules",
-        "name": "",
-        "focus": "",
-        "title": "",
-        "filename": "/logos/tienda-cerveza.svg",
-        "fieldtype": "asset"
-      },
-      "color": "0d7e68",
-      "layout": ""
+      ]
     },
     {
-      "_uid": "venue-salon-salvaje",
-      "component": "venue_section",
-      "anchor": "salon-salvaje",
-      "name": "Salón Salvaje",
-      "name__i18n__en": "Salón Salvaje",
-      "tagline": "Las cervezas salvajes y su casa.",
-      "tagline__i18n__en": "Las cervezas salvajes y su casa.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/muro.jpg",
-        "alt": "Salón Salvaje",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "text": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
-      "text__i18n__en": "Texto de ejemplo: qué se prueba aquí que no se prueba en otro lado.",
-      "invert": true,
-      "rows": [
+      "_uid": "17da2ec1-d308-447c-b0ad-000386beaa07",
+      "component": "venues_columnas",
+      "anchor": "",
+      "title": "",
+      "intro": "",
+      "columns": "2",
+      "items": [
         {
-          "_uid": "row-salon-salvaje-horario",
-          "component": "detail_row",
-          "label": "Horario",
-          "label__i18n__en": "Hours",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
+          "_uid": "venue-buenavista",
+          "component": "venue_section",
+          "anchor": "buenavista",
+          "name": "Buenavista",
+          "name__i18n__en": "Buenavista",
+          "tagline": "La vista de Querétaro desde la fábrica.",
+          "tagline__i18n__en": "La vista de Querétaro desde la fábrica.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/vista-aerea.jpg",
+            "alt": "Buenavista",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
+          "text__i18n__en": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
+          "invert": false,
+          "rows": [
+            {
+              "_uid": "row-buenavista-horario",
+              "component": "detail_row",
+              "label": "Horario",
+              "label__i18n__en": "Hours",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            },
+            {
+              "_uid": "row-buenavista-direccion",
+              "component": "detail_row",
+              "label": "Dirección",
+              "label__i18n__en": "Address",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            }
+          ],
+          "button_label": "Cómo llegar",
+          "button_label__i18n__en": "Get directions",
+          "button_link": {
+            "id": "",
+            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+          },
+          "logo": {
+            "id": null,
+            "alt": "Buenavista",
+            "name": "",
+            "focus": "",
+            "title": "",
+            "filename": "/logos/buenavista.svg",
+            "fieldtype": "asset"
+          },
+          "color": "d7583f",
+          "layout": "banda"
         },
         {
-          "_uid": "row-salon-salvaje-direccion",
-          "component": "detail_row",
-          "label": "Dirección",
-          "label__i18n__en": "Address",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
+          "_uid": "venue-barra-hercules",
+          "component": "venue_section",
+          "anchor": "barra-hercules",
+          "name": "Barra Hércules",
+          "name__i18n__en": "Barra Hércules",
+          "tagline": "La barra central de la fábrica.",
+          "tagline__i18n__en": "La barra central de la fábrica.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-vaso.jpg",
+            "alt": "Barra Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "text": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
+          "text__i18n__en": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
+          "invert": true,
+          "rows": [
+            {
+              "_uid": "row-barra-hercules-horario",
+              "component": "detail_row",
+              "label": "Horario",
+              "label__i18n__en": "Hours",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            },
+            {
+              "_uid": "row-barra-hercules-direccion",
+              "component": "detail_row",
+              "label": "Dirección",
+              "label__i18n__en": "Address",
+              "value": "Por confirmar",
+              "value__i18n__en": "To be confirmed"
+            }
+          ],
+          "button_label": "Cómo llegar",
+          "button_label__i18n__en": "Get directions",
+          "button_link": {
+            "id": "",
+            "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+          },
+          "layout": "banda"
         }
-      ],
-      "button_label": "Cómo llegar",
-      "button_label__i18n__en": "Get directions",
-      "button_link": {
-        "id": "",
-        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-      },
-      "layout": ""
-    },
-    {
-      "_uid": "venue-buenavista",
-      "component": "venue_section",
-      "anchor": "buenavista",
-      "name": "Buenavista",
-      "name__i18n__en": "Buenavista",
-      "tagline": "La vista de Querétaro desde la fábrica.",
-      "tagline__i18n__en": "La vista de Querétaro desde la fábrica.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/vista-aerea.jpg",
-        "alt": "Buenavista",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "text": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
-      "text__i18n__en": "Texto de ejemplo: qué se ve desde aquí y a qué hora conviene venir.",
-      "invert": false,
-      "rows": [
-        {
-          "_uid": "row-buenavista-horario",
-          "component": "detail_row",
-          "label": "Horario",
-          "label__i18n__en": "Hours",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
-        },
-        {
-          "_uid": "row-buenavista-direccion",
-          "component": "detail_row",
-          "label": "Dirección",
-          "label__i18n__en": "Address",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
-        }
-      ],
-      "button_label": "Cómo llegar",
-      "button_label__i18n__en": "Get directions",
-      "button_link": {
-        "id": "",
-        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-      },
-      "logo": {
-        "id": null,
-        "alt": "Buenavista",
-        "name": "",
-        "focus": "",
-        "title": "",
-        "filename": "/logos/buenavista.svg",
-        "fieldtype": "asset"
-      },
-      "color": "d7583f",
-      "layout": "banda"
-    },
-    {
-      "_uid": "venue-barra-hercules",
-      "component": "venue_section",
-      "anchor": "barra-hercules",
-      "name": "Barra Hércules",
-      "name__i18n__en": "Barra Hércules",
-      "tagline": "La barra central de la fábrica.",
-      "tagline__i18n__en": "La barra central de la fábrica.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/cerveza-vaso.jpg",
-        "alt": "Barra Hércules",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "text": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
-      "text__i18n__en": "Texto de ejemplo: qué es la Barra Hércules y qué se encuentra aquí.",
-      "invert": true,
-      "rows": [
-        {
-          "_uid": "row-barra-hercules-horario",
-          "component": "detail_row",
-          "label": "Horario",
-          "label__i18n__en": "Hours",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
-        },
-        {
-          "_uid": "row-barra-hercules-direccion",
-          "component": "detail_row",
-          "label": "Dirección",
-          "label__i18n__en": "Address",
-          "value": "Por confirmar",
-          "value__i18n__en": "To be confirmed"
-        }
-      ],
-      "button_label": "Cómo llegar",
-      "button_label__i18n__en": "Get directions",
-      "button_link": {
-        "id": "",
-        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
-      },
-      "layout": "banda"
+      ]
     },
     {
       "_uid": "cta-venues",

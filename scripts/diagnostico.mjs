@@ -79,6 +79,72 @@ if (r.some((x) => !x)) {
 
 console.log(r.every(Boolean) ? "Storyblok responde bien a todo lo que el sitio pide." : "Ahí está el problema: lo marcado con ✗ es lo que el sitio no puede leer.");
 
+// ──────────────── Las franjas de las familias de cerveza ────────────────
+//
+// Para qué sirve: una familia con el modo puesto pero sin fotos ni tarjetas
+// se ve EXACTAMENTE igual que antes, porque la franja de arriba solo se
+// dibuja cuando hay material. Esto lee lo mismo que lee el sitio y dice, de
+// una, en cuál de los tres sitios se atoró la cosa:
+//
+//   · Storyblok no tiene el material  → falta correr npm run aplicar -- --si
+//   · Lo tiene en draft pero no en published → falta publicar la página
+//   · Lo tiene en los dos pero el sitio no → es caché o falta desplegar
+async function franjas(version) {
+  const url = new URL(`${HOSTS[REGION]}/v2/cdn/stories/cerveceria`);
+  url.searchParams.set("token", TOKEN);
+  url.searchParams.set("version", version);
+  url.searchParams.set("cv", Date.now());          // sin caché de Storyblok
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.log(`  ✗ ${version}: HTTP ${res.status}`);
+      return;
+    }
+    const { story } = await res.json();
+    const familias = [];
+    const buscar = (n) => {
+      if (Array.isArray(n)) return n.forEach(buscar);
+      if (!n || typeof n !== "object") return;
+      if (n.component === "beer_family") familias.push(n);
+      Object.values(n).forEach(buscar);
+    };
+    buscar(story?.content?.body);
+
+    if (version === "draft") {
+      // Qué secciones tiene la página. Sirve para ver de un vistazo si falta
+      // alguna —Tradición cervecera, Otras bebidas fermentadas— en vez de
+      // deducirlo por ausencia.
+      const secciones = (story?.content?.body || []).map(
+        (b) => (b.title || b.anchor || b.component) + (b.anchor ? ` (#${b.anchor})` : ""),
+      );
+      console.log("  secciones de Cervecería:");
+      for (const x of secciones) console.log(`    · ${x}`);
+    }
+
+    if (!familias.length) {
+      console.log(`  ✗ ${version}: no encontré ninguna familia en la página`);
+      return;
+    }
+    console.log(`  ${version}:`);
+    for (const f of familias) {
+      const fotos = (f.images || []).filter((x) => x?.filename).length;
+      const tar = (f.cards || []).filter(Boolean).length;
+      const modo = f.top || "(sin modo)";
+      const seVe = f.top === "fotos" ? fotos > 0 : f.top === "tarjetas" ? tar > 0 : null;
+      const marca = seVe === null ? "·" : seVe ? "✓" : "✗";
+      console.log(`    ${marca} ${(f.name || f.family || "?").padEnd(22)} ${modo.padEnd(11)} fotos: ${fotos}  tarjetas: ${tar}`);
+    }
+  } catch (e) {
+    console.log(`  ✗ ${version}: no hubo respuesta — ${e.message}`);
+  }
+}
+
+console.log("");
+console.log("Franjas de las familias (✗ = tiene modo pero no tiene con qué dibujarse)");
+await franjas("published");
+await franjas("draft");
+console.log(`  El sitio está leyendo: ${VERSION}`);
+
 // ─────────────────────────── Instagram ───────────────────────────
 //
 // Las tareas programadas de Vercel no avisan cuando fallan. Si el permiso de

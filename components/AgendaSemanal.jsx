@@ -2,6 +2,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { encuadre, foto, srcSet } from "@/lib/utilidades";
 import Carril from "./Carril";
 
+import { alineacionDe } from "@/lib/formato";
 const textos = {
   es: { agenda: "Agenda", sinPrograma: "Sin programa fijo", anterior: "Anterior", siguiente: "Siguiente" },
   en: { agenda: "Weekly schedule", sinPrograma: "Nothing scheduled", anterior: "Previous", siguiente: "Next" },
@@ -101,7 +102,7 @@ export default function AgendaSemanal({ blok }) {
   const cabecera = (
     <>
       {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
-      {blok.intro && <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>}
+      {blok.intro && <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>}
     </>
   );
 

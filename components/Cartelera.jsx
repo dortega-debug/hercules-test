@@ -4,6 +4,7 @@ import Acciones from "./Acciones";
 import Carril from "./Carril";
 import Flyers from "./Flyers";
 
+import { alineacionDe } from "@/lib/formato";
 const MESES = {
   es: ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
   en: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
@@ -55,7 +56,7 @@ export default function Cartelera({ blok }) {
   const cabecera = (
     <>
       {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
-      {blok.intro && <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>}
+      {blok.intro && <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>}
     </>
   );
 

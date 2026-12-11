@@ -37,8 +37,7 @@ export default function VenuesColumnas({ blok }) {
           </div>
         )}
 
-        {/* Siete renglones: banner, bajada, foto, logo, texto, datos y
-            botones. Cada venue los abarca todos, así que las piezas de una
+        {/* Seis renglones: banner, bajada, foto, texto, datos y botones. Cada venue los abarca todos, así que las piezas de una
             columna caen a la misma altura que las de la de al lado.
 
             Sin separación entre renglones a propósito: el aire lo ponen los
@@ -46,7 +45,7 @@ export default function VenuesColumnas({ blok }) {
             De tableta para abajo esto no corre y cada venue se apila como
             cualquier bloque. */}
         <div
-          className={`${blok.title ? "bajo-cabecera" : ""} grid gap-10 md:grid-rows-[auto_auto_auto_auto_auto_auto_auto] md:gap-x-8 md:gap-y-0 lg:gap-x-10 ${
+          className={`${blok.title ? "bajo-cabecera" : ""} grid gap-10 md:grid-rows-[auto_auto_auto_auto_auto_auto] md:gap-x-8 md:gap-y-0 lg:gap-x-10 ${
             columnas === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
           }`}
         >

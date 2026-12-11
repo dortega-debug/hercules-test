@@ -1,6 +1,7 @@
 import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
 import Carril from "./Carril";
 
+import { alineacionDe } from "@/lib/formato";
 const textos = {
   es: { anterior: "Anterior", siguiente: "Siguiente", fotos: "Fotos" },
   en: { anterior: "Previous", siguiente: "Next", fotos: "Photos" },
@@ -12,7 +13,7 @@ export default function Carousel({ blok }) {
   const cabecera = (blok.title || blok.intro) && (
     <>
       {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
-      {blok.intro && <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>}
+      {blok.intro && <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>}
     </>
   );
 

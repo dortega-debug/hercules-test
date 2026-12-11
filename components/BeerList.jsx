@@ -3,6 +3,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { cargarCervezas, colorSrm } from "@/lib/cervezas";
 import { foto } from "@/lib/utilidades";
 
+import { alineacionDe } from "@/lib/formato";
 const textos = { es: { alc: "alc. vol." }, en: { alc: "ABV" } };
 
 // Lista de cervezas: toma solas las cervezas de la carpeta "Cervezas" de
@@ -19,7 +20,7 @@ export default async function BeerList({ blok }) {
         {(blok.title || blok.intro) && (
           <div className="cabecera">
             {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
-            {blok.intro && <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>}
+            {blok.intro && <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>}
           </div>
         )}
 

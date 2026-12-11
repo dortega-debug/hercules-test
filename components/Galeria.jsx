@@ -2,6 +2,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { foto, srcSet, estiloFoto } from "@/lib/utilidades";
 import FotosEnMarco from "./FotosEnMarco";
 
+import { alineacionDe, proporcionDe } from "@/lib/formato";
 const textos = {
   es: { foto: "Foto", fotos: "Fotos" },
   en: { foto: "Photo", fotos: "Photos" },
@@ -37,9 +38,7 @@ export default function Galeria({ blok }) {
   // La proporción la elige marketing. 16:9 por defecto, que es la que mejor
   // le queda a una foto de ambiente sin comerse media pantalla.
   const proporcion =
-    { "4:3": "aspect-[4/3]", "3:2": "aspect-[3/2]", "21:9": "aspect-[21/9]" }[
-      blok.ratio
-    ] || "aspect-[16/9]";
+    proporcionDe(blok.ratio, "aspect-[16/9]");
 
   return (
     <section {...storyblokEditable(blok)} id={ancla} className="seccion">
@@ -48,8 +47,7 @@ export default function Galeria({ blok }) {
           <div className="cabecera">
             {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
             {blok.intro && (
-              <p className="texto-apoyo max-w-[52ch] text-tenue">
-                {blok.intro}
+              <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}
               </p>
             )}
           </div>

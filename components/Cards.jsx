@@ -1,5 +1,6 @@
 import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
 
+import { alineacionDe } from "@/lib/formato";
 // Grupo de tarjetas: cervezas, habitaciones, espacios, productos...
 export default function Cards({ blok }) {
   return (
@@ -13,7 +14,7 @@ export default function Cards({ blok }) {
               </h2>
             )}
             {blok.intro && (
-              <p className="texto-apoyo max-w-[52ch] text-tenue">{blok.intro}</p>
+              <p className={`texto-apoyo max-w-[52ch] text-tenue ${alineacionDe(blok.align)}`}>{blok.intro}</p>
             )}
           </div>
         )}
