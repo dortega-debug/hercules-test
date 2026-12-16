@@ -1,0 +1,405 @@
+{
+  "_uid": "page-cartelera",
+  "component": "page",
+  "seo_title": "Cartelera | Compañía Cervecera Hércules",
+  "seo_title__i18n__en": "What's on | Compañía Cervecera Hércules",
+  "seo_description": "Conciertos y actividades semanales en la Compañía Cervecera Hércules.",
+  "seo_description__i18n__en": "Concerts and weekly activities at Compañía Cervecera Hércules.",
+  "body": [
+    {
+      "_uid": "hero-cartelera",
+      "component": "hero",
+      "size": "media",
+      "title": "Cartelera",
+      "title__i18n__en": "What's on",
+      "subtitle": "Lo que pasa en la fábrica, semana con semana.",
+      "subtitle__i18n__en": "What happens at the mill, week by week.",
+      "image": {
+        "id": null,
+        "filename": "/fotos/jardin-noche.jpg",
+        "alt": "Jardín Hércules de noche",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "images": []
+    },
+    {
+      "_uid": "37e6b749-fde7-4c8d-a0c8-d19ec9d5260c",
+      "component": "agenda",
+      "anchor": "agenda",
+      "title": "Actividades semanales",
+      "title__i18n__en": "Weekly activities",
+      "intro": "Lo que se repite cada semana. No hace falta boleto.",
+      "intro__i18n__en": "What happens every week. No ticket needed.",
+      "items": [
+        {
+          "_uid": "actividad-0",
+          "component": "evento",
+          "day": "Lunes",
+          "day__i18n__en": "Monday",
+          "title": "Lunes de tacos",
+          "title__i18n__en": "Taco Monday",
+          "place": "Jardín Hércules",
+          "time": "14:00 a 22:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-grifo.jpg",
+            "alt": "Lunes de tacos",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "lun"
+        },
+        {
+          "_uid": "actividad-1",
+          "component": "evento",
+          "day": "Martes",
+          "day__i18n__en": "Tuesday",
+          "title": "Martes de barril",
+          "title__i18n__en": "Keg Tuesday",
+          "place": "Taberna Hércules",
+          "time": "17:00 a 23:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/edificio.jpg",
+            "alt": "Martes de barril",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "mar"
+        },
+        {
+          "_uid": "actividad-2",
+          "component": "evento",
+          "day": "Miércoles",
+          "day__i18n__en": "Wednesday",
+          "title": "Miércoles de mercado",
+          "title__i18n__en": "Market Wednesday",
+          "place": "Jardín Hércules",
+          "time": "12:00 a 20:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Miércoles de mercado",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "mie"
+        },
+        {
+          "_uid": "actividad-3",
+          "component": "evento",
+          "day": "Jueves",
+          "day__i18n__en": "Thursday",
+          "title": "Jueves de catas",
+          "title__i18n__en": "Tasting Thursday",
+          "place": "Salón Salvaje",
+          "time": "19:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "Jueves de catas",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "jue"
+        },
+        {
+          "_uid": "actividad-4",
+          "component": "evento",
+          "day": "Viernes",
+          "day__i18n__en": "Friday",
+          "title": "Viernes de música en vivo",
+          "title__i18n__en": "Live music Friday",
+          "place": "Jardín Hércules",
+          "time": "20:00",
+          "text": "Texto de ejemplo: de qué trata y si hay que apartar lugar.",
+          "text__i18n__en": "Sample text: what it is and whether to book.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "Viernes de música en vivo",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "weekday": "vie"
+        }
+      ],
+      "note": "Texto de ejemplo: horarios sujetos a cambio.",
+      "note__i18n__en": "Sample text: times may change."
+    },
+    {
+      "_uid": "conciertos",
+      "component": "cartelera",
+      "display": "flyers",
+      "title": "Conciertos",
+      "title__i18n__en": "Concerts",
+      "intro": "Las fechas grandes del año. Los boletos se apartan desde cada evento.",
+      "intro__i18n__en": "The big dates of the year. Tickets are booked from each event.",
+      "items": [
+        {
+          "_uid": "concierto-0",
+          "component": "evento",
+          "title": "Concierto en la fábrica",
+          "title__i18n__en": "Concierto en la fábrica",
+          "date": "2026-12-05 21:00",
+          "place": "Lagerbar",
+          "time": "21:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "Concierto en la fábrica",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        },
+        {
+          "_uid": "concierto-1",
+          "component": "evento",
+          "title": "Noche de ska",
+          "title__i18n__en": "Noche de ska",
+          "date": "2026-12-12 21:00",
+          "place": "Salón Salvaje",
+          "time": "21:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/fabrica.jpg",
+            "alt": "Noche de ska",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        },
+        {
+          "_uid": "concierto-2",
+          "component": "evento",
+          "title": "Sesión acústica",
+          "title__i18n__en": "Sesión acústica",
+          "date": "2026-12-19 20:00",
+          "place": "Taberna Hércules",
+          "time": "20:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-grifo.jpg",
+            "alt": "Sesión acústica",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        },
+        {
+          "_uid": "concierto-3",
+          "component": "evento",
+          "title": "Fin de año",
+          "title__i18n__en": "Fin de año",
+          "date": "2026-12-31 22:00",
+          "place": "Jardín Hércules",
+          "time": "22:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/edificio.jpg",
+            "alt": "Fin de año",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        },
+        {
+          "_uid": "concierto-4",
+          "component": "evento",
+          "title": "Año nuevo en el jardín",
+          "title__i18n__en": "Año nuevo en el jardín",
+          "date": "2027-01-09 21:00",
+          "place": "Jardín Hércules",
+          "time": "21:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/muro.jpg",
+            "alt": "Año nuevo en el jardín",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        },
+        {
+          "_uid": "concierto-5",
+          "component": "evento",
+          "title": "Invierno sonoro",
+          "title__i18n__en": "Invierno sonoro",
+          "date": "2027-01-23 21:00",
+          "place": "Salón Salvaje",
+          "time": "21:00",
+          "text": "Texto de ejemplo: una línea sobre el evento.",
+          "text__i18n__en": "Sample text: one line about the event.",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "Invierno sonoro",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/contacto",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/contacto"
+          }
+        }
+      ],
+      "fuente": "carpeta"
+    },
+    {
+      "_uid": "datos-cartelera",
+      "component": "details",
+      "title": "Antes de venir",
+      "title__i18n__en": "Before you come",
+      "rows": [
+        {
+          "_uid": "row-cartelera-entrada",
+          "component": "detail_row",
+          "label": "Entrada",
+          "label__i18n__en": "Entry",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-edad",
+          "component": "detail_row",
+          "label": "Edad mínima",
+          "label__i18n__en": "Minimum age",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-estacionamiento",
+          "component": "detail_row",
+          "label": "Estacionamiento",
+          "label__i18n__en": "Parking",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        },
+        {
+          "_uid": "row-cartelera-mascotas",
+          "component": "detail_row",
+          "label": "Mascotas",
+          "label__i18n__en": "Pets",
+          "value": "Por confirmar",
+          "value__i18n__en": "To be confirmed"
+        }
+      ],
+      "link_label": "Cómo llegar",
+      "link_label__i18n__en": "Get directions",
+      "link": {
+        "id": "",
+        "url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "https://www.google.com/maps/search/?api=1&query=Cervecer%C3%ADa+H%C3%A9rcules+Quer%C3%A9taro"
+      }
+    },
+    {
+      "_uid": "cta-cartelera",
+      "component": "cta",
+      "background": "carbon",
+      "title": "¿Quieres hacer tu evento aquí?",
+      "title__i18n__en": "Want to host your event here?",
+      "text": "Texto de ejemplo: una línea sobre rentar los espacios de la fábrica.",
+      "text__i18n__en": "Sample text: one line about renting the spaces at the mill.",
+      "button_label": "Ver los venues",
+      "button_label__i18n__en": "See the venues",
+      "link": {
+        "id": "",
+        "url": "/venues",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/venues"
+      }
+    }
+  ]
+}

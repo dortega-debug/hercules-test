@@ -20,6 +20,19 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
   // La proporción va por sección y no por cartel: si cada uno tuviera la
   // suya, la fila se desalinearía y se perdería la retícula.
   const proporcion = proporcionDe(ratio, "aspect-[3/4]");
+
+  // Los carteles se reparten el renglón entre los que haya, en vez de
+  // medir siempre un cuarto. Con tres y columnas de un cuarto quedaba una
+  // celda vacía a la derecha, con su borde y todo, como si faltara algo
+  // por cargar. Con tres, cada uno mide un tercio y la fila cierra sola.
+  const reparto =
+    eventos.length >= 4
+      ? "md:[&>*]:w-1/3 lg:[&>*]:w-1/4"
+      : eventos.length === 3
+        ? "md:[&>*]:w-1/3"
+        : eventos.length === 2
+          ? "[&>*]:w-1/2"
+          : "[&>*]:w-full";
   const [abierto, setAbierto] = useState(null);
   const cerrar = useCallback(() => setAbierto(null), []);
 
@@ -49,7 +62,7 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
         // La línea que cierra la última solo se pone cuando hay carteles
         // para llenar el renglón: con uno o dos quedaba flotando a un
         // cuarto del ancho, con media página en blanco a su derecha.
-        anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l ${
+        anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start ${reparto} [&>*+*]:border-l ${
           eventos.length >= 4 ? "[&>*:last-child]:border-r" : ""
         }`}
       >
@@ -71,7 +84,7 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
                   alt={ev.foto.alt}
                   style={ev.foto.estilo}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/flyer:scale-[1.04]"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/flyer:scale-[1.04] tactil:group-active/flyer:scale-[1.04]"
                 />
               </div>
             ) : (
@@ -133,7 +146,7 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
                       <dt className="etiqueta text-tenue">{d.etiqueta}</dt>
                       <dd>
                         {d.href ? (
-                          <Link href={d.href} className="subraya">
+                          <Link href={d.href} className="subraya-texto">
                             {d.valor}
                           </Link>
                         ) : (

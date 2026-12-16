@@ -703,6 +703,25 @@ footer .boton-secundario:focus-visible {
    mismo gesto de las líneas que dividen el sitio, pero en movimiento.
    Sale igual al llegar con el tabulador y se queda puesta en la página
    donde uno está. */
+/* Subrayado para enlaces y botones DENTRO de un texto corrido.
+   .subraya es del menú: su línea va metida 1 rem por cada lado y pegada al
+   fondo de la caja, contando con los 8 px de relleno que tienen las
+   entradas del menú. En un enlace suelto, sin relleno, esos mismos píxeles
+   caen dentro del texto y la línea sale a media altura, tachándolo.
+   Aquí se subraya el texto de verdad, así que la línea sigue siempre a las
+   letras, midan lo que midan y esté donde esté la caja. */
+.subraya-texto {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 200ms ease-out;
+}
+.subraya-texto:hover,
+.subraya-texto:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 .subraya {
   position: relative;
 }

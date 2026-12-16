@@ -28,10 +28,14 @@ export default function Hero({ blok }) {
       srcSet: srcSet(f),
       srcSetMovil: movil ? srcSetMovil(movil) : null,
       alt: f.alt || "",
-      // El pie que se enseña mientras esta foto está a la vista. Marketing
-      // lo escribe en el campo "title" de la foto, dentro del selector de
-      // Storyblok, sin tener que tocar la estructura del bloque.
-      leyenda: f.title || "",
+      // El pie que se enseña mientras esta foto está a la vista.
+      //
+      // Se acepta cualquiera de los dos campos que Storyblok ofrece por
+      // foto, porque no están en el mismo sitio y marketing encuentra uno
+      // u otro: "Title" vive en el panel de la foto, y la "descripción"
+      // está a la mano, debajo de cada miniatura. Manda el título si hay
+      // los dos.
+      leyenda: f.title || f.alt || "",
       estilo: estiloFoto(f, movil),
     };
   });

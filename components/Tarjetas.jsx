@@ -30,6 +30,14 @@ export default function Tarjetas({ blok }) {
 
   if (!tarjetas.length && !blok.title) return null;
 
+  // Se mira con trim: un campo que marketing dejó con un espacio o un salto
+  // de línea no es texto, pero sí es "verdadero" para JavaScript. Sin esto,
+  // Carril creía que había descripción, bajaba las flechas a su propio
+  // renglón y abría una banda vacía entre el título y las tarjetas.
+  const textoDebajo = blok.text?.trim() ? (
+    <p className="max-w-[68ch] whitespace-pre-line">{blok.text}</p>
+  ) : null;
+
   const cabecera = (
     <>
       {blok.title && <h2 className="titulo-2">{blok.title}</h2>}
@@ -56,11 +64,7 @@ export default function Tarjetas({ blok }) {
     <section {...storyblokEditable(blok)} id={ancla} className="seccion">
       <Carril
         cabecera={cabecera}
-        bajoCabecera={
-          blok.text ? (
-            <p className="max-w-[68ch] whitespace-pre-line">{blok.text}</p>
-          ) : null
-        }
+        bajoCabecera={textoDebajo}
         etiqueta={blok.title || t.tarjetas}
         anterior={t.anterior}
         siguiente={t.siguiente}

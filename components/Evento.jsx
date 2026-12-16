@@ -40,7 +40,7 @@ export default function Evento({ blok }) {
             alt={blok.image.alt || ""}
             style={{ objectPosition: encuadre(blok.image) }}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/evento:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/evento:scale-[1.04] tactil:group-active/evento:scale-[1.04]"
           />
         </div>
       )}

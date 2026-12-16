@@ -58,6 +58,9 @@ export default async function FamiliaCervezas({ blok }) {
   const cervezas = lista.map(({ slug, content: c }) => ({
     slug,
     nombre: c.name,
+    // La proporción que marketing eligió en la cerveza, para la galería
+    // de su ventana. Sin esto no llegaba y la ventana no la obedecía.
+    ratio: c.ratio,
     estilo: c.style,
     abv: c.abv,
     descripcion: c.description,
@@ -116,7 +119,11 @@ export default async function FamiliaCervezas({ blok }) {
   );
 
   // El margen de arriba lo pone la retícula del carrusel, no el párrafo
-  const descripcion = blok.text ? (
+  // Se mira con trim: un campo que marketing dejó con un espacio o un salto
+  // de línea no es texto, pero sí es "verdadero" para JavaScript. Sin esto,
+  // Carril creía que había descripción, bajaba las flechas a su propio
+  // renglón y abría una banda vacía entre el título y las tarjetas.
+  const descripcion = blok.text?.trim() ? (
     <p className="max-w-[68ch] whitespace-pre-line">{blok.text}</p>
   ) : null;
 

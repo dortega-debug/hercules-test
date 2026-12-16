@@ -1,0 +1,627 @@
+{
+  "_uid": "page-1",
+  "component": "page",
+  "seo_title": "Compañía Cervecera Hércules | Cervecería, jardín y hotel en Querétaro",
+  "seo_title__i18n__en": "Compañía Cervecera Hércules | Brewery, beer garden and hotel in Querétaro",
+  "seo_description": "Cervecería, jardín de cerveza y hotel dentro de una fábrica textil de 1846 en Querétaro.",
+  "seo_description__i18n__en": "Brewery, beer garden and hotel inside an 1846 textile mill in Querétaro, Mexico.",
+  "body": [
+    {
+      "_uid": "hero-2",
+      "component": "hero",
+      "image": {
+        "id": null,
+        "filename": "/fotos/fabrica.jpg",
+        "alt": "Interior de la fábrica con tarimas de latas y un montacargas",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "size": "completa",
+      "title": "Cerveza hecha en una fábrica de 1846",
+      "title__i18n__en": "Beer brewed in an 1846 factory",
+      "subtitle": "Cervecería, jardín de cerveza y hotel en la colonia Hércules, Querétaro.",
+      "subtitle__i18n__en": "Brewery, beer garden and hotel in the Hércules neighborhood of Querétaro.",
+      "images": [
+        {
+          "id": 1,
+          "filename": "/fotos/fabrica.jpg",
+          "alt": "Interior de la fábrica",
+          "fieldtype": "asset",
+          "name": "",
+          "title": "",
+          "focus": ""
+        },
+        {
+          "id": 2,
+          "filename": "/fotos/jardin-noche.jpg",
+          "alt": "Amigos en el jardín de noche",
+          "fieldtype": "asset",
+          "name": "",
+          "title": "",
+          "focus": ""
+        },
+        {
+          "id": 3,
+          "filename": "/fotos/almacen.jpg",
+          "alt": "Almacén Hércules de noche",
+          "fieldtype": "asset",
+          "name": "",
+          "title": "",
+          "focus": ""
+        },
+        {
+          "id": 4,
+          "filename": "/fotos/vista-aerea.jpg",
+          "alt": "Vista aérea de la colonia Hércules",
+          "fieldtype": "asset",
+          "name": "",
+          "title": "",
+          "focus": ""
+        }
+      ]
+    },
+    {
+      "_uid": "text-h1",
+      "component": "text_block",
+      "style": "centrado",
+      "title": "Bienvenidos a Hércules",
+      "title__i18n__en": "Welcome to Hércules",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Una antigua fábrica textil de 1846 convertida en cervecería, jardín, hotel y almacén. Ven por una cerveza y quédate el fin de semana."
+              }
+            ]
+          }
+        ]
+      },
+      "body__i18n__en": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An 1846 textile mill turned brewery, beer garden, hotel and shop. Come for a beer, stay for the weekend."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_uid": "mosaic-principal",
+      "component": "venue_mosaic",
+      "title": "Nuestros espacios",
+      "title__i18n__en": "Our spaces",
+      "intro": "Conoce cada espacio de la fábrica.",
+      "intro__i18n__en": "Explore each space in the mill.",
+      "items": [
+        {
+          "_uid": "mosaic-p1",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/lupulo.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/cerveceria-crema.svg",
+            "alt": "Compañía Cervecera Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Cervecería",
+          "name__i18n__en": "Brewery",
+          "text": "Cervezas de línea y de temporada, hechas dentro de la fábrica.",
+          "text__i18n__en": "Year-round and seasonal beers brewed inside the mill.",
+          "button_label": "Conoce las cervezas",
+          "button_label__i18n__en": "See the beers",
+          "button_link": {
+            "id": "",
+            "url": "/cerveceria",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cerveceria"
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-p2",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/jardin-crema.svg",
+            "alt": "Jardín Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Jardín",
+          "name__i18n__en": "Garden",
+          "text": "Para quedarse la tarde entera: cerveza fresca, comida y buena compañía.",
+          "text__i18n__en": "Stay the whole afternoon: fresh beer, good food and good company.",
+          "button_label": "Menú",
+          "button_label__i18n__en": "Menu",
+          "button_link": {
+            "id": "",
+            "url": "/venues#jardin",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#jardin"
+          },
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues#jardin",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#jardin"
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-p3",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/vista-aerea.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/hotel-crema.svg",
+            "alt": "Hotel Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Hotel",
+          "name__i18n__en": "Hotel",
+          "text": "Habitaciones dentro de la antigua fábrica textil, a unos pasos del jardín.",
+          "text__i18n__en": "Rooms inside the old textile mill, steps from the garden.",
+          "button_label": "Reservar",
+          "button_label__i18n__en": "Book now",
+          "button_link": {
+            "id": "",
+            "url": "https://hotelhercules.com/queretaro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://hotelhercules.com/queretaro"
+          },
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "https://hotelhercules.com/queretaro",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "https://hotelhercules.com/queretaro"
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-p4",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-vaso.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/almacen-crema.svg",
+            "alt": "Almacén Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Almacén",
+          "name__i18n__en": "Shop",
+          "text": "Cerveza y artículos de la marca para llevar a casa.",
+          "text__i18n__en": "Beer and Hércules goods to take home.",
+          "button_label": "Comprar ahora",
+          "button_label__i18n__en": "Shop now",
+          "button_link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          },
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues#almacen",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues#almacen"
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        }
+      ],
+      "display": "cuadricula"
+    },
+    {
+      "_uid": "feature-r17",
+      "component": "feature",
+      "image": {
+        "id": null,
+        "filename": "/fotos/letrero.jpg",
+        "alt": "Letrero antiguo pintado a mano en la fábrica",
+        "fieldtype": "asset",
+        "name": "",
+        "title": "",
+        "focus": ""
+      },
+      "image_side": "izquierda",
+      "title": "Una fábrica de 1846",
+      "title__i18n__en": "An 1846 mill",
+      "text": "Hércules ocupa una fábrica textil fundada en 1846, en la colonia que lleva su nombre.",
+      "text__i18n__en": "Hércules occupies a textile mill founded in 1846, in the neighborhood that bears its name.",
+      "link_label": "Conoce la historia",
+      "link_label__i18n__en": "Our story",
+      "link": {
+        "id": "",
+        "url": "/historia",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/historia"
+      },
+      "button_label": "Tour histórico",
+      "button_label__i18n__en": "Historic tour",
+      "button_link": {
+        "id": "",
+        "url": "/historia",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/historia"
+      }
+    },
+    {
+      "_uid": "mosaic-h7",
+      "component": "venue_mosaic",
+      "title": "Venues",
+      "title__i18n__en": "Venues",
+      "intro": "Más lugares de la familia Hércules.",
+      "intro__i18n__en": "More places from the Hércules family.",
+      "items": [
+        {
+          "_uid": "mosaic-h8",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-espuma.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Lagerbar",
+          "name__i18n__en": "Lagerbar",
+          "text": "Texto de ejemplo: una línea que presenta el lugar.",
+          "text__i18n__en": "Sample text: one line introducing the place.",
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues"
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/lagerbar-crema.svg",
+            "alt": "Lagerbar Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-h9",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/vista-aerea.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Buenavista",
+          "name__i18n__en": "Buenavista",
+          "text": "Texto de ejemplo: una línea que presenta el lugar.",
+          "text__i18n__en": "Sample text: one line introducing the place.",
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues"
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/buenavista-crema.svg",
+            "alt": "Buenavista",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "city": "QRO",
+          "city__i18n__en": "QRO",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-h10",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/comida.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Taberna Hércules",
+          "name__i18n__en": "Taberna Hércules",
+          "text": "Texto de ejemplo: una línea que presenta el lugar.",
+          "text__i18n__en": "Sample text: one line introducing the place.",
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues"
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/taberna-crema.svg",
+            "alt": "Taberna Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "city": "CDMX",
+          "city__i18n__en": "CDMX",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        },
+        {
+          "_uid": "mosaic-h11",
+          "component": "mosaic_tile",
+          "image": {
+            "id": null,
+            "filename": "/fotos/almacen.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "name": "Tienda de Cerveza Hércules",
+          "name__i18n__en": "Hércules Beer Shop",
+          "text": "Texto de ejemplo: una línea que presenta el lugar.",
+          "text__i18n__en": "Sample text: one line introducing the place.",
+          "link_label": "Conocer más",
+          "link_label__i18n__en": "Learn more",
+          "link": {
+            "id": "",
+            "url": "/venues",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/venues"
+          },
+          "logo": {
+            "id": null,
+            "filename": "/logos/tienda-cerveza-crema.svg",
+            "alt": "Tienda de Cerveza Hércules",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          },
+          "city": "CDMX",
+          "city__i18n__en": "CDMX",
+          "hours": "Mié a dom · 13:00 a 23:00",
+          "hours__i18n__en": "Wed to Sun · 1 to 11 pm"
+        }
+      ],
+      "display": "carrusel"
+    },
+    {
+      "_uid": "cartelera-home",
+      "component": "cartelera",
+      "title": "Cartelera",
+      "title__i18n__en": "What's on",
+      "intro": "Conciertos, mercados y cenas en el jardín y en la fábrica.",
+      "intro__i18n__en": "Concerts, markets and dinners in the garden and the mill.",
+      "button_label": "Ver toda la cartelera",
+      "button_label__i18n__en": "See the full calendar",
+      "button_link": {
+        "id": "",
+        "url": "/cartelera",
+        "linktype": "url",
+        "fieldtype": "multilink",
+        "cached_url": "/cartelera"
+      },
+      "items": [
+        {
+          "_uid": "ev-1",
+          "component": "evento",
+          "date": "2026-11-21 00:00",
+          "title": "Mercado de invierno",
+          "title__i18n__en": "Winter market",
+          "time": "12:00 a 20:00",
+          "time__i18n__en": "12:00 to 20:00",
+          "place": "Jardín Hércules",
+          "place__i18n__en": "Jardín Hércules",
+          "text": "Texto de ejemplo: de qué trata este evento.",
+          "text__i18n__en": "Sample text: what this event is about.",
+          "link_label": "Más info",
+          "link_label__i18n__en": "More info",
+          "link": {
+            "id": "",
+            "url": "/cartelera",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cartelera"
+          },
+          "image": {
+            "id": null,
+            "filename": "/fotos/comida.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          }
+        },
+        {
+          "_uid": "ev-2",
+          "component": "evento",
+          "date": "2026-12-05 00:00",
+          "title": "Concierto en la fábrica",
+          "title__i18n__en": "Concert at the mill",
+          "time": "21:00",
+          "time__i18n__en": "21:00",
+          "place": "Lagerbar",
+          "place__i18n__en": "Lagerbar",
+          "text": "Texto de ejemplo: de qué trata este evento.",
+          "text__i18n__en": "Sample text: what this event is about.",
+          "link_label": "Boletos",
+          "link_label__i18n__en": "Tickets",
+          "link": {
+            "id": "",
+            "url": "/cartelera",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cartelera"
+          },
+          "image": {
+            "id": null,
+            "filename": "/fotos/cerveza-espuma.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          }
+        },
+        {
+          "_uid": "ev-3",
+          "component": "evento",
+          "date": "2026-12-19 00:00",
+          "title": "Cena de fin de año",
+          "title__i18n__en": "Year-end dinner",
+          "time": "20:00",
+          "time__i18n__en": "20:00",
+          "place": "Taberna Hércules",
+          "place__i18n__en": "Taberna Hércules",
+          "text": "Texto de ejemplo: de qué trata este evento.",
+          "text__i18n__en": "Sample text: what this event is about.",
+          "link_label": "Reservar",
+          "link_label__i18n__en": "Book",
+          "link": {
+            "id": "",
+            "url": "/cartelera",
+            "linktype": "url",
+            "fieldtype": "multilink",
+            "cached_url": "/cartelera"
+          },
+          "image": {
+            "id": null,
+            "filename": "/fotos/jardin-noche.jpg",
+            "alt": "",
+            "fieldtype": "asset",
+            "name": "",
+            "title": "",
+            "focus": ""
+          }
+        }
+      ],
+      "fuente": "carpeta",
+      "limite": 3
+    },
+    {
+      "_uid": "newsletter-9",
+      "component": "newsletter",
+      "title": "Lanzamientos y eventos en tu correo",
+      "title__i18n__en": "New releases and events in your inbox",
+      "text": "Te avisamos cuando salga una cerveza nueva o haya evento en el jardín.",
+      "text__i18n__en": "We'll let you know when a new beer is out or there's an event in the garden.",
+      "button_label": "Suscribirme",
+      "button_label__i18n__en": "Subscribe",
+      "placeholder": "tu@correo.com",
+      "placeholder__i18n__en": "you@email.com",
+      "success_message": "Listo, te escribiremos cuando haya algo nuevo.",
+      "success_message__i18n__en": "Done. We'll write when there's something new.",
+      "background": "arena"
+    }
+  ]
+}

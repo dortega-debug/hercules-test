@@ -21,14 +21,22 @@ export default function TextoLargo({ children, renglones = 4, verMas, verMenos, 
   const parrafo = useRef(null);
   const [sobra, setSobra] = useState(false);
   const [abierto, setAbierto] = useState(false);
+  // Alto del texto completo y alto recortado, en píxeles. Hacen falta para
+  // que la apertura sea una transición y no un salto: el recorte por
+  // renglones (line-clamp) no se puede animar, así que se anima el alto.
+  const [altos, setAltos] = useState(null);
 
   const medir = useCallback(() => {
     const el = parrafo.current;
     if (!el) return;
-    // Con el texto ya abierto no hay nada que medir: el botón se queda.
+    const renglon = parseFloat(getComputedStyle(el).lineHeight) || 0;
+    const recortado = renglon * renglones;
+    const completo = el.scrollHeight;
+    setAltos({ recortado, completo });
+    // Con el texto ya abierto no hay nada que decidir: el botón se queda.
     if (abierto) return;
-    setSobra(el.scrollHeight > el.clientHeight + 1);
-  }, [abierto]);
+    setSobra(completo > recortado + 1);
+  }, [abierto, renglones]);
 
   useEffect(() => {
     medir();
@@ -43,10 +51,17 @@ export default function TextoLargo({ children, renglones = 4, verMas, verMenos, 
     <>
       <p
         ref={parrafo}
-        className={`whitespace-pre-line ${className}`}
+        className={`whitespace-pre-line ${className} ${
+          altos ? "overflow-hidden transition-[max-height] duration-500 ease-out motion-reduce:transition-none" : ""
+        }`}
         style={
-          abierto
-            ? undefined
+          // Antes de medir, el recorte lo hace line-clamp: así el texto sale
+          // ya acortado en el primer dibujo, sin un parpadeo en el que se
+          // vea entero. Una vez medido se cambia a un alto en píxeles, que
+          // sí se puede animar, y el degradado de abajo hace de puntos
+          // suspensivos.
+          altos
+            ? { maxHeight: abierto ? altos.completo : altos.recortado }
             : {
                 display: "-webkit-box",
                 WebkitBoxOrient: "vertical",
@@ -71,7 +86,7 @@ export default function TextoLargo({ children, renglones = 4, verMas, verMenos, 
             setAbierto((x) => !x);
           }}
           aria-expanded={abierto}
-          className="subraya etiqueta toque relative z-20 mt-2 self-start text-tenue"
+          className="subraya-texto etiqueta toque relative z-20 mt-2 self-start text-tenue"
         >
           {abierto ? verMenos : verMas}
         </button>

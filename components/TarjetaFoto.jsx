@@ -42,7 +42,7 @@ export default function TarjetaFoto({ blok }) {
               alt={blok.image.alt || ""}
               style={estiloFoto(blok.image)}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/tarjeta:scale-[1.04]"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/tarjeta:scale-[1.04] tactil:group-active/tarjeta:scale-[1.04]"
             />
           </div>
         </div>

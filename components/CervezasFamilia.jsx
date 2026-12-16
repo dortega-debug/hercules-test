@@ -104,7 +104,7 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
                     src={c.foto}
                     alt={c.nombre}
                     loading="lazy"
-                    className="h-full w-auto max-w-full object-contain transition-transform duration-300 ease-out raton:group-hover/chela:-translate-y-1.5"
+                    className="h-full w-auto max-w-full object-contain transition-transform duration-300 ease-out raton:group-hover/chela:-translate-y-1.5 tactil:group-active/chela:-translate-y-1.5"
                   />
                 ) : (
                   <span aria-hidden="true" className="punto-familia" />
@@ -210,7 +210,7 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
                     <FotosEnMarco
                       fotos={ventana.fotos}
                       t={t}
-                      proporcion={proporcionDe(abierto.ratio, "aspect-[4/3]")}
+                      proporcion={proporcionDe(ventana.ratio, "aspect-[4/3]")}
                       sizes="(min-width: 768px) 42vw, 84vw"
                     />
                   </div>

@@ -37,7 +37,7 @@ export default async function BeerList({ blok }) {
                         src={foto(c.image, 700)}
                         alt={c.image.alt || c.name}
                         loading="lazy"
-                        className="h-full w-auto max-w-full object-contain transition-transform duration-300 ease-out raton:group-hover/cerveza:-translate-y-2"
+                        className="h-full w-auto max-w-full object-contain transition-transform duration-300 ease-out raton:group-hover/cerveza:-translate-y-2 tactil:group-active/cerveza:-translate-y-2"
                       />
                     )}
                   </div>

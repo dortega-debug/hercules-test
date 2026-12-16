@@ -18,25 +18,44 @@ export default function Acciones({ blok, className = "", alineacion = "", varian
   const externo = (url) => (url?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
   const venue = variante === "venue";
 
+  const relleno = venue ? "boton boton-venue" : "boton";
+  const borde = venue ? "boton-secundario boton-venue-sec" : "boton-secundario";
+
+  // Los dos de siempre, y detrás los que marketing agregue en "Más
+  // botones". Se cortan en cuatro: la fila se parte en dos renglones y a
+  // partir de ahí deja de leerse como un grupo de acciones.
+  const extra = (blok.botones || [])
+    .filter((b) => b?.label)
+    .map((b) => ({
+      href: enlace(b.link, lang),
+      texto: b.label,
+      clase: b.estilo === "borde" ? borde : relleno,
+      llave: b._uid,
+    }))
+    .filter((b) => b.href);
+
   const botones = [
     principal && blok.button_label && {
       href: principal,
       texto: blok.button_label,
-      clase: venue ? "boton boton-venue" : "boton",
+      clase: relleno,
     },
     secundario && blok.link_label && {
       href: secundario,
       texto: blok.link_label,
-      clase: venue ? "boton-secundario boton-venue-sec" : "boton-secundario",
+      clase: borde,
     },
-  ].filter(Boolean);
+    ...extra,
+  ]
+    .filter(Boolean)
+    .slice(0, 4);
 
   if (!botones.length) return null;
 
   return (
     <div className={`flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center ${alineacion} ${className}`}>
       {botones.map((b) => (
-        <Link key={b.texto} href={b.href} {...externo(b.href)} className={b.clase}>
+        <Link key={b.llave || b.texto} href={b.href} {...externo(b.href)} className={b.clase}>
           {b.texto}
         </Link>
       ))}

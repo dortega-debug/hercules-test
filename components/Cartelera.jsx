@@ -5,7 +5,7 @@ import Carril from "./Carril";
 import Flyers from "./Flyers";
 
 import { alineacionDe } from "@/lib/formato";
-import { eventosDeCartelera } from "@/lib/eventos";
+import { eventosDeCarpeta, eventosDeCartelera } from "@/lib/eventos";
 import { enlaceDeLugar } from "@/lib/venues";
 const MESES = {
   es: ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
@@ -57,10 +57,13 @@ export default async function Cartelera({ blok }) {
   // los de la página Cartelera, ya ordenados y sin los que ya pasaron. Si
   // esa página no contesta o está vacía, se queda con los suyos, para que
   // la portada nunca se vea rota por depender de otra página.
+  const limite = Number(blok.limite) || 0;
   const traidos =
-    blok.fuente === "cartelera"
-      ? await eventosDeCartelera(blok._idioma, { limite: Number(blok.limite) || 0 })
-      : null;
+    blok.fuente === "carpeta"
+      ? await eventosDeCarpeta(blok._idioma, { limite })
+      : blok.fuente === "cartelera"
+        ? await eventosDeCartelera(blok._idioma, { limite })
+        : null;
 
   const crudos = traidos?.length ? traidos : propios;
 
@@ -109,6 +112,18 @@ export default async function Cartelera({ blok }) {
   // siguiente sección: así el divisor entre fichas llega de borde a borde
   // en vez de morirse en el aire.
   const hayAcciones = Boolean((blok.button_label && blok.button_link) || (blok.link_label && blok.link));
+
+  // Cuántas caben por renglón, según cuántas haya. Con cuatro o más se
+  // usan cuartos y lo que sobra se recorre; con menos, se reparten el
+  // ancho completo para que la fila cierre sin huecos.
+  const reparto =
+    eventos.length >= 4
+      ? "md:[&>*]:w-1/3 lg:[&>*]:w-1/4"
+      : eventos.length === 3
+        ? "md:[&>*]:w-1/3"
+        : eventos.length === 2
+          ? "[&>*]:w-1/2"
+          : "[&>*]:w-full";
 
   // Flyers: el cartel manda y el detalle se abre encima.
   //
@@ -175,10 +190,10 @@ export default async function Cartelera({ blok }) {
           // Dos eventos a la vista en todos los tamaños, también en celular:
           // mismo diseño que en laptop, solo que más chico.
           //
-          // La última ficha lleva línea a su derecha. Con tres eventos en
-          // una retícula de cuatro, la banda se quedaba abierta del lado
-          // derecho y el último evento parecía flotar.
-          anchos="[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-1/3 lg:[&>*]:w-1/4 [&>*+*]:border-l [&>*:last-child]:border-r"
+          // Las fichas se reparten el renglón entre las que haya. Con tres
+          // en una retícula de cuatro quedaba una celda vacía a la derecha,
+          // con su borde, como si faltara algo por cargar.
+          anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start ${reparto} [&>*+*]:border-l [&>*:last-child]:border-r`}
         >
           {fichas}
         </Carril>
