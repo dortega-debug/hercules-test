@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
+
+import { proporcionDe } from "@/lib/formato";
 import Carril from "./Carril";
 import Ventana from "./Ventana";
 
@@ -14,7 +16,10 @@ import Ventana from "./Ventana";
 // Se hace así porque el cartel es lo que vende el evento, y una ficha con
 // seis renglones de texto debajo lo entierra. Con la información repartida,
 // en la fila caben más eventos y cada uno se ve más grande.
-export default function Flyers({ eventos, t, cabecera, etiqueta }) {
+export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
+  // La proporción va por sección y no por cartel: si cada uno tuviera la
+  // suya, la fila se desalinearía y se perdería la retícula.
+  const proporcion = proporcionDe(ratio, "aspect-[3/4]");
   const [abierto, setAbierto] = useState(null);
   const cerrar = useCallback(() => setAbierto(null), []);
 
@@ -23,7 +28,11 @@ export default function Flyers({ eventos, t, cabecera, etiqueta }) {
   const datos = (ev) =>
     [
       ev.time && { etiqueta: t.hora, valor: ev.time },
-      ev.place && { etiqueta: t.lugar, valor: ev.place },
+      // El lugar lleva enlace a su venue cuando el nombre corresponde a
+      // uno. Quien lo resuelve es Cartelera, del lado del servidor, y lo
+      // deja aquí en "placeHref"; si el lugar no es un venue —"Centro
+      // Histórico", "por confirmar"— no viene y se pinta como texto.
+      ev.place && { etiqueta: t.lugar, valor: ev.place, href: ev.placeHref },
     ].filter(Boolean);
 
   return (
@@ -54,7 +63,7 @@ export default function Flyers({ eventos, t, cabecera, etiqueta }) {
             className="group/flyer flex h-full w-full flex-col text-left"
           >
             {ev.foto ? (
-              <div className="pieza aspect-[3/4] w-full overflow-hidden bg-arena">
+              <div className={`pieza w-full overflow-hidden bg-arena ${proporcion}`}>
                 <img
                   src={ev.foto.src}
                   srcSet={ev.foto.srcSet}
@@ -68,7 +77,7 @@ export default function Flyers({ eventos, t, cabecera, etiqueta }) {
             ) : (
               // Sin cartel cargado, el hueco se queda con la fecha en grande:
               // así la fila no se descuadra mientras llega el diseño
-              <div className="pieza flex aspect-[3/4] w-full items-center justify-center bg-arena">
+              <div className={`pieza flex w-full items-center justify-center bg-arena ${proporcion}`}>
                 <p className="titulo-1 text-tenue">{ev.dia || "·"}</p>
               </div>
             )}
@@ -122,7 +131,15 @@ export default function Flyers({ eventos, t, cabecera, etiqueta }) {
                       className="grid gap-1 border-t border-linea py-3.5 first:border-t-0 first:pt-0 @[20rem]:grid-cols-[8rem_1fr] @[20rem]:gap-4"
                     >
                       <dt className="etiqueta text-tenue">{d.etiqueta}</dt>
-                      <dd>{d.valor}</dd>
+                      <dd>
+                        {d.href ? (
+                          <Link href={d.href} className="subraya">
+                            {d.valor}
+                          </Link>
+                        ) : (
+                          d.valor
+                        )}
+                      </dd>
                     </div>
                   ))}
                   {abierto.text && (

@@ -604,7 +604,9 @@
             "focus": ""
           }
         }
-      ]
+      ],
+      "fuente": "cartelera",
+      "limite": 3
     },
     {
       "_uid": "newsletter-9",

@@ -20,11 +20,12 @@
     "robustez": "node scripts/robustez.mjs",
     "aplicar": "node --env-file=.env.local scripts/aplicar.mjs",
     "responsive": "node scripts/responsive.mjs",
-    "instagram": "node --env-file=.env.local scripts/instagram.mjs"
+    "instagram": "node --env-file=.env.local scripts/instagram.mjs",
+    "porque": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/porque.mjs",
+    "entorno": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/entorno.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",
-    "@vercel/blob": "^2.9.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -35,8 +36,5 @@
   },
   "engines": {
     "node": ">=20.9.0"
-  },
-  "overrides": {
-    "zod": "^4.6.6"
   }
 }

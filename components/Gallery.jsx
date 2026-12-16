@@ -1,3 +1,4 @@
+import { proporcionDe } from "@/lib/formato";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { foto, srcSet, encuadre } from "@/lib/utilidades";
 
@@ -21,7 +22,7 @@ export default function Gallery({ blok }) {
                 alt={img.alt || ""}
                 style={{ objectPosition: encuadre(img) }}
                 loading="lazy"
-                className="pieza aspect-[4/3] w-full object-cover"
+                className={`pieza ${proporcionDe(blok.ratio, "aspect-[4/3]")} w-full object-cover`}
               />
             </div>
           ))}

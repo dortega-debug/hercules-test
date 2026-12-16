@@ -61,9 +61,17 @@ export default function TextoLargo({ children, renglones = 4, verMas, verMenos, 
       {sobra && (
         <button
           type="button"
-          onClick={() => setAbierto((x) => !x)}
+          onClick={(e) => {
+            // Este botón a veces vive dentro del enlace de una tarjeta. Sin
+            // esto, picarlo abría la página de la tarjeta en vez de desplegar
+            // el texto. preventDefault corta la navegación del enlace de
+            // arriba y stopPropagation evita que nadie más lo escuche.
+            e.preventDefault();
+            e.stopPropagation();
+            setAbierto((x) => !x);
+          }}
           aria-expanded={abierto}
-          className="subraya etiqueta toque mt-2 self-start text-tenue"
+          className="subraya etiqueta toque relative z-20 mt-2 self-start text-tenue"
         >
           {abierto ? verMenos : verMas}
         </button>

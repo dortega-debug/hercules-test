@@ -1,3 +1,4 @@
+import { proporcionDe } from "@/lib/formato";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { foto, srcSet, srcSetMovil, estiloFoto } from "@/lib/utilidades";
 import Acciones from "./Acciones";
@@ -20,7 +21,7 @@ export default function MosaicTile({ blok }) {
     <article {...storyblokEditable(blok)} className="celda-tarjeta h-full">
       {/* "foto-lugar" deja que la sección decida la proporción: en la
           cuadrícula de dos columnas las fotos van más anchas. */}
-      <div className="foto-lugar pieza group/mosaico relative aspect-[4/5] bg-carbon text-crema">
+      <div className={`foto-lugar pieza group/mosaico relative ${proporcionDe(blok.ratio, "aspect-[4/5]")} bg-carbon text-crema`}>
         {blok.image?.filename && (
           <picture className="contents">
             {blok.image_mobile?.filename && (

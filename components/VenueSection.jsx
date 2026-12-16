@@ -40,7 +40,7 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   const lang = blok._idioma || "es";
   const t = textos[lang] || textos.es;
   const conLogo = Boolean(blok.logo?.filename);
-  const color = variablesDeColor(blok.color);
+  const color = variablesDeColor(blok.color, blok.logo_color);
 
   // Las fotos del venue.
   //

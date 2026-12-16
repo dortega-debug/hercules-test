@@ -2,7 +2,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { encuadre, foto, srcSet } from "@/lib/utilidades";
 import Carril from "./Carril";
 
-import { alineacionDe } from "@/lib/formato";
+import { alineacionDe, proporcionDe } from "@/lib/formato";
 const textos = {
   es: { agenda: "Agenda", sinPrograma: "Sin programa fijo", anterior: "Anterior", siguiente: "Siguiente" },
   en: { agenda: "Weekly schedule", sinPrograma: "Nothing scheduled", anterior: "Previous", siguiente: "Next" },
@@ -75,7 +75,9 @@ export default function AgendaSemanal({ blok }) {
                   alto, la fila sigue pareja aunque solo algunos días tengan
                   una. */}
               {ev.image?.filename && (
-                <div className="pieza mb-3 aspect-[4/3] w-full overflow-hidden bg-arena">
+                <div
+                  className={`pieza mb-3 w-full overflow-hidden bg-arena ${proporcionDe(blok.ratio, "aspect-[3/4]")}`}
+                >
                   <img
                     src={foto(ev.image, 600)}
                     srcSet={srcSet(ev.image, [300, 500, 800])}

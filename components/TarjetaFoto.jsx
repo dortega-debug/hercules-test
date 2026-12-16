@@ -100,16 +100,30 @@ export default function TarjetaFoto({ blok }) {
     );
   }
 
+  // La tarjeta entera se puede picar, pero el enlace NO envuelve al
+  // contenido: va encima, como una capa que la cubre toda.
+  //
+  // Antes sí lo envolvía, y eso rompía el botón "Ver más": un <button>
+  // dentro de un <a> es HTML inválido, así que al cargar la página el
+  // navegador reacomoda el DOM, React ya no reconoce lo que pintó y el
+  // botón se queda sin su manejador. Picarlo navegaba en vez de desplegar.
+  //
+  // Con el enlace encima, lo que tenga que responder al dedo —el "Ver
+  // más"— se sube por arriba de esa capa y funciona normal.
   return (
-    // El artículo se estira en el carrete y el enlace se estira dentro de
-    // él, así que lo que se puede picar es toda la tarjeta, no solo su texto
-    <article {...storyblokEditable(blok)} className="flex">
+    <article
+      {...storyblokEditable(blok)}
+      className={`group/tarjeta relative flex ${marco} raton:hover:border-carbon/30`}
+    >
+      {cuerpo}
       <Link
         href={href}
         {...(fuera ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className={`group/tarjeta w-full ${marco} raton:hover:border-carbon/30`}
+        className="absolute inset-0 z-10"
       >
-        {cuerpo}
+        {/* Para quien navega con lector de pantalla: el enlace necesita un
+            nombre, y el título de la tarjeta es el que corresponde. */}
+        <span className="sr-only">{blok.title || blok.link_label || ""}</span>
       </Link>
     </article>
   );

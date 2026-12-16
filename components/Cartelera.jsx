@@ -5,6 +5,8 @@ import Carril from "./Carril";
 import Flyers from "./Flyers";
 
 import { alineacionDe } from "@/lib/formato";
+import { eventosDeCartelera } from "@/lib/eventos";
+import { enlaceDeLugar } from "@/lib/venues";
 const MESES = {
   es: ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
   en: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
@@ -44,12 +46,33 @@ const textos = {
 // Cartelera de eventos. Dos formas, se elige en Storyblok:
 // - cuadrícula (por defecto): dos columnas de fichas, para la agenda.
 // - carrusel: se desliza, para los flyers de eventos especiales.
-export default function Cartelera({ blok }) {
+export default async function Cartelera({ blok }) {
   // El menú puede llevar directo a esta sección: /pagina#ancla.
   // Si está vacía, no se pone id y no pasa nada.
   const ancla = blok.anchor?.trim() || undefined;
   const t = textos[blok._idioma] || textos.es;
-  const eventos = blok.items?.filter(Boolean) || [];
+  const propios = blok.items?.filter(Boolean) || [];
+
+  // Con "fuente" en Cartelera, este bloque no usa sus propios eventos: lee
+  // los de la página Cartelera, ya ordenados y sin los que ya pasaron. Si
+  // esa página no contesta o está vacía, se queda con los suyos, para que
+  // la portada nunca se vea rota por depender de otra página.
+  const traidos =
+    blok.fuente === "cartelera"
+      ? await eventosDeCartelera(blok._idioma, { limite: Number(blok.limite) || 0 })
+      : null;
+
+  const crudos = traidos?.length ? traidos : propios;
+
+  // El lugar de cada evento se resuelve aquí, del lado del servidor,
+  // porque la ventana emergente es de cliente y no puede ir a Storyblok a
+  // preguntar. El que no corresponda a un venue se queda sin enlace.
+  const eventos = await Promise.all(
+    crudos.map(async (ev) => ({
+      ...ev,
+      placeHref: await enlaceDeLugar(ev.place, blok._idioma),
+    })),
+  );
 
   const fichas = eventos.map((item) => <StoryblokServerComponent blok={item} key={item._uid} />);
 
@@ -104,6 +127,9 @@ export default function Cartelera({ blok }) {
         diaSemana: ev.day?.trim() || null,
         title: ev.title,
         place: ev.place,
+        // El enlace al venue, resuelto arriba. Sin esta línea se perdía al
+        // armar el objeto que recibe la ventana.
+        placeHref: ev.placeHref,
         time: ev.time,
         text: ev.text,
         href,
@@ -122,7 +148,13 @@ export default function Cartelera({ blok }) {
 
     return (
       <section {...storyblokEditable(blok)} id={ancla} className={`seccion ${hayAcciones ? "" : "pb-0!"}`}>
-        <Flyers eventos={paraFlyers} t={t} cabecera={cabecera} etiqueta={blok.title || t.eventos} />
+        <Flyers
+          eventos={paraFlyers}
+          t={t}
+          cabecera={cabecera}
+          etiqueta={blok.title || t.eventos}
+          ratio={blok.ratio}
+        />
         {hayAcciones && (
           <div className="contenedor">
             <Acciones blok={blok} className="mt-8" />

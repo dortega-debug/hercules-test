@@ -1,5 +1,8 @@
 "use client";
+
 import { useCallback, useState } from "react";
+
+import { proporcionDe } from "@/lib/formato";
 import Carril from "./Carril";
 import Ventana from "./Ventana";
 import FotosEnMarco from "./FotosEnMarco";
@@ -207,7 +210,7 @@ export default function CervezasFamilia({ cervezas, textos, almacen, cabecera, b
                     <FotosEnMarco
                       fotos={ventana.fotos}
                       t={t}
-                      proporcion="aspect-[4/3]"
+                      proporcion={proporcionDe(abierto.ratio, "aspect-[4/3]")}
                       sizes="(min-width: 768px) 42vw, 84vw"
                     />
                   </div>

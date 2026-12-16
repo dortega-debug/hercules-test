@@ -27,6 +27,11 @@ export default function HeroFotos({
   // en el mismo instante y se leen como una sola pieza en vez de como dos
   // lugares distintos. Después del primer cambio el ritmo es el de siempre.
   desfase = 0,
+  // El bloque de texto de la portada. Va aquí dentro, y no en Hero, porque
+  // el pie cambia con la foto y para eso tiene que saber cuál se está
+  // viendo. El h1 sigue saliendo en el HTML inicial —los componentes de
+  // cliente también se pintan en el servidor— así que Google lo lee igual.
+  texto = null,
 }) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
@@ -98,6 +103,10 @@ export default function HeroFotos({
     };
   }, [varias, fotos.length]);
 
+  // El pie de cada foto sale de su campo "title" en Storyblok. La que no
+  // tenga uno cae en el subtítulo del bloque, que es como se veía antes.
+  const leyenda = (texto && (fotos[actual]?.leyenda || texto.porDefecto)) || "";
+
   return (
     <>
       <span ref={ancla} hidden />
@@ -119,6 +128,21 @@ export default function HeroFotos({
           />
         </picture>
       ))}
+
+      {texto && (
+        // pointer-events-none para que el dedo siga pasando a la foto de
+        // abajo: si no, el texto se come el deslizamiento.
+        <div className="contenedor pointer-events-none relative z-10 flex h-full flex-col justify-end pb-16 md:pb-20">
+          <h1 className="titulo-1 max-w-[16ch]">{texto.titulo}</h1>
+          {leyenda && (
+            // La "key" hace que React cambie el párrafo al cambiar de foto,
+            // y con eso la animación de entrada se vuelve a disparar.
+            <p key={leyenda} className="entra-suave mt-3 max-w-[46ch] text-lg font-light">
+              {leyenda}
+            </p>
+          )}
+        </div>
+      )}
 
       {varias && (
         <div className={`absolute inset-x-0 z-10 ${marco ? "bottom-3 md:bottom-4" : "bottom-5 md:bottom-8"}`}>

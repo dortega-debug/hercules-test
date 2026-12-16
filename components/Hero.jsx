@@ -28,6 +28,10 @@ export default function Hero({ blok }) {
       srcSet: srcSet(f),
       srcSetMovil: movil ? srcSetMovil(movil) : null,
       alt: f.alt || "",
+      // El pie que se enseña mientras esta foto está a la vista. Marketing
+      // lo escribe en el campo "title" de la foto, dentro del selector de
+      // Storyblok, sin tener que tocar la estructura del bloque.
+      leyenda: f.title || "",
       estilo: estiloFoto(f, movil),
     };
   });
@@ -37,14 +41,14 @@ export default function Hero({ blok }) {
     // 4.5rem de laptop en adelante, que es cuando la barra crece para que
     // quepa el logo más grande.
     <section {...storyblokEditable(blok)} className="relative h-[calc(100svh-4rem)] min-h-[520px] touch-pan-y overflow-hidden bg-carbon text-crema md:h-[calc(100svh-4.5rem)]">
-      <HeroFotos fotos={fotos} t={textos[blok._idioma] || textos.es} />
+      <HeroFotos
+        fotos={fotos}
+        t={textos[blok._idioma] || textos.es}
+        texto={{ titulo: blok.title, porDefecto: blok.subtitle }}
+      />
       {/* Sombra solo detrás del título, lo justo para que se lea. La foto
           queda limpia en sus dos tercios de arriba. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-carbon/70 via-carbon/25 to-transparent" />
-      <div className="contenedor relative flex h-full flex-col justify-end pb-16 md:pb-20">
-        <h1 className="titulo-1 max-w-[16ch]">{blok.title}</h1>
-        {blok.subtitle && <p className="mt-3 max-w-[46ch] text-lg font-light">{blok.subtitle}</p>}
-      </div>
     </section>
   );
 }

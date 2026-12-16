@@ -1,3 +1,4 @@
+import { proporcionDe } from "@/lib/formato";
 import { storyblokEditable } from "@storyblok/react/rsc";
 import { encuadre, foto, srcSet, srcSetMovil, estiloFoto } from "@/lib/utilidades";
 import Acciones from "./Acciones";
@@ -48,7 +49,7 @@ export default function Feature({ blok }) {
                 alt={blok.image.alt || ""}
                 style={estiloFoto(blok.image, blok.image_mobile)}
                 loading="lazy"
-                className="[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza aspect-[4/3] w-full object-cover"
+                className={`[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza ${proporcionDe(blok.ratio, "aspect-[4/3]")} w-full object-cover`}
               />
             </picture>
           )}

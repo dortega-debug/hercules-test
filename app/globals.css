@@ -297,6 +297,20 @@ main > .seccion:first-child {
   to { opacity: 1; transform: none; }
 }
 
+/* El pie de la portada, cuando cambia junto con la foto. Entra más lento
+   que la ventana (1.2 s) para acompañar al fundido de la foto, que dura lo
+   mismo, en vez de adelantarse y leerse como dos cosas distintas.
+   Quien pide menos movimiento ve el texto puesto, sin transición. */
+@media (prefers-reduced-motion: no-preference) {
+  .entra-suave {
+    animation: entra-suave 1.2s ease-out;
+  }
+}
+@keyframes entra-suave {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* ---------- Tipografía: escala fija ---------- */
 
 @utility titulo-1 {
