@@ -25,14 +25,24 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
   // medir siempre un cuarto. Con tres y columnas de un cuarto quedaba una
   // celda vacía a la derecha, con su borde y todo, como si faltara algo
   // por cargar. Con tres, cada uno mide un tercio y la fila cierra sola.
-  const reparto =
-    eventos.length >= 4
-      ? "md:[&>*]:w-1/3 lg:[&>*]:w-1/4"
-      : eventos.length === 3
-        ? "md:[&>*]:w-1/3"
-        : eventos.length === 2
-          ? "[&>*]:w-1/2"
-          : "[&>*]:w-full";
+  // Cuántos caben por renglón. Con cuatro o más se usan cuartos y lo que
+  // sobra se recorre.
+  //
+  // Con menos NO se reparten el ancho completo: dos carteles a media
+  // página son dos fotos de novecientos píxeles, enormes y fuera de
+  // escala con el resto del sitio. Se quedan del tamaño de siempre y a su
+  // derecha queda aire, sin la línea que cierra, que era lo que hacía
+  // parecer que faltaba algo por cargar.
+  // Los carteles miden siempre lo mismo: un cuarto del ancho en laptop,
+  // que es la proporción del diseño. Antes se repartían el renglón entre
+  // los que hubiera, y con dos eventos salían dos fotos de novecientos
+  // píxeles, enormes y fuera de escala con el resto del sitio.
+  //
+  // Si no llenan la fila queda aire a la derecha, y está bien: lo que se
+  // veía roto no era el hueco, era la línea que lo cerraba como si fuera
+  // una celda vacía esperando contenido. Esa solo se pinta con la fila
+  // completa.
+  const reparto = "md:[&>*]:w-1/3 lg:[&>*]:w-1/4";
   const [abierto, setAbierto] = useState(null);
   const cerrar = useCallback(() => setAbierto(null), []);
 

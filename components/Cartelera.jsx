@@ -116,14 +116,24 @@ export default async function Cartelera({ blok }) {
   // Cuántas caben por renglón, según cuántas haya. Con cuatro o más se
   // usan cuartos y lo que sobra se recorre; con menos, se reparten el
   // ancho completo para que la fila cierre sin huecos.
-  const reparto =
-    eventos.length >= 4
-      ? "md:[&>*]:w-1/3 lg:[&>*]:w-1/4"
-      : eventos.length === 3
-        ? "md:[&>*]:w-1/3"
-        : eventos.length === 2
-          ? "[&>*]:w-1/2"
-          : "[&>*]:w-full";
+  // Cuántos caben por renglón. Con cuatro o más se usan cuartos y lo que
+  // sobra se recorre.
+  //
+  // Con menos NO se reparten el ancho completo: dos carteles a media
+  // página son dos fotos de novecientos píxeles, enormes y fuera de
+  // escala con el resto del sitio. Se quedan del tamaño de siempre y a su
+  // derecha queda aire, sin la línea que cierra, que era lo que hacía
+  // parecer que faltaba algo por cargar.
+  // Los carteles miden siempre lo mismo: un cuarto del ancho en laptop,
+  // que es la proporción del diseño. Antes se repartían el renglón entre
+  // los que hubiera, y con dos eventos salían dos fotos de novecientos
+  // píxeles, enormes y fuera de escala con el resto del sitio.
+  //
+  // Si no llenan la fila queda aire a la derecha, y está bien: lo que se
+  // veía roto no era el hueco, era la línea que lo cerraba como si fuera
+  // una celda vacía esperando contenido. Esa solo se pinta con la fila
+  // completa.
+  const reparto = "md:[&>*]:w-1/3 lg:[&>*]:w-1/4";
 
   // Flyers: el cartel manda y el detalle se abre encima.
   //
@@ -131,11 +141,15 @@ export default async function Cartelera({ blok }) {
   // pinta: así las fotos salen ya con sus medidas y el navegador no tiene
   // que resolver nada antes de enseñar la primera.
   if (blok.display === "flyers") {
-    const paraFlyers = eventos.map((ev) => {
+    const paraFlyers = eventos.map((ev, i) => {
       const trozos = typeof ev.date === "string" ? ev.date.slice(0, 10).split("-") : null;
       const href = enlace(ev.link, blok._idioma);
       return {
-        key: ev._uid,
+        // La posición va pegada al identificador como red: si dos fichas
+        // llegaran con el mismo —pasó al traerlas de la carpeta—, React
+        // pinta una dos veces y se come la otra. Con la posición dentro,
+        // cada clave es distinta pase lo que pase.
+        key: `${ev._uid || "ev"}-${i}`,
         dia: trozos?.[2],
         mes: trozos ? MESES[blok._idioma]?.[Number(trozos[1]) - 1] : null,
         cuando: trozos ? `${trozos[2]} ${MESES[blok._idioma]?.[Number(trozos[1]) - 1] || ""}`.trim() : null,
@@ -193,7 +207,9 @@ export default async function Cartelera({ blok }) {
           // Las fichas se reparten el renglón entre las que haya. Con tres
           // en una retícula de cuatro quedaba una celda vacía a la derecha,
           // con su borde, como si faltara algo por cargar.
-          anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start ${reparto} [&>*+*]:border-l [&>*:last-child]:border-r`}
+          anchos={`[&>*]:w-1/2 [&>*]:shrink-0 [&>*]:snap-start ${reparto} [&>*+*]:border-l ${
+            eventos.length >= 4 ? "[&>*:last-child]:border-r" : ""
+          }`}
         >
           {fichas}
         </Carril>
