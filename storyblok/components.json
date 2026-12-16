@@ -364,6 +364,17 @@
           }
         ],
         "description": "Cómo se recorta la foto de este bloque."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -432,6 +443,17 @@
         "type": "multilink",
         "pos": 6,
         "display_name": "Enlace del botón secundario"
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -739,6 +761,17 @@
           }
         ],
         "default_value": "arena"
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -813,6 +846,17 @@
           }
         ],
         "default_value": "arena"
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -1145,6 +1189,17 @@
           "images"
         ],
         "pos": 20
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -1237,6 +1292,17 @@
           "images"
         ],
         "pos": 20
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -1412,6 +1478,17 @@
           }
         ],
         "description": "Cómo se recorta la foto de esta pieza del mosaico."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -1511,11 +1588,15 @@
             "value": ""
           },
           {
+            "name": "Traerlos de la carpeta Eventos (recomendado)",
+            "value": "carpeta"
+          },
+          {
             "name": "Traerlos de la página Cartelera",
             "value": "cartelera"
           }
         ],
-        "description": "Eligiendo la segunda, los eventos se escriben una sola vez en la página Cartelera y esta sección los muestra sola, ordenados por fecha y sin los que ya pasaron. Así la portada nunca se queda vieja."
+        "description": "Con la carpeta Eventos, cada evento se captura una sola vez como ficha propia y sale solo aquí y en la portada, ordenado por fecha y sin los que ya pasaron. Mientras la carpeta esté vacía, se siguen usando los de la página Cartelera, así que se puede migrar sin prisa."
       },
       "limite": {
         "type": "number",
@@ -1551,13 +1632,24 @@
           }
         ],
         "description": "Cómo se recortan los carteles de esta sección. Va por sección y no por evento a propósito: si cada cartel tuviera la suya, la fila se desalinearía."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
   {
     "name": "evento",
     "display_name": "Evento",
-    "is_root": false,
+    "is_root": true,
     "is_nestable": true,
     "schema": {
       "date": {
@@ -1852,6 +1944,17 @@
           }
         ],
         "description": "En automático, el logo se pinta blanco o negro según lo que se lea mejor sobre el color del venue. Elige a mano si el logo ya viene del color correcto o si es a todo color y no se debe aplanar."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -2089,6 +2192,17 @@
           }
         ],
         "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -2379,6 +2493,17 @@
           }
         ],
         "description": "Las bajadas son texto simple, sin barra de herramientas, para que no se cuele formato pegado de Word. La alineación se elige aquí."
+      },
+      "botones": {
+        "type": "bloks",
+        "pos": 40,
+        "display_name": "Más botones",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boton"
+        ],
+        "maximum": 2,
+        "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
       }
     }
   },
@@ -2603,6 +2728,43 @@
           }
         ],
         "description": "Cómo se recortan las fotos de las actividades. En blanco, vertical."
+      }
+    }
+  },
+  {
+    "name": "boton",
+    "display_name": "Botón",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "label": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Texto del botón",
+        "translatable": true,
+        "required": true
+      },
+      "link": {
+        "type": "multilink",
+        "pos": 1,
+        "display_name": "A dónde lleva"
+      },
+      "estilo": {
+        "type": "option",
+        "pos": 2,
+        "display_name": "Estilo",
+        "default_value": "",
+        "options": [
+          {
+            "name": "Relleno (principal)",
+            "value": ""
+          },
+          {
+            "name": "Solo borde (secundario)",
+            "value": "borde"
+          }
+        ],
+        "description": "Lo normal es un relleno y el resto con borde. Cuatro rellenos seguidos compiten entre sí y ninguno destaca."
       }
     }
   }

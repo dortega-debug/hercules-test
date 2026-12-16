@@ -40,6 +40,8 @@
 // Uso:  npm run aplicar            (solo muestra lo que haría)
 //       npm run aplicar -- --si    (lo guarda)
 
+import fs from "node:fs";
+
 const TOKEN = process.env.STORYBLOK_PERSONAL_TOKEN;
 const ESPACIO = process.env.STORYBLOK_SPACE_ID;
 const REGION = (process.env.STORYBLOK_REGION || "eu").toLowerCase();
@@ -672,6 +674,207 @@ async function fotosPrestadas() {
   return { reparte: repartidorDeFotos([]), de: null };
 }
 
+// ──────────────── Páginas de preguntas, términos y privacidad ────────────────
+//
+// Marketing pidió poder escribir esto desde Storyblok. Hoy no pueden: en
+// Configuración solo hay un campo de enlace para cada una, así que lo único
+// que se puede hacer es apuntar a algo de fuera. Lo que falta no es un
+// campo: son las páginas, que nunca se crearon en su espacio.
+//
+// Existen armadas en el repositorio, con su portada y su cuerpo de texto.
+// Esto las crea tal cual y luego deja los enlaces de Configuración
+// apuntando a ellas, para que el pie de página las encuentre solo.
+//
+// Como todo en este script: si ya existen, no las toca.
+
+const PAGINAS_SUELTAS = [
+  { slug: "preguntas-frecuentes", nombre: "Preguntas frecuentes", campo: "faq_link" },
+  { slug: "terminos-y-condiciones", nombre: "Términos y condiciones", campo: "terms_link" },
+  { slug: "politica-de-privacidad", nombre: "Aviso de privacidad", campo: "privacy_link" },
+  { slug: "facturacion", nombre: "Facturación", campo: "billing_link" },
+];
+
+// Cada bloque necesita un identificador propio en el espacio de destino.
+// Copiar los del repositorio provocaría choques el día que dos páginas
+// compartan uno.
+function conUidsNuevos(nodo) {
+  if (Array.isArray(nodo)) return nodo.map(conUidsNuevos);
+  if (!nodo || typeof nodo !== "object") return nodo;
+  const salida = {};
+  for (const [clave, valor] of Object.entries(nodo)) {
+    salida[clave] = clave === "_uid" ? uid() : conUidsNuevos(valor);
+  }
+  return salida;
+}
+
+// Las fotos del repositorio son rutas locales ("/fotos/algo.jpg") que en
+// Storyblok no existen. Se cambian por alguna que YA esté en su espacio, o
+// se dejan vacías. Nunca se sube nada: ésa es la regla de siempre.
+function sinFotosLocales(nodo, reparte) {
+  if (Array.isArray(nodo)) return nodo.map((n) => sinFotosLocales(n, reparte));
+  if (!nodo || typeof nodo !== "object") return nodo;
+
+  const local =
+    typeof nodo.filename === "string" && nodo.filename.startsWith("/");
+  if (local) return reparte.hay ? reparte.una() : { ...nodo, filename: "" };
+
+  const salida = {};
+  for (const [clave, valor] of Object.entries(nodo)) {
+    salida[clave] = sinFotosLocales(valor, reparte);
+  }
+  return salida;
+}
+
+async function crearPaginasSueltas() {
+  const faltan = [];
+  for (const pagina of PAGINAS_SUELTAS) {
+    if (!(await traer(pagina.slug, true))) faltan.push(pagina);
+  }
+
+  if (!faltan.length) {
+    console.log("\nPreguntas, términos y privacidad: ya existen, se saltan.");
+    return;
+  }
+
+  console.log("\nPáginas que faltan en Storyblok y se van a crear:");
+  const { reparte } = await fotosPrestadas();
+
+  const creadas = [];
+  for (const pagina of faltan) {
+    const archivo = `storyblok/paginas/${pagina.slug}.json`;
+    if (!fs.existsSync(archivo)) {
+      console.log(`   ✗ ${pagina.nombre}: falta ${archivo}, se salta`);
+      continue;
+    }
+
+    const contenido = sinFotosLocales(
+      conUidsNuevos(JSON.parse(fs.readFileSync(archivo, "utf8"))),
+      reparte,
+    );
+
+    apunta(`${pagina.nombre} (${pagina.slug})`);
+
+    if (!guardar) {
+      creadas.push(pagina);
+      continue;
+    }
+
+    const { story } = await api("POST", "/stories/", {
+      story: { name: pagina.nombre, slug: pagina.slug, content: contenido, parent_id: 0 },
+      publish: 0,
+    });
+    console.log(`      creada COMO BORRADOR (id ${story.id})`);
+    creadas.push(pagina);
+  }
+
+  if (!creadas.length) return;
+
+  // Y que Configuración las enlace, para que salgan en el pie de página.
+  // Solo se rellenan los enlaces que estén vacíos: si marketing ya apuntó
+  // uno a otro lado, mandan ellos.
+  const config = await traer("configuracion", true);
+  if (config?.content) {
+    const antes = JSON.stringify(config.content);
+    for (const pagina of creadas) {
+      const actual = config.content[pagina.campo];
+      const vacio = !actual || !(actual.cached_url || actual.url);
+      if (!vacio) {
+        console.log(`      ${pagina.nombre}: su enlace ya apuntaba a algo, se respeta`);
+        continue;
+      }
+      config.content[pagina.campo] = {
+        id: "",
+        url: `/${pagina.slug}`,
+        linktype: "url",
+        fieldtype: "multilink",
+        cached_url: `/${pagina.slug}`,
+      };
+      apunta(`enlace de Configuración -> /${pagina.slug}`);
+    }
+    if (guardar && JSON.stringify(config.content) !== antes) {
+      await escribir(config);
+    }
+  }
+
+  if (!guardar) {
+    console.log("   --- no se guardó nada (corre con --si para aplicarlo) ---");
+    return;
+  }
+  console.log("   ⚠ Quedan EN BORRADOR: hay que abrirlas en Storyblok y");
+  console.log("     darles Publish para que se vean en el sitio.");
+}
+
+// ───────────────────────── La carpeta de Eventos ─────────────────────────
+//
+// Cada evento pasa a ser una ficha suya dentro de una carpeta, igual que
+// las cervezas. Marketing lo captura una vez y sale solo en la portada y
+// en la Cartelera, ordenado por fecha y sin los que ya pasaron.
+//
+// Esto crea la carpeta y deja las dos secciones apuntando a ella. Los
+// eventos que ya estén capturados dentro de las páginas se siguen
+// mostrando mientras la carpeta esté vacía, así que no hay prisa por
+// migrarlos y nada se queda en blanco en el camino.
+
+async function carpetaDeEventos() {
+  console.log("\nEventos");
+
+  // 1. La carpeta
+  let existe = false;
+  try {
+    const { stories = [] } = await api("GET", "/stories/?per_page=100");
+    existe = stories.some((x) => x.is_folder && x.slug === "eventos");
+  } catch {
+    console.log("   no se pudo revisar si la carpeta existe, se salta");
+    return;
+  }
+
+  if (existe) {
+    console.log("   la carpeta ya existe");
+  } else {
+    apunta('carpeta "Eventos" nueva, con Evento como tipo por omisión');
+    if (guardar) {
+      await api("POST", "/stories/", {
+        story: {
+          name: "Eventos",
+          slug: "eventos",
+          is_folder: true,
+          parent_id: 0,
+          // Así, al crear una ficha dentro, Storyblok ya propone el tipo
+          // correcto y nadie tiene que acordarse de elegirlo.
+          default_root: "evento",
+        },
+      });
+      console.log("      creada");
+    }
+  }
+
+  // 2. Que la portada y la Cartelera la lean
+  for (const slug of ["home", "cartelera"]) {
+    const pagina = await traer(slug, true);
+    if (!pagina?.content?.body) continue;
+
+    let tocado = false;
+    for (const bloque of pagina.content.body) {
+      if (bloque?.component !== "cartelera") continue;
+      if (bloque.fuente === "carpeta") continue;
+      bloque.fuente = "carpeta";
+      // En la portada se enseñan los próximos tres; en la Cartelera, todos.
+      if (slug === "home" && !bloque.limite) bloque.limite = 3;
+      tocado = true;
+      apunta(`${slug}: "${bloque.title || "Cartelera"}" lee de la carpeta Eventos`);
+    }
+
+    if (tocado && guardar) await escribir(pagina);
+  }
+
+  if (!guardar) {
+    console.log("   --- no se guardó nada (corre con --si para aplicarlo) ---");
+    return;
+  }
+  console.log("   Los eventos que ya estén dentro de las páginas se siguen");
+  console.log("   viendo hasta que la carpeta tenga su primera ficha.");
+}
+
 async function crearCartelera() {
   if (await traer("cartelera", true)) return false;
 
@@ -1023,6 +1226,8 @@ console.log(guardar ? "Aplicando cambios en Storyblok…" : "Vista previa: no se
 await cerveceria();
 // Si la acaba de crear, ya nació con la forma final: no hay nada que convertir.
 if (!(await crearCartelera())) await cartelera();
+await crearPaginasSueltas();
+await carpetaDeEventos();
 await venues();
 await configuracion();
 console.log(
