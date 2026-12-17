@@ -132,8 +132,8 @@ function EntradaEscritorio({ item, ruta }) {
         }`}
       >
         <ul className="min-w-56 border border-linea bg-crema py-2 shadow-[0_12px_32px_rgb(26_26_24/0.12)]">
-          {item.hijos.map((h) => (
-            <li key={`${h.nombre}-${h.ruta}`} className="[&+li>p]:mt-2 [&+li>p]:border-t [&+li>p]:border-linea">
+          {item.hijos.map((h, i) => (
+            <li key={`${h.nombre}-${h.ruta}-${i}`} className="[&+li>p]:mt-2 [&+li>p]:border-t [&+li>p]:border-linea">
               {/* Una subsección sin enlace no es un enlace roto: es un
                   encabezado que agrupa a las de abajo, como "Querétaro" y
                   "CDMX" en Venues. Se dibuja como etiqueta, no se puede
@@ -221,8 +221,8 @@ function EntradaCelular({ item, ruta, cerrar }) {
           {/* Misma tipografía que el desplegable de laptop: mayúsculas
               chicas con interletrado, no texto corrido. */}
           <ul className={`pb-4 ${margen}`}>
-            {item.hijos.map((h) => (
-              <li key={`${h.nombre}-${h.ruta}`} className="[&+li>p]:mt-3 [&+li>p]:border-t [&+li>p]:border-linea">
+            {item.hijos.map((h, i) => (
+              <li key={`${h.nombre}-${h.ruta}-${i}`} className="[&+li>p]:mt-3 [&+li>p]:border-t [&+li>p]:border-linea">
                 {/* Los enlaces con ancla (/venues#lagerbar) no cambian de
                     página, así que el panel se cierra a mano al tocarlos.
                     Una subsección sin enlace es un encabezado que agrupa a
@@ -288,8 +288,8 @@ export default function Nav({ lang, menu, t }) {
                 agregan más, hay que acortar nombres o moverlas al submenú.
                 No se puede recortar aquí: eso taparía los desplegables. */}
             <ul className="etiqueta flex gap-5 whitespace-nowrap [hyphens:none] 2xl:gap-7">
-              {entradas.map((m) => (
-                <EntradaEscritorio key={`${m.nombre}-${m.ruta}`} item={m} ruta={ruta} />
+              {entradas.map((m, i) => (
+                <EntradaEscritorio key={`${m.nombre}-${m.ruta}-${i}`} item={m} ruta={ruta} />
               ))}
             </ul>
           </nav>
@@ -344,9 +344,9 @@ export default function Nav({ lang, menu, t }) {
               líneas que las separan llegan de riel a riel. */}
           <nav aria-label="Principal" className="max-h-[calc(100svh-5rem)] overflow-y-auto">
             <ul>
-              {entradas.map((m) => (
+              {entradas.map((m, i) => (
                 <EntradaCelular
-                  key={`${m.nombre}-${m.ruta}`}
+                  key={`${m.nombre}-${m.ruta}-${i}`}
                   item={m}
                   ruta={ruta}
                   cerrar={() => setAbierto(false)}

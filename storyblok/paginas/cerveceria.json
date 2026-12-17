@@ -975,7 +975,8 @@
           "cards": [],
           "beers": []
         }
-      ]
+      ],
+      "display": "tarjetas"
     },
     {
       "_uid": "feature-tours",

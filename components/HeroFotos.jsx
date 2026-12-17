@@ -103,8 +103,9 @@ export default function HeroFotos({
     };
   }, [varias, fotos.length]);
 
-  // El pie de cada foto sale de su campo "title" en Storyblok. La que no
-  // tenga uno cae en el subtítulo del bloque, que es como se veía antes.
+  // El titular y el pie de la foto que se está viendo. La que no traiga
+  // los suyos cae en los generales del bloque, que es como se veía antes.
+  const titulo = (texto && (fotos[actual]?.titulo || texto.titulo)) || "";
   const leyenda = (texto && (fotos[actual]?.leyenda || texto.porDefecto)) || "";
 
   return (
@@ -133,7 +134,13 @@ export default function HeroFotos({
         // pointer-events-none para que el dedo siga pasando a la foto de
         // abajo: si no, el texto se come el deslizamiento.
         <div className="contenedor pointer-events-none relative z-10 flex h-full flex-col justify-end pb-16 md:pb-20">
-          <h1 className="titulo-1 max-w-[16ch]">{texto.titulo}</h1>
+          {/* La "key" hace que React cambie el elemento al cambiar de
+              foto, y con eso la animación de entrada se vuelve a lanzar.
+              El titular de la primera foto sale ya en el HTML inicial, así
+              que los buscadores lo leen igual. */}
+          <h1 key={titulo} className="titulo-1 entra-suave max-w-[16ch]">
+            {titulo}
+          </h1>
           {leyenda && (
             // La "key" hace que React cambie el párrafo al cambiar de foto,
             // y con eso la animación de entrada se vuelve a disparar.

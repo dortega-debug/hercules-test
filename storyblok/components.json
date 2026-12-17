@@ -245,6 +245,16 @@
         "filetypes": [
           "images"
         ]
+      },
+      "slides": {
+        "type": "bloks",
+        "pos": 3,
+        "display_name": "Fotos con su texto",
+        "restrict_components": true,
+        "component_whitelist": [
+          "hero_slide"
+        ],
+        "description": "Cada foto con su propio título y descripción: al cambiar la foto, cambian con ella. Si se usa esto, se ignoran las fotos sueltas de abajo."
       }
     }
   },
@@ -349,6 +359,10 @@
           {
             "name": "Vertical (3:4)",
             "value": "vertical"
+          },
+          {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
           },
           {
             "name": "Horizontal (3:2)",
@@ -486,6 +500,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -618,6 +636,10 @@
           {
             "name": "Vertical (3:4)",
             "value": "vertical"
+          },
+          {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
           },
           {
             "name": "Horizontal (3:2)",
@@ -980,6 +1002,10 @@
           {
             "name": "Vertical (3:4)",
             "value": "vertical"
+          },
+          {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
           },
           {
             "name": "Horizontal (3:2)",
@@ -1465,6 +1491,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -1617,6 +1647,10 @@
           {
             "name": "Vertical (3:4)",
             "value": "vertical"
+          },
+          {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
           },
           {
             "name": "Horizontal (3:2)",
@@ -1885,6 +1919,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -2098,6 +2136,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -2203,6 +2245,23 @@
         ],
         "maximum": 2,
         "description": "Botones adicionales, además de los dos de arriba. Hasta cuatro en total; con más, la fila se parte y deja de leerse como un grupo."
+      },
+      "display": {
+        "type": "option",
+        "pos": 50,
+        "display_name": "Cómo se presentan",
+        "default_value": "",
+        "options": [
+          {
+            "name": "Cada una en su propia sección",
+            "value": ""
+          },
+          {
+            "name": "Como tarjetas dentro de esta sección",
+            "value": "tarjetas"
+          }
+        ],
+        "description": "Secciones para grupos grandes como las familias de cerveza. Tarjetas para grupos chicos —dos o tres bebidas—, donde darle sección propia a cada una alarga la página sin necesidad."
       }
     }
   },
@@ -2322,6 +2381,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -2406,6 +2469,10 @@
           {
             "name": "Vertical (3:4)",
             "value": "vertical"
+          },
+          {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
           },
           {
             "name": "Horizontal (3:2)",
@@ -2715,6 +2782,10 @@
             "value": "vertical"
           },
           {
+            "name": "Vertical alta (4:5)",
+            "value": "alta"
+          },
+          {
             "name": "Horizontal (3:2)",
             "value": "horizontal"
           },
@@ -2765,6 +2836,127 @@
           }
         ],
         "description": "Lo normal es un relleno y el resto con borde. Cuatro rellenos seguidos compiten entre sí y ninguno destaca."
+      }
+    }
+  },
+  {
+    "name": "hero_slide",
+    "display_name": "Foto de portada",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "pos": 0,
+        "display_name": "Foto",
+        "filetypes": [
+          "images"
+        ],
+        "required": true
+      },
+      "image_mobile": {
+        "type": "asset",
+        "pos": 1,
+        "display_name": "Foto para celular (opcional)",
+        "filetypes": [
+          "images"
+        ],
+        "description": "Si se deja vacía, se usa la de arriba recortada."
+      },
+      "title": {
+        "type": "text",
+        "pos": 2,
+        "display_name": "Título",
+        "translatable": true,
+        "description": "El titular grande mientras esta foto está a la vista. En blanco, se usa el título general de la portada."
+      },
+      "text": {
+        "type": "textarea",
+        "pos": 3,
+        "display_name": "Descripción",
+        "translatable": true,
+        "description": "La línea debajo del título. En blanco, se usa la descripción general."
+      }
+    }
+  },
+  {
+    "name": "acordeon_item",
+    "display_name": "Apartado",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "pregunta": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Título o pregunta",
+        "translatable": true,
+        "required": true
+      },
+      "respuesta": {
+        "type": "richtext",
+        "pos": 1,
+        "display_name": "Contenido",
+        "translatable": true
+      },
+      "abierto": {
+        "type": "boolean",
+        "pos": 2,
+        "display_name": "Empieza abierto",
+        "description": "Útil para el primero, para que se entienda de un vistazo que los demás se despliegan."
+      }
+    }
+  },
+  {
+    "name": "acordeon",
+    "display_name": "Secciones plegables",
+    "is_nestable": true,
+    "is_root": false,
+    "schema": {
+      "anchor": {
+        "type": "text",
+        "pos": 0,
+        "display_name": "Ancla (para enlazar desde el menú)"
+      },
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "display_name": "Título",
+        "translatable": true
+      },
+      "intro": {
+        "type": "textarea",
+        "pos": 2,
+        "display_name": "Entradilla",
+        "translatable": true
+      },
+      "align": {
+        "type": "option",
+        "pos": 3,
+        "display_name": "Alineación del texto",
+        "default_value": "",
+        "options": [
+          {
+            "name": "La de siempre",
+            "value": ""
+          },
+          {
+            "name": "Justificado",
+            "value": "justificado"
+          },
+          {
+            "name": "A la izquierda",
+            "value": "izquierda"
+          }
+        ]
+      },
+      "items": {
+        "type": "bloks",
+        "pos": 4,
+        "display_name": "Apartados",
+        "restrict_components": true,
+        "component_whitelist": [
+          "acordeon_item"
+        ]
       }
     }
   }

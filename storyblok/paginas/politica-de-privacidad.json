@@ -1,346 +1,829 @@
 {
-  "_uid": "page-privacidad",
+  "_uid": "4dba760f-7fa4-4db0-960d-bf5b2695121d",
   "component": "page",
-  "seo_title": "Política de privacidad | Compañía Cervecera Hércules",
-  "seo_title__i18n__en": "Privacy policy | Compañía Cervecera Hércules",
-  "seo_description": "Aviso de privacidad de Compañía Cervecera Hércules.",
-  "seo_description__i18n__en": "Privacy notice for Compañía Cervecera Hércules.",
+  "seo_title": "Aviso de privacidad | Compañía Cervecera Hércules",
+  "seo_description": "En Compañía Cervecera Hércules nos importa la privacidad de quienes visitan nuestro sitio y utilizan nuestros servicios. Por eso, queremos explicarte qué i",
   "body": [
     {
-      "_uid": "hero-privacidad",
+      "_uid": "3b83d38b-0282-4c5a-bf47-629af34832f8",
       "component": "hero",
       "size": "media",
-      "title": "Política de privacidad",
-      "title__i18n__en": "Privacy policy",
-      "subtitle": "Última actualización: por confirmar.",
-      "subtitle__i18n__en": "Last updated: to be confirmed."
+      "title": "Aviso de privacidad",
+      "title__i18n__en": "Privacy notice",
+      "subtitle": "Última actualización: 20/12/2026"
     },
     {
-      "_uid": "texto-privacidad",
-      "component": "text_block",
-      "style": "centrado",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
+      "_uid": "57d8570f-3fe4-4d51-b2a6-3a644907c689",
+      "component": "acordeon",
+      "anchor": "privacidad",
+      "intro": "En Compañía Cervecera Hércules nos importa la privacidad de quienes visitan nuestro sitio y utilizan nuestros servicios. Por eso, queremos explicarte qué información personal recopilamos, cómo la utilizamos y qué opciones tienes para mantener el control sobre ella. Este Aviso de Privacidad aplica a los datos personales que obtenemos a través de nuestro sitio web, tienda en línea, formularios de contacto, suscripción al newsletter y demás medios digitales relacionados con nuestros productos y servicios.",
+      "items": [
+        {
+          "_uid": "cc96205e-721a-43d1-8146-b2c1e2559b04",
+          "component": "acordeon_item",
+          "pregunta": "1. Responsable del tratamiento de datos personales",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. Aquí va el aviso de privacidad conforme a la ley mexicana."
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "AMATEURS SA de CV, responsable de la operación de la Compañía Cervecera Hércules, con domicilio en Av. Hércules Ote. 1, Hércules, 76069, Santiago de Querétaro, Qro. es responsable del tratamiento y protección de los datos personales que recaba."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Para cualquier duda o solicitud relacionada con este Aviso de Privacidad, puedes comunicarte con nosotros a través del siguiente número:"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "+52 442 736 5219"
+                  }
+                ]
               }
             ]
           },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
+          "abierto": true
+        },
+        {
+          "_uid": "16196cae-bd7f-44ae-8f5c-eab74b7112eb",
+          "component": "acordeon_item",
+          "pregunta": "2. Datos personales que podemos recopilar",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Quién es el responsable de tus datos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Dependiendo del servicio que utilices o de la interacción que tengas con nuestro sitio, podemos recopilar las siguientes categorías de datos personales:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Datos de identificación:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Qué datos recabamos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Nombre y apellidos."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Fecha de nacimiento, cuando sea necesaria para verificar la mayoría de edad."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Identificación oficial, únicamente cuando resulte necesario para verificar la edad o cumplir con alguna obligación aplicable."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Datos de contacto:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Para qué los usamos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Correo electrónico."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Número de teléfono."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Domicilio de entrega o facturación."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Datos relacionados con compras y servicios:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Con quién los compartimos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Productos adquiridos."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Historial de pedidos."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Información de facturación."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Datos necesarios para procesar pagos y entregas."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Información relacionada con reservaciones, hospedaje o solicitudes de servicios."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Datos de navegación y dispositivos:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Cookies y medición del sitio"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Dirección IP."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Tipo de navegador y dispositivo."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Páginas visitadas y actividad dentro del sitio."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Preferencias de navegación."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Información recopilada mediante cookies y tecnologías similares."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los datos financieros o patrimoniales que pudieran ser necesarios para procesar una compra serán tratados conforme a las disposiciones legales aplicables y a las medidas de seguridad correspondientes."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Derechos ARCO: cómo ejercerlos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Cambios a este aviso"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Compañía Cervecera Hércules no solicita datos personales sensibles como parte de las operaciones ordinarias de este sitio web."
+                  }
+                ]
               }
             ]
           }
-        ]
-      },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
+        },
+        {
+          "_uid": "a2c156d8-15b5-4d48-b490-0e51e3628840",
+          "component": "acordeon_item",
+          "pregunta": "3. Finalidades del tratamiento de datos personales",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. The privacy notice under Mexican law goes here."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los datos personales que recopilamos podrán utilizarse para las siguientes finalidades:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Who is responsible for your data"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Atender solicitudes de información y mensajes enviados a través de nuestros formularios de contacto."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Procesar compras realizadas en nuestra tienda en línea."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Gestionar pagos, facturación, envíos y entregas."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Dar seguimiento a pedidos y solicitudes de atención al cliente."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Gestionar reservaciones y solicitudes relacionadas con nuestros servicios de hospedaje, espacios y eventos, cuando corresponda."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Verificar la mayoría de edad cuando sea necesario para la adquisición o entrega de bebidas alcohólicas."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Cumplir con obligaciones legales y fiscales."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Atender aclaraciones, quejas y solicitudes relacionadas con nuestros productos y servicios."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Con tu consentimiento, podremos utilizar tus datos de contacto para:"
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "What data we collect"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "What we use it for"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Who we share it with"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Cookies and site analytics"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Your data rights and how to exercise them"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Changes to this notice"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Enviarte nuestro newsletter con información sobre nuevos lanzamientos, cervezas, eventos y noticias de Hércules."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Compartir promociones, novedades y comunicaciones comerciales."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Conocer tus preferencias y mejorar la información y experiencia que ofrecemos en nuestros canales digitales."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
-        ]
-      }
+        },
+        {
+          "_uid": "e0719780-ae42-42a8-8dd3-905c8997e78f",
+          "component": "acordeon_item",
+          "pregunta": "4. Cookies y tecnologías de seguimiento",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Nuestro sitio web puede utilizar cookies y tecnologías similares para mejorar la experiencia de navegación, recordar preferencias, obtener estadísticas de uso y comprender cómo interactúan los visitantes con nuestros contenidos."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Estas tecnologías pueden recopilar información como dirección IP, tipo de dispositivo, navegador, páginas consultadas y tiempo de navegación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Algunas cookies pueden ser necesarias para el funcionamiento del sitio, mientras que otras pueden utilizarse con fines estadísticos o de análisis."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Puedes configurar tu navegador para bloquear o eliminar cookies. Sin embargo, algunas funciones del sitio podrían no operar correctamente si deshabilitas determinadas tecnologías."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "e630e66d-2758-4467-89e5-f06cdbad42d5",
+          "component": "acordeon_item",
+          "pregunta": "5. Transferencia de datos personales",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Compañía Cervecera Hércules podrá compartir datos personales con terceros cuando sea necesario para cumplir con las finalidades descritas en este aviso o cuando exista una obligación legal."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Esto puede incluir:"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Instituciones y plataformas de pago para procesar transacciones."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Empresas de mensajería y paquetería para realizar entregas."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Proveedores de servicios tecnológicos y alojamiento de información."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Plataformas de gestión de reservaciones y hospedaje, cuando corresponda."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Proveedores de herramientas de comunicación y envío de newsletters."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Autoridades competentes, cuando exista una obligación legal."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cuando corresponda, estas transferencias se realizarán conforme a la legislación aplicable y a las condiciones informadas a las personas titulares."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los proveedores que traten datos personales por cuenta de Hércules deberán utilizarlos únicamente para prestar los servicios contratados y conforme a las instrucciones y obligaciones de confidencialidad correspondientes."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "6d6117a7-8c9d-4f88-b434-a1882958ca10",
+          "component": "acordeon_item",
+          "pregunta": "6. Medidas de seguridad",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Compañía Cervecera Hércules adopta medidas administrativas, técnicas y físicas para proteger los datos personales contra daño, pérdida, alteración, destrucción o acceso y uso no autorizado."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "También procuramos que los proveedores que participan en el tratamiento de información cumplan con las medidas de seguridad y confidencialidad correspondientes."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "cd238bca-3bbf-4f00-83cf-4e0fb6de93c5",
+          "component": "acordeon_item",
+          "pregunta": "7. Conservación de los datos personales",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los datos personales serán conservados durante el tiempo necesario para cumplir con las finalidades para las que fueron recopilados y atender las obligaciones legales, fiscales, contractuales o administrativas correspondientes."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Una vez que los datos dejen de ser necesarios, se procederá a su eliminación o bloqueo, según corresponda conforme a la legislación aplicable."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "23685d98-e719-4f07-815d-fd80967a52f2",
+          "component": "acordeon_item",
+          "pregunta": "8. Cambios al Aviso de Privacidad",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Compañía Cervecera Hércules podrá actualizar este Aviso de Privacidad cuando existan cambios en sus operaciones, servicios, procesos de tratamiento de datos o disposiciones legales."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las modificaciones estarán disponibles en esta misma sección del sitio web, indicando la fecha de su última actualización."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "b2100608-047b-4eba-b142-a8907bd8df1e",
+          "component": "acordeon_item",
+          "pregunta": "9. Contacto",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Si tienes alguna duda sobre este Aviso de Privacidad o sobre el tratamiento de tus datos personales, puedes comunicarte con nosotros:"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "+52 442 736 5219"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

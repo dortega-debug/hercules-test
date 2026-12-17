@@ -57,6 +57,24 @@ export default function AgendaSemanal({ blok }) {
     else sueltos.push(ev);
   }
 
+  // Solo salen los días con algo cargado. Si borran el jueves, el jueves
+  // desaparece: antes quedaba su recuadro con un "sin programa fijo", que
+  // ocupa el mismo espacio que un día con actividad y hace ver la semana
+  // más vacía de lo que está.
+  const conPrograma = DIAS.filter((d) => porDia[d.clave].length > 0);
+
+  // Las columnas se ajustan a los días que quedaron, con un mínimo de
+  // cuatro: con uno o dos días a ancho completo, cada bloque sería una
+  // foto enorme, fuera de escala con el resto del sitio.
+  const cuantos = conPrograma.length + (sueltos.length > 0 ? 1 : 0);
+  const columnas = Math.min(7, Math.max(4, cuantos));
+  const ANCHOS = {
+    4: "sm:[&>*]:w-1/3 md:[&>*]:w-1/4 lg:[&>*]:w-1/4",
+    5: "sm:[&>*]:w-1/3 md:[&>*]:w-1/4 lg:[&>*]:w-1/5",
+    6: "sm:[&>*]:w-1/3 md:[&>*]:w-1/4 lg:[&>*]:w-1/5 xl:[&>*]:w-1/6",
+    7: "sm:[&>*]:w-1/3 md:[&>*]:w-1/4 lg:[&>*]:w-1/5 xl:[&>*]:w-1/7",
+  };
+
   // Sin nada cargado la sección se queda con su título y una línea que dice
   // qué pasa, en vez de desaparecer y dejar un hueco en la página.
   const vacia = eventos.length === 0;
@@ -131,9 +149,11 @@ export default function AgendaSemanal({ blok }) {
         // Dos días y medio en el teléfono, siete de golpe en pantalla ancha.
         // La última lleva línea a la derecha para que la fila cierre, que
         // aquí siempre hay siete y el renglón se llena.
-        anchos="[&>*]:w-[40%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-1/3 md:[&>*]:w-1/4 lg:[&>*]:w-1/5 xl:[&>*]:w-1/7 [&>*+*]:border-l [&>*:last-child]:border-r"
+        anchos={`[&>*]:w-[40%] [&>*]:shrink-0 [&>*]:snap-start ${ANCHOS[columnas]} [&>*+*]:border-l ${
+          cuantos >= columnas ? "[&>*:last-child]:border-r" : ""
+        }`}
       >
-        {DIAS.map((d) => bloque(lang === "en" ? d.en : d.es, porDia[d.clave], d.clave))}
+        {conPrograma.map((d) => bloque(lang === "en" ? d.en : d.es, porDia[d.clave], d.clave))}
         {/* Lo que no cayó en ningún día —"Entre semana", "Fin de semana"—
             no se tira: va al final con el texto que escribieron */}
         {sueltos.length > 0 && bloque(sueltos[0].day || t.agenda, sueltos, "sueltos")}

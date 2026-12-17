@@ -18,27 +18,50 @@ export default function Hero({ blok }) {
 
   // Carrusel (images) o una sola foto (image). Las versiones para celular
   // (images_mobile / image_mobile) son opcionales y van en el mismo orden.
+  // Dos formas de llenar la portada, y la primera manda:
+  //
+  //   1. "Fotos con su texto" (slides): cada foto trae su título y su
+  //      descripción, y al cambiar la foto cambian con ella.
+  //   2. Las fotos sueltas de siempre (images / image), que comparten el
+  //      título y el subtítulo del bloque.
+  //
+  // La segunda se queda para no romper lo que ya está armado: el día que
+  // marketing llene la primera, el sitio la usa sin tocar nada más.
+  const diapositivas = (blok.slides || []).filter((d) => d?.image?.filename);
+
   const conCarrusel = blok.images?.filter((f) => f?.filename).length > 0;
   const lista = conCarrusel ? blok.images.filter((f) => f?.filename) : [blok.image].filter((f) => f?.filename);
   const moviles = conCarrusel ? (blok.images_mobile || []).filter((f) => f?.filename) : [blok.image_mobile];
-  const fotos = lista.map((f, k) => {
+
+  const desdeDiapositivas = diapositivas.map((d) => {
+    const movil = d.image_mobile?.filename ? d.image_mobile : null;
+    return {
+      src: foto(d.image, 2200),
+      srcSet: srcSet(d.image),
+      srcSetMovil: movil ? srcSetMovil(movil) : null,
+      alt: d.image.alt || "",
+      titulo: d.title || "",
+      leyenda: d.text || "",
+      estilo: estiloFoto(d.image, movil),
+    };
+  });
+
+  const desdeFotosSueltas = lista.map((f, k) => {
     const movil = moviles[k]?.filename ? moviles[k] : null;
     return {
       src: foto(f, 2200),
       srcSet: srcSet(f),
       srcSetMovil: movil ? srcSetMovil(movil) : null,
       alt: f.alt || "",
-      // El pie que se enseña mientras esta foto está a la vista.
-      //
-      // Se acepta cualquiera de los dos campos que Storyblok ofrece por
-      // foto, porque no están en el mismo sitio y marketing encuentra uno
-      // u otro: "Title" vive en el panel de la foto, y la "descripción"
-      // está a la mano, debajo de cada miniatura. Manda el título si hay
-      // los dos.
+      titulo: "",
+      // Sin bloque propio, el pie sale de los campos que Storyblok ofrece
+      // en la foto: "Title" en su panel, o la descripción de la miniatura.
       leyenda: f.title || f.alt || "",
       estilo: estiloFoto(f, movil),
     };
   });
+
+  const fotos = desdeDiapositivas.length ? desdeDiapositivas : desdeFotosSueltas;
 
   return (
     // Ocupa la pantalla menos la altura del menú fijo: 4rem en celular y

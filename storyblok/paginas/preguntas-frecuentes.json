@@ -1,400 +1,170 @@
 {
-  "_uid": "page-faq",
+  "_uid": "8ccdeb3c-b71e-4a34-aea4-6e01194e5836",
   "component": "page",
   "seo_title": "Preguntas frecuentes | Compañía Cervecera Hércules",
-  "seo_title__i18n__en": "FAQ | Compañía Cervecera Hércules",
-  "seo_description": "Lo que más nos preguntan sobre el jardín, el hotel, los tours y los eventos.",
-  "seo_description__i18n__en": "The questions we get most about the garden, the hotel, tours and events.",
+  "seo_description": "Dudas sobre la cervecería, las cervezas, los espacios, la tienda en línea y el hotel.",
   "body": [
     {
-      "_uid": "hero-faq",
+      "_uid": "842d5ea1-7bb3-46d9-b3d5-b51e263403f0",
       "component": "hero",
       "size": "media",
       "title": "Preguntas frecuentes",
-      "title__i18n__en": "FAQ",
-      "subtitle": "Lo que más nos preguntan antes de venir.",
-      "subtitle__i18n__en": "What people ask us most before visiting.",
-      "image": {
-        "id": null,
-        "filename": "/fotos/fabrica.jpg",
-        "alt": "Interior de la fábrica Hércules",
-        "fieldtype": "asset",
-        "name": "",
-        "title": "",
-        "focus": ""
-      },
-      "images": []
+      "title__i18n__en": "Frequently asked questions"
     },
     {
-      "_uid": "texto-faq",
-      "component": "text_block",
-      "style": "centrado",
-      "title": "Antes de venir",
-      "title__i18n__en": "Before you come",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Necesito reservación?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo: marketing escribe aquí si hace falta reservar en el jardín, la taberna y el hotel."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Hay estacionamiento?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Puedo llevar a mi perro?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Entran menores de edad?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Se puede llevar comida de fuera?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Hacen visitas a la cervecería?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo, con el enlace a la página de Tours."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Puedo rentar un espacio para mi evento?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo, con el enlace a la página de Venues."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "¿Venden cerveza para llevar?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Respuesta de ejemplo."
-              }
-            ]
-          }
-        ]
-      },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Do I need a reservation?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer: marketing writes here whether the garden, the tavern and the hotel need booking."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Is there parking?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Can I bring my dog?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Are minors allowed?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Can I bring outside food?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Do you run brewery tours?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer, linking to the Tours page."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Can I rent a space for my event?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer, linking to the Venues page."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Do you sell beer to go?"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Sample answer."
-              }
-            ]
-          }
-        ]
-      }
+      "_uid": "600e3cc1-fcd4-4ef8-9f87-064ad821a9dd",
+      "component": "acordeon",
+      "anchor": "sobre-hercules",
+      "title": "Sobre Hércules",
+      "items": [
+        {
+          "_uid": "c3967ec7-3d8c-47e4-bd9e-78a4654966cc",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Dónde está la Compañía Cervecera Hércules?"
+        },
+        {
+          "_uid": "ee3aa6b2-edf6-4bf9-8169-5074ec742d38",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Cuál es la historia de la cervecería?"
+        },
+        {
+          "_uid": "01785910-bcc1-42df-8eb7-e2aebf35571b",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Puedo visitar la fábrica?"
+        },
+        {
+          "_uid": "423813ea-3970-4e00-a24c-04b60a971b07",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Ofrecen recorridos o tours?"
+        }
+      ]
     },
     {
-      "_uid": "cta-faq",
-      "component": "cta",
-      "background": "carbon",
-      "title": "¿No encontraste tu respuesta?",
-      "title__i18n__en": "Didn't find your answer?",
-      "text": "Escríbenos y te contestamos.",
-      "text__i18n__en": "Write to us and we'll get back to you.",
-      "button_label": "Contacto",
-      "button_label__i18n__en": "Contact",
-      "link": {
-        "id": "",
-        "url": "/contacto",
-        "linktype": "url",
-        "fieldtype": "multilink",
-        "cached_url": "/contacto"
-      }
+      "_uid": "46df54ca-5c01-4c43-9a7b-a3c0f82add0a",
+      "component": "acordeon",
+      "anchor": "sobre-nuestras-cervezas",
+      "title": "Sobre nuestras cervezas",
+      "items": [
+        {
+          "_uid": "ac96e23d-c09f-47d7-8abf-1049e2acebaf",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Dónde puedo comprar cerveza Hércules?"
+        },
+        {
+          "_uid": "db7d43d0-99d1-40b2-90f6-f90240f519f4",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Hacen envíos a domicilio?"
+        },
+        {
+          "_uid": "d63721c7-c573-4392-a3dd-9510a63c7cdf",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Qué estilos de cerveza producen?"
+        },
+        {
+          "_uid": "e0c9f2a4-5a3f-4629-991b-ff4602a0c5a8",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Dónde puedo encontrar sus cervezas?"
+        },
+        {
+          "_uid": "67615d04-91d7-4f6c-8f94-a7c69bc112a9",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Tienen cervezas de temporada o ediciones especiales?"
+        }
+      ]
+    },
+    {
+      "_uid": "4b42855c-4168-42c4-b49e-52d64ac45adc",
+      "component": "acordeon",
+      "anchor": "sobre-nuestros-espacios",
+      "title": "Sobre nuestros espacios",
+      "items": [
+        {
+          "_uid": "71ab8d33-e9dc-4a61-b8c0-7431906b27e0",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Dónde está el Jardín de Cerveza Hércules?"
+        },
+        {
+          "_uid": "7e80ca35-f358-431c-82a1-46fd597d598a",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Necesito reservación para visitar sus espacios?"
+        },
+        {
+          "_uid": "c2564992-0244-4c88-95c1-4dd74de5db45",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Puedo organizar un evento en sus instalaciones?"
+        },
+        {
+          "_uid": "699a9384-37fb-41a1-8d60-9f550681c7bc",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Dónde puedo consultar la cartelera de eventos?"
+        },
+        {
+          "_uid": "5ce67b93-0e0b-4393-b9d6-d6ad336868bf",
+          "component": "acordeon_item",
+          "pregunta": "⁠⁠¿Son pet friendly?"
+        }
+      ]
+    },
+    {
+      "_uid": "12737340-3622-481e-8e44-030de40730ce",
+      "component": "acordeon",
+      "anchor": "sobre-la-tienda-en-linea",
+      "title": "Sobre la tienda en línea",
+      "items": [
+        {
+          "_uid": "1e567298-1361-4da9-b98f-ef1b29cac794",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿A qué lugares hacen envíos?"
+        },
+        {
+          "_uid": "9c08b91a-9592-4f7c-ac3d-d6852f14a533",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Cuánto cuesta el envío?"
+        },
+        {
+          "_uid": "5b3a375e-668d-48b9-ac38-30dd156e72bb",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Cuánto tarda en llegar mi pedido?"
+        },
+        {
+          "_uid": "cede3ce9-5cb3-40d5-a346-cce56a943f32",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Qué métodos de pago aceptan?"
+        },
+        {
+          "_uid": "c70e7f9f-f4f3-4dfd-9a6b-6494dc4f9321",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Puedo cancelar o devolver mi pedido?"
+        }
+      ]
+    },
+    {
+      "_uid": "399b0255-5a24-4e92-bbb5-60ed5463d735",
+      "component": "acordeon",
+      "anchor": "sobre-el-hotel",
+      "title": "Sobre el hotel",
+      "items": [
+        {
+          "_uid": "8b336e27-b7f5-41a7-be0b-5b8d6084dfe7",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Cómo puedo reservar una habitación?"
+        },
+        {
+          "_uid": "5f869059-1380-40e2-94b0-ed85b0b6c6b6",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Cuáles son los horarios de entrada y salida?"
+        },
+        {
+          "_uid": "436fa417-00b3-4cc0-9ff4-4bce92e9fb4c",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿El hotel cuenta con estacionamiento?"
+        },
+        {
+          "_uid": "07b92a59-b672-4cdd-90ba-a4c8f000c71d",
+          "component": "acordeon_item",
+          "pregunta": "⁠¿Puedo visitar el hotel sin hospedarme?"
+        }
+      ]
     }
   ]
 }

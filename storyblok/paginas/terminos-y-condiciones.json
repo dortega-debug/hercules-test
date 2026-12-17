@@ -1,346 +1,671 @@
 {
-  "_uid": "page-terminos",
+  "_uid": "2b7361d5-8e6a-4868-bdd4-e9398aa0c6a0",
   "component": "page",
   "seo_title": "Términos y condiciones | Compañía Cervecera Hércules",
-  "seo_title__i18n__en": "Terms and conditions | Compañía Cervecera Hércules",
-  "seo_description": "Términos y condiciones de uso del sitio y de los servicios de Compañía Cervecera Hércules.",
-  "seo_description__i18n__en": "Terms and conditions for the site and services of Compañía Cervecera Hércules.",
+  "seo_description": "Te damos la bienvenida al sitio web de la Compañía Cervecera Hércules. Al navegar por este sitio, consultar sus contenidos o utilizar sus servicios, acepta",
   "body": [
     {
-      "_uid": "hero-terminos",
+      "_uid": "19a8c4a4-27ec-4392-baef-966c16ba424d",
       "component": "hero",
       "size": "media",
       "title": "Términos y condiciones",
       "title__i18n__en": "Terms and conditions",
-      "subtitle": "Última actualización: por confirmar.",
-      "subtitle__i18n__en": "Last updated: to be confirmed."
+      "subtitle": "Última actualización: 20/12/2026"
     },
     {
-      "_uid": "texto-terminos",
-      "component": "text_block",
-      "style": "centrado",
-      "body": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
+      "_uid": "d1be23b5-ab55-4553-87bc-3c6e2b86653e",
+      "component": "acordeon",
+      "anchor": "terminos",
+      "intro": "Te damos la bienvenida al sitio web de la Compañía Cervecera Hércules. Al navegar por este sitio, consultar sus contenidos o utilizar sus servicios, aceptas los presentes Términos y Condiciones. Te recomendamos leerlos antes de realizar una compra, solicitar una reserva o utilizar cualquiera de los servicios disponibles.",
+      "items": [
+        {
+          "_uid": "ead6de12-6643-4dc3-bcd2-7a237e065537",
+          "component": "acordeon_item",
+          "pregunta": "1. Información general",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. Aquí va la introducción."
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Este sitio web es operado por AMATEURS SA de CV con domicilio en Av. Hércules Ote. 1, Hercules, 76069 Santiago de Querétaro, Qro., en adelante “Compañía Cervecera Hércules” o “Hércules”."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "A través de este sitio podrás conocer información sobre nuestra cervecería, consultar nuestros productos, realizar compras en línea, conocer nuestros espacios, consultar eventos y acceder a información sobre nuestros servicios de hospedaje."
+                  }
+                ]
               }
             ]
           },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
+          "abierto": true
+        },
+        {
+          "_uid": "52f6aa6d-d863-45f8-a905-4efa601c987a",
+          "component": "acordeon_item",
+          "pregunta": "2. Uso del sitio web",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Alcance"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El usuario se compromete a utilizar este sitio de manera responsable y conforme a la legislación aplicable."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No está permitido utilizarlo para actividades ilícitas, intentar acceder sin autorización a sus sistemas, alterar su funcionamiento o hacer un uso indebido de sus contenidos."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Reservaciones y cancelaciones"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Compras y pagos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Acceso y conducta en las instalaciones"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Propiedad intelectual"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Cambios a estos términos"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Contacto"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Texto pendiente: esta sección la redacta el área legal de Hércules. "
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hércules podrá actualizar, modificar o retirar contenidos del sitio cuando sea necesario, procurando mantener la información disponible y actualizada."
+                  }
+                ]
               }
             ]
           }
-        ]
-      },
-      "body__i18n__en": {
-        "type": "doc",
-        "content": [
-          {
-            "type": "paragraph",
+        },
+        {
+          "_uid": "118988c8-899a-47e4-8cfb-170573fdff38",
+          "component": "acordeon_item",
+          "pregunta": "3. Edad mínima",
+          "respuesta": {
+            "type": "doc",
             "content": [
               {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. Introduction goes here."
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "La compra de bebidas alcohólicas está restringida exclusivamente a personas mayores de 18 años."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Scope"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Al realizar una compra de cerveza u otras bebidas alcohólicas, el usuario declara tener la edad legal requerida para adquirir estos productos."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hércules podrá solicitar una identificación oficial para verificar la mayoría de edad, tanto durante el proceso de compra como al momento de la entrega."
+                  }
+                ]
+              },
               {
-                "type": "text",
-                "text": "Bookings and cancellations"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Purchases and payments"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Access and conduct on the premises"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Intellectual property"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Changes to these terms"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
-              }
-            ]
-          },
-          {
-            "type": "heading",
-            "attrs": {
-              "level": 3
-            },
-            "content": [
-              {
-                "type": "text",
-                "text": "Contact"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Pending text: this section is written by Hércules' legal team. "
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No se realizarán ventas ni entregas de bebidas alcohólicas a menores de edad."
+                  }
+                ]
               }
             ]
           }
-        ]
-      }
+        },
+        {
+          "_uid": "8b228692-dfcc-457a-9072-ab40cc10d403",
+          "component": "acordeon_item",
+          "pregunta": "4. Productos, precios y disponibilidad",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los productos y bebidas presentados en el sitio están sujetos a disponibilidad."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las fotografías, descripciones y características de los productos tienen fines informativos. Podrán existir variaciones en la presentación, empaque o disponibilidad de determinadas ediciones, sin que esto implique un cambio en la naturaleza del producto adquirido."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Todos los precios se expresan en pesos mexicanos (MXN) e incluyen los impuestos aplicables, salvo que se indique expresamente lo contrario."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los gastos adicionales, como costos de envío, deberán mostrarse antes de confirmar la compra."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hércules se reserva el derecho de actualizar precios, presentaciones y disponibilidad. Los cambios no afectarán las compras que ya hayan sido confirmadas, salvo los casos previstos por la legislación aplicable."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "b93d7ce1-6c0c-46cf-9b1a-13f68b29ff04",
+          "component": "acordeon_item",
+          "pregunta": "5. Compras y métodos de pago",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las compras realizadas a través de la tienda en línea estarán sujetas a la disponibilidad de los productos y a la confirmación del pago."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Antes de finalizar una compra, el usuario podrá revisar los productos seleccionados, cantidades, precios, dirección de entrega y costos adicionales."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los métodos de pago disponibles serán los que se indiquen en la plataforma al momento de realizar la operación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Una vez confirmada la compra, el usuario recibirá una notificación con los detalles de su pedido."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En caso de detectar un error en el precio, inventario o información de un producto, Hércules se pondrá en contacto con el usuario para ofrecer una solución conforme a la legislación aplicable."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "8ad88680-f63f-441c-89af-353dfc47062e",
+          "component": "acordeon_item",
+          "pregunta": "6. Envíos y entregas",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los envíos estarán disponibles únicamente en las zonas y localidades habilitadas por la tienda en línea."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El costo y tiempo estimado de entrega se mostrarán durante el proceso de compra."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El usuario es responsable de proporcionar una dirección completa y correcta, así como un teléfono de contacto para facilitar la entrega."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En el caso de bebidas alcohólicas, la persona que reciba el pedido deberá acreditar ser mayor de 18 años mediante una identificación oficial vigente."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Si no es posible completar la entrega, se informará al usuario sobre las alternativas disponibles para resolver la situación."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "c8955bd6-6f96-446f-9412-733461a755d0",
+          "component": "acordeon_item",
+          "pregunta": "7. Cambios, devoluciones y cancelaciones",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las solicitudes de cambios, devoluciones o cancelaciones deberán realizarse a través de nuestros canales oficiales de comunicación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las solicitudes serán atendidas conforme a las condiciones aplicables a cada producto o servicio y a los derechos que reconoce la legislación mexicana en materia de protección al consumidor."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En los casos en que la ley reconozca el derecho de revocar una compra, este podrá ejercerse dentro de los plazos y bajo las condiciones legalmente establecidos."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los productos que presenten defectos, daños o diferencias respecto de lo adquirido podrán ser objeto de una reclamación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "La existencia de políticas particulares para determinados productos o servicios no limitará los derechos que correspondan al consumidor conforme a la ley."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "be0acd85-fc2f-46f9-85c0-8d91e90eb132",
+          "component": "acordeon_item",
+          "pregunta": "8. Promociones y descuentos",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las promociones, descuentos y ofertas estarán sujetos a las condiciones particulares que se indiquen en cada caso."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cuando corresponda, se especificarán su vigencia, productos participantes, restricciones y condiciones de aplicación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las promociones no serán acumulables, salvo que se indique expresamente lo contrario."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "f9d7a377-dc07-46c1-98f3-9f22fbfe429d",
+          "component": "acordeon_item",
+          "pregunta": "9. Espacios, eventos y reservaciones",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "La información sobre nuestros espacios, establecimientos y eventos se publica con fines informativos y está sujeta a cambios."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las condiciones de acceso, horarios, disponibilidad, reservaciones y contratación de servicios podrán variar dependiendo del establecimiento o evento."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cuando se requiera una reservación o compra anticipada, se informarán las condiciones correspondientes antes de confirmar la operación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "La disponibilidad de espacios y servicios no está garantizada por el simple hecho de consultar este sitio."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "65ed293f-0b2a-4203-b4ac-db73eab1a2ba",
+          "component": "acordeon_item",
+          "pregunta": "10. Servicios de hospedaje",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las reservaciones de hospedaje estarán sujetas a disponibilidad y a las condiciones particulares del establecimiento."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las tarifas, servicios incluidos, horarios de entrada y salida, políticas de cancelación y demás condiciones se comunicarán durante el proceso de reservación."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Una vez confirmada la reservación, el huésped deberá respetar las condiciones informadas por el establecimiento."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "602502a8-408d-442f-9260-1494c389bb16",
+          "component": "acordeon_item",
+          "pregunta": "11. Propiedad intelectual",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los textos, fotografías, imágenes, diseños, logotipos, marcas, videos y demás contenidos de este sitio son propiedad de Compañía Cervecera Hércules o se utilizan con las autorizaciones correspondientes."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Queda prohibida su reproducción, distribución, modificación o utilización con fines comerciales sin autorización previa por escrito de sus titulares."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "68ccd3d7-779a-434b-939c-000754b3a12a",
+          "component": "acordeon_item",
+          "pregunta": "12. Responsabilidad del usuario",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El usuario es responsable de la información que proporciona al utilizar el sitio, realizar compras o solicitar reservaciones."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Asimismo, se compromete a no utilizar los servicios disponibles para realizar actividades contrarias a la ley o que puedan afectar los derechos de terceros."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "48cb85d6-9b2f-4f2a-8419-f118fcbece60",
+          "component": "acordeon_item",
+          "pregunta": "13. Disponibilidad del sitio",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hércules realizará esfuerzos razonables para mantener el sitio disponible y funcionando correctamente."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sin embargo, no garantiza que el acceso sea ininterrumpido o que esté libre de errores, interrupciones o fallas técnicas ajenas a su control."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Esto no limita las responsabilidades que legalmente correspondan a Hércules frente a los usuarios y consumidores."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "0bb641b0-e6f7-4fd5-b1f1-65a7096866f3",
+          "component": "acordeon_item",
+          "pregunta": "14. Protección de datos personales",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los datos personales proporcionados por los usuarios serán tratados conforme a nuestro Aviso de Privacidad, disponible en este sitio web."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En dicho documento se detallan los datos que recopilamos, las finalidades de su tratamiento y los mecanismos para ejercer los derechos correspondientes."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "e83e7185-65f0-4646-a8c3-46c9a81419ec",
+          "component": "acordeon_item",
+          "pregunta": "15. Modificaciones a los términos y condiciones",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hércules podrá actualizar estos Términos y Condiciones cuando existan cambios en sus servicios, operaciones o disposiciones legales aplicables."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Las modificaciones se publicarán en esta misma sección, indicando la fecha de su última actualización."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "1ca22377-35e5-4579-b8d8-44a02706b183",
+          "component": "acordeon_item",
+          "pregunta": "16. Legislación aplicable y contacto",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Los presentes Términos y Condiciones se rigen por las leyes vigentes en los Estados Unidos Mexicanos."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Para cualquier duda, aclaración o solicitud relacionada con el uso del sitio, compras o servicios, puedes comunicarte con nosotros a través del siguiente número:"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "+52 442 736 5219"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Lo anterior se entiende sin perjuicio de los derechos y mecanismos de protección que correspondan a los consumidores ante las autoridades competentes."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
