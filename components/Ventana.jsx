@@ -17,11 +17,36 @@ import { useEffect, useRef } from "react";
 //     que si no se cierra sola a media lectura.
 //   · El contenido solo se monta cuando está abierta, para que ni las fotos
 //     ni los carruseles de adentro carguen hasta que hagan falta.
+//   · Al cerrarla, el foco no se queda marcado si se abrió con el dedo.
 //
 // Con una sola pieza, arreglar cualquiera de esas cosas las arregla en todas.
 export default function Ventana({ abierta, cerrar, etiqueta, textoCerrar, children }) {
   const dialogo = useRef(null);
   const empezoDentro = useRef(false);
+
+  // Con qué se está manejando la página ahora mismo: teclado o dedo.
+  //
+  // Hace falta para el foco al cerrar. El navegador, por buenas razones,
+  // devuelve el foco a lo que abrió la ventana; si eso fue una tarjeta
+  // entera, Chrome en Android le dibuja el contorno de foco y queda un
+  // recuadro negro alrededor de media sección hasta que tocas otra cosa.
+  // Parece que algo se seleccionó solo.
+  //
+  // No se puede quitar el contorno y ya: para quien navega con teclado ese
+  // recuadro es lo único que le dice dónde quedó parado tras cerrar. Así
+  // que se mira cómo llegó: con teclado se respeta, con el dedo se suelta.
+  const conTeclado = useRef(false);
+
+  useEffect(() => {
+    const teclado = () => (conTeclado.current = true);
+    const puntero = () => (conTeclado.current = false);
+    window.addEventListener("keydown", teclado, true);
+    window.addEventListener("pointerdown", puntero, true);
+    return () => {
+      window.removeEventListener("keydown", teclado, true);
+      window.removeEventListener("pointerdown", puntero, true);
+    };
+  }, []);
 
   useEffect(() => {
     const d = dialogo.current;
@@ -42,7 +67,16 @@ export default function Ventana({ abierta, cerrar, etiqueta, textoCerrar, childr
   return (
     <dialog
       ref={dialogo}
-      onClose={cerrar}
+      onClose={() => {
+        cerrar();
+        if (conTeclado.current) return;
+        // Después del cuadro siguiente: el navegador devuelve el foco al
+        // cerrar, así que antes de eso no habría nada que soltar.
+        requestAnimationFrame(() => {
+          const enfocado = document.activeElement;
+          if (enfocado && enfocado !== document.body) enfocado.blur();
+        });
+      }}
       onPointerDown={(e) => {
         empezoDentro.current = e.target !== dialogo.current;
       }}

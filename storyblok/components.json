@@ -1800,6 +1800,13 @@
         "translatable": true,
         "required": true
       },
+      "city": {
+        "type": "text",
+        "translatable": true,
+        "display_name": "Ciudad",
+        "description": "Sale pequeña, a la derecha del recuadro de color. Vacío no muestra nada.",
+        "pos": 1
+      },
       "tagline": {
         "type": "text",
         "pos": 2,
@@ -1965,7 +1972,7 @@
         "default_value": "",
         "options": [
           {
-            "name": "Automático (según el color del venue)",
+            "name": "Blanco (lo normal)",
             "value": ""
           },
           {
@@ -2288,6 +2295,13 @@
         "type": "multilink",
         "display_name": "Enlace",
         "description": "Opcional. Si se pone, el logo se vuelve clicable."
+      },
+      "city": {
+        "type": "text",
+        "pos": 5,
+        "display_name": "Ciudad",
+        "translatable": true,
+        "description": "Se enseña en chico debajo del logo: Querétaro, CDMX, Guadalajara… En blanco, no sale nada."
       }
     }
   },

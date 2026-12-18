@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { idiomas } from "@/lib/i18n";
 
 // Misma página en el otro idioma: /es/hotel -> /en/hotel
@@ -254,6 +254,7 @@ function EntradaCelular({ item, ruta, cerrar }) {
 export default function Nav({ lang, menu, t }) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
+  const barra = useRef(null);
   const entradas = menu.map((m) => ({ ...m, hijos: m.hijos || [] }));
 
   useEffect(() => setAbierto(false), [ruta]);
@@ -262,16 +263,34 @@ export default function Nav({ lang, menu, t }) {
     const conTecla = (e) => e.key === "Escape" && setAbierto(false);
     const ancho = window.matchMedia("(min-width: 80rem)");
     const conAncho = () => ancho.matches && setAbierto(false);
+
+    // Picar fuera cierra el menú, que es lo que uno espera de cualquier
+    // desplegable. Antes solo se cerraba con la equis o eligiendo una
+    // sección, y quedaba tapando la página mientras intentabas leerla.
+    //
+    // Se mira si el toque cayó dentro de la barra, no dentro del panel:
+    // el botón de la hamburguesa también vive ahí y él ya abre y cierra
+    // por su cuenta. Si contara como "fuera", al picarlo se cerraría aquí
+    // y se volvería a abrir allá, o al revés, según cuál corriera primero.
+    //
+    // Va en pointerdown y no en click: así cierra en cuanto el dedo toca,
+    // sin esperar a que lo levante.
+    const conToque = (e) => {
+      if (!barra.current?.contains(e.target)) setAbierto(false);
+    };
+
     window.addEventListener("keydown", conTecla);
     ancho.addEventListener("change", conAncho);
+    document.addEventListener("pointerdown", conToque, true);
     return () => {
       window.removeEventListener("keydown", conTecla);
       ancho.removeEventListener("change", conAncho);
+      document.removeEventListener("pointerdown", conToque, true);
     };
   }, [abierto]);
 
   return (
-    <header className="linea-pasante sticky top-0 z-40 bg-crema text-carbon">
+    <header ref={barra} className="linea-pasante sticky top-0 z-40 bg-crema text-carbon">
       {/* El logo va centrado de forma absoluta, no como columna: así el menú
           puede ocupar el ancho que necesite sin empujarlo ni partirse en
           sílabas cuando hay muchas secciones. */}

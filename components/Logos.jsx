@@ -76,12 +76,49 @@ export default function Logos({ blok }) {
 // el de la izquierda se salen del marco y los recorta el overflow. Así
 // funciona igual con dos columnas que con cuatro, sin tener que contar
 // cuál celda lleva qué borde.
+//
+// Cuántas columnas hay en cada medida. Tiene que coincidir con las clases
+// de abajo: si una cambia, la otra también.
+const COLUMNAS = { chica: 2, media: 3, grande: 4 };
+
+// Cuántas celdas faltan para cerrar el último renglón.
+const faltan = (cuantos, columnas) => (columnas - (cuantos % columnas)) % columnas;
+
 function Reticula({ items, lang }) {
+  // Las celdas que sobran al final se rellenan con celdas vacías.
+  //
+  // Sin ellas, el último renglón incompleto dibujaba media línea: con
+  // cinco logos en cuatro columnas, el quinto se iba solo abajo y su borde
+  // superior pintaba un trocito de raya bajo la primera columna, que se
+  // leía como un recuadro suelto alrededor del primer logo.
+  //
+  // Cada medida necesita un número distinto de rellenos, y cuál se ve se
+  // decide con clases, porque el navegador es el que sabe en qué medida
+  // está. Se dibujan tantos como pida la medida más exigente y cada uno se
+  // esconde donde no hace falta.
+  const huecos = Math.max(
+    ...Object.values(COLUMNAS).map((c) => faltan(items.length, c)),
+  );
+
+  const visibilidad = (j) =>
+    [
+      j < faltan(items.length, COLUMNAS.chica) ? "block" : "hidden",
+      j < faltan(items.length, COLUMNAS.media) ? "md:block" : "md:hidden",
+      j < faltan(items.length, COLUMNAS.grande) ? "lg:block" : "lg:hidden",
+    ].join(" ");
+
   return (
     <div className="a-rieles overflow-hidden">
       <div className="-ml-px -mt-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {items.map((item) => (
           <Celda key={item._uid} item={item} lang={lang} />
+        ))}
+        {Array.from({ length: huecos }, (_, j) => (
+          <div
+            key={`hueco-${j}`}
+            aria-hidden="true"
+            className={`min-h-28 border-l border-t border-linea md:min-h-32 ${visibilidad(j)}`}
+          />
         ))}
       </div>
     </div>
@@ -107,13 +144,26 @@ function Celda({ item, lang }) {
     />
   );
 
+  // La ciudad va debajo del logo, en chico y tenue: ordena el muro cuando
+  // hay marcas de varias plazas, sin competir con las marcas mismas.
+  const ciudad = item.city?.trim();
+
+  const contenido = (
+    <>
+      {marca}
+      {ciudad && (
+        <span className="etiqueta mt-3 block text-center text-tenue">{ciudad}</span>
+      )}
+    </>
+  );
+
   const celda =
-    "flex min-h-28 items-center justify-center border-l border-t border-linea px-5 py-8 md:min-h-32 md:px-6";
+    "flex min-h-28 flex-col items-center justify-center border-l border-t border-linea px-5 py-8 md:min-h-32 md:px-6";
 
   if (!href) {
     return (
       <div className={celda} title={item.name || undefined}>
-        {marca}
+        {contenido}
       </div>
     );
   }
@@ -125,7 +175,7 @@ function Celda({ item, lang }) {
       title={item.name || undefined}
       className={`group/logo ${celda}`}
     >
-      {marca}
+      {contenido}
       {/* El nombre para quien no ve el logo */}
       {item.name && <span className="sr-only">{item.name}</span>}
     </Link>

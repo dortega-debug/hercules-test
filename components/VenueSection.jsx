@@ -40,6 +40,7 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   const lang = blok._idioma || "es";
   const t = textos[lang] || textos.es;
   const conLogo = Boolean(blok.logo?.filename);
+  const ciudad = blok.city?.trim();
   const color = variablesDeColor(blok.color, blok.logo_color);
 
   // Las fotos del venue.
@@ -79,11 +80,28 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
     ? "92vw"
     : "(min-width: 768px) 46vw, 92vw";
 
+  // En el acomodo de lado la foto además rellena su columna, igual que el
+  // cuadro rellena la suya. Las dos cosas juntas son lo que cierra el
+  // renglón venga lo que venga:
+  //
+  //   foto más alta que el cuadro  → manda la foto, el cuadro se estira
+  //   cuadro más alto que la foto  → manda el cuadro, la foto se estira
+  //
+  // "h-full" solo hace algo cuando la columna de al lado es la más alta;
+  // mientras la foto sea la que manda, conserva exacta la proporción que
+  // eligieron en Storyblok. Cuando sí estira, recorta lo mínimo y lo hace
+  // respetando el punto focal de la foto, no el centro a ciegas.
+  //
+  // En celular no aplica: ahí van apilados y cada uno mide lo suyo. Y en
+  // banda o en columna tampoco, que esos no son dos columnas parejas.
+  const proporcionFoto =
+    aLoAncho || columna ? proporcion : `${proporcion} md:h-full`;
+
   const fotos = !conFoto ? null : variasFotos ? (
     <FotosEnMarco
       fotos={paraMarco}
       t={t}
-      proporcion={proporcion}
+      proporcion={proporcionFoto}
       sizes={medidas}
       desfase={desfase}
     />
@@ -103,7 +121,7 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
         alt={(galeria[0] || blok.image)?.alt || ""}
         style={estiloFoto(galeria[0] || blok.image, blok.image_mobile)}
         loading="lazy"
-        className={`[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza w-full object-cover ${proporcion}`}
+        className={`[object-position:var(--pos-movil)] md:[object-position:var(--pos)] pieza w-full object-cover ${proporcionFoto}`}
       />
     </picture>
   );
@@ -145,11 +163,16 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
       );
     }
 
+    // En pantalla grande el cuadro se estira hasta donde llega la foto de
+    // al lado, y los botones se van al fondo. Sin esto el cuadro mide lo
+    // que miden sus textos y debajo queda un hueco blanco del alto de la
+    // foto, que es justo lo que se veía. En celular no aplica: ahí la foto
+    // va arriba y el cuadro abajo, cada uno con su alto.
     return (
-      <div className={`caja-venue ${extra}`}>
+      <div className={`caja-venue flex flex-col ${extra}`}>
         {texto}
         {losDatos && <div className={texto ? "mt-6" : ""}>{losDatos}</div>}
-        <div className="mt-6">{botones}</div>
+        <div className="mt-6 md:mt-auto md:pt-6">{botones}</div>
       </div>
     );
   };
@@ -159,7 +182,7 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
   // El banner lleva el nombre sobre el color del lugar. La bajada se queda
   // fuera, sobre el fondo claro, porque es texto chico y así su contraste
   // no depende del color que capturen en Storyblok.
-  const banda = (conLogo || blok.name) && (
+  const banda = (conLogo || blok.name || ciudad) && (
         <div className={`banda-venue ${columna ? "h-full" : ""}`}>
           {/* El logo ES el título cuando el venue lo tiene: es su firma y se
               reconoce antes de leer. El nombre va en el "alt", así que para
@@ -182,6 +205,27 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
               blok.name
             )}
           </h2>
+
+          {/* La ciudad, chica y pegada a la derecha del recuadro.
+              "ml-auto" la empuja hasta la orilla sin tocar el CSS de la
+              banda, que ya es flex.
+
+              Blanca siempre, como los logos y por la misma razón: el
+              cliente prefiere verlas parejas y ajustar después los colores
+              de venue donde se pierdan. Al principio heredaba la tinta
+              calculada del banner —negra sobre los colores claros, hueso
+              sobre los oscuros—, que se lee mejor pero dejaba la ciudad
+              negra junto a un logo blanco en el mismo recuadro.
+
+              Ojo: sobre un color claro el blanco casi no se ve. Eso es
+              decisión suya, no descuido.
+
+              Vacío no deja hueco: ni el espacio ni el margen existen. */}
+          {ciudad && (
+            <span className="etiqueta ml-auto shrink-0 self-center pl-4 text-crema">
+              {ciudad}
+            </span>
+          )}
         </div>
   );
 
@@ -276,12 +320,12 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
         ) : (
           // Foto de un lado, cuadro del otro. En celular la foto va arriba.
           <div
-            className={`bajo-cabecera grid items-start gap-6 md:gap-10 ${
+            className={`bajo-cabecera grid gap-6 md:gap-10 ${
               conFoto ? "md:grid-cols-2" : ""
             }`}
           >
             {conFoto && <div className={invertir ? "md:order-2" : ""}>{fotos}</div>}
-            <div className={invertir ? "md:order-1" : ""}>{cuadro(true)}</div>
+            <div className={invertir ? "md:order-1" : ""}>{cuadro(true, "md:h-full")}</div>
           </div>
         )}
       </div>

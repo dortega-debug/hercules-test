@@ -46,3 +46,6 @@ Thumbs.db
 # El registro de cuándo vence el permiso de Instagram (no lleva el permiso
 # dentro, solo la fecha, pero es de tu máquina y no del repositorio)
 .instagram.json
+
+# Respaldos que baja npm run legales antes de escribir
+respaldos/

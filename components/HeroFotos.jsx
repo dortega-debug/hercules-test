@@ -2,8 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 
 // Fotos que se van fundiendo una en otra. Con una sola, queda fija; con
-// varias, cambian solas: 3.5 s en la portada, 3 s en las galerías de las
+// varias, cambian solas: 6.5 s en la portada, 3 s en las galerías de las
 // páginas internas, que son más chicas y se recorren más rápido.
+//
+// La portada tardaba 3.5 s y al cliente le pareció que no daba tiempo de
+// leer el titular antes de que cambiara la foto. Tiene razón: ahí cada
+// imagen trae su propio título y su pie, así que hay que leer, no solo
+// mirar.
 //
 // Lo usa la portada a pantalla completa y también la galería de Cervecería
 // y Venues dentro de su marco. Es el mismo motor en los dos casos —misma
@@ -21,7 +26,7 @@ export default function HeroFotos({
   t,
   sizes = "100vw",
   marco = false,
-  espera = 3500,
+  espera = 6500,
   // Milisegundos de retraso antes del primer cambio. Sirve cuando hay dos
   // galerías a la vista —los venues en columnas—: sin esto cambian las dos
   // en el mismo instante y se leen como una sola pieza en vez de como dos
@@ -108,6 +113,11 @@ export default function HeroFotos({
   const titulo = (texto && (fotos[actual]?.titulo || texto.titulo)) || "";
   const leyenda = (texto && (fotos[actual]?.leyenda || texto.porDefecto)) || "";
 
+  // Si ninguna foto tiene pie y el bloque tampoco, no se reserva espacio
+  // para él: no tiene sentido dejar un hueco por algo que nunca se enseña.
+  const hayLeyendas =
+    Boolean(texto) && fotos.some((f) => f.leyenda) ? true : Boolean(texto?.porDefecto);
+
   return (
     <>
       <span ref={ancla} hidden />
@@ -122,7 +132,27 @@ export default function HeroFotos({
             aria-hidden={k !== actual}
             fetchPriority={k === 0 ? "high" : "low"}
             loading="eager"
-            style={f.estilo}
+            // Dejar el dedo encima ya pausaba el carrusel, pero el
+            // navegador del celular lee ese mismo gesto como "quiero
+            // guardar esta imagen" y abre su menú encima. La pausa estaba
+            // ocurriendo; quedaba tapada, y desde fuera parecía que el
+            // gesto hacía lo que no debía.
+            //
+            // Va en estilo en línea y no en una clase a propósito: desde
+            // la hoja de estilos, el minificador borra
+            // -webkit-touch-callout por considerarlo de más, y es
+            // justamente la propiedad que apaga ese menú en iPhone. Se
+            // comprobó: en el CSS compilado solo sobrevivía user-select.
+            //
+            // En escritorio no cambia nada: clic derecho y guardar imagen
+            // siguen funcionando igual.
+            style={{
+              ...f.estilo,
+              WebkitTouchCallout: "none",
+              WebkitUserSelect: "none",
+              userSelect: "none",
+            }}
+            draggable={false}
             className={`absolute inset-0 h-full w-full object-cover [object-position:var(--pos-movil)] transition-opacity duration-[1200ms] ease-in-out md:[object-position:var(--pos)] ${
               k === actual ? "opacity-100" : "opacity-0"
             }`}
@@ -134,19 +164,57 @@ export default function HeroFotos({
         // pointer-events-none para que el dedo siga pasando a la foto de
         // abajo: si no, el texto se come el deslizamiento.
         <div className="contenedor pointer-events-none relative z-10 flex h-full flex-col justify-end pb-16 md:pb-20">
-          {/* La "key" hace que React cambie el elemento al cambiar de
-              foto, y con eso la animación de entrada se vuelve a lanzar.
-              El titular de la primera foto sale ya en el HTML inicial, así
-              que los buscadores lo leen igual. */}
-          <h1 key={titulo} className="titulo-1 entra-suave max-w-[16ch]">
-            {titulo}
-          </h1>
-          {leyenda && (
-            // La "key" hace que React cambie el párrafo al cambiar de foto,
-            // y con eso la animación de entrada se vuelve a disparar.
-            <p key={leyenda} className="entra-suave mt-3 max-w-[46ch] text-lg font-light">
-              {leyenda}
-            </p>
+          {/* Título y pie se apilan en una sola casilla con todos sus
+              hermanos invisibles detrás. Así el bloque mide siempre lo que
+              mide el texto MÁS LARGO de todas las fotos, y al cambiar de
+              una a otra nada se mueve: antes, una foto con título de dos
+              renglones y la siguiente de tres empujaban todo hacia arriba
+              en mitad del fundido, y el salto se notaba más que el cambio
+              de imagen.
+
+              Los invisibles solo ocupan sitio: van con aria-hidden para
+              que un lector de pantalla no los lea, y el h1 de verdad es
+              uno solo. La "key" relanza la animación al cambiar. */}
+          <div className="grid">
+            {fotos.map((f, i) => (
+              <div
+                key={`alto-titulo-${i}`}
+                aria-hidden="true"
+                // leading-none iguala el interlineado del <h1>: la regla
+                // suelta de globals.css le pone 1 y gana sobre el 0.95 de
+                // .titulo-1. Sin esto el relleno mide 76 px por renglón y
+                // el título 80, y con cuatro renglones son 16 px de
+                // diferencia: justo el salto que se veía.
+                className="titulo-1 invisible col-start-1 row-start-1 max-w-[16ch] leading-none"
+              >
+                {f.titulo || texto.titulo}
+              </div>
+            ))}
+            <h1 key={titulo} className="titulo-1 entra-suave col-start-1 row-start-1 max-w-[16ch]">
+              {titulo}
+            </h1>
+          </div>
+
+          {hayLeyendas && (
+            <div className="mt-3 grid">
+              {fotos.map((f, i) => (
+                <p
+                  key={`alto-pie-${i}`}
+                  aria-hidden="true"
+                  className="invisible col-start-1 row-start-1 max-w-[46ch] text-lg font-light"
+                >
+                  {f.leyenda || texto.porDefecto}
+                </p>
+              ))}
+              {leyenda && (
+                <p
+                  key={leyenda}
+                  className="entra-suave col-start-1 row-start-1 max-w-[46ch] text-lg font-light"
+                >
+                  {leyenda}
+                </p>
+              )}
+            </div>
           )}
         </div>
       )}

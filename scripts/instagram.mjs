@@ -16,6 +16,7 @@
 // Ese archivo NO lleva el permiso dentro, solo la fecha, y no va a git.
 
 import fs from "node:fs";
+import { comprobarToken, tipoDeToken } from "../lib/instagram-api.js";
 import path from "node:path";
 
 const REGISTRO = path.join(process.cwd(), ".instagram.json");
@@ -55,17 +56,20 @@ if (!renovar) {
   let estado = "sin-respuesta";
   let usuario = null;
   let detalle = "";
+  let caduca = true;
   try {
-    const res = await fetch(
-      `https://graph.instagram.com/me?fields=username&access_token=${encodeURIComponent(token)}`,
-    );
-    const datos = await res.json().catch(() => ({}));
-    if (res.ok && datos.username) {
+    // A qué host preguntarle lo decide el tipo de token, no una variable:
+    // un EAA va a graph.facebook.com y un IGQ a graph.instagram.com.
+    const r = await comprobarToken(token);
+    caduca = r.caduca !== false;
+    if (r.ok) {
       estado = "sirve";
-      usuario = datos.username;
+      usuario = r.usuario;
     } else {
       estado = "rechazado";
-      detalle = `Instagram contestó ${res.status}: ${JSON.stringify(datos).slice(0, 200)}`;
+      detalle = r.motivo
+        ? r.motivo
+        : `${r.tipo === "meta" ? "Meta" : "Instagram"} contestó ${r.estado}: ${JSON.stringify(r.datos).slice(0, 200)}`;
     }
   } catch (error) {
     detalle = error?.message || String(error);
@@ -83,15 +87,71 @@ if (!renovar) {
     process.exit(2);
   }
 
+  const clase = tipoDeToken(token) === "meta" ? "Unified login (no caduca)" : "Instagram login (60 días)";
   console.log(`Permiso de Instagram   ${estado === "sirve" ? `✓ sirve (@${usuario})` : "✗ NO SIRVE"}`);
+  console.log(`Clase de token         ${clase}`);
 
   if (estado === "rechazado") {
     console.log("");
     console.log(detalle);
+
+    // "Cannot parse access token" no es lo mismo que un permiso vencido.
+    // Vencido significa que la cadena ES un token y ya no vale; esto otro
+    // significa que ni siquiera parece un token. Casi siempre es que se
+    // pegó otra cosa (el App Secret, el App ID) o que se cortó al copiar.
+    // Mandar a alguien a rehacer el trámite de Meta cuando lo único que
+    // sobra es un par de comillas es media hora tirada, así que aquí se
+    // revisa la cadena antes de mandar a nadie a ningún lado.
+    const noSeEntiende = /cannot parse|malformed/i.test(detalle);
+    if (noSeEntiende) {
+      const crudo = process.env.INSTAGRAM_TOKEN || "";
+      const sospechas = [];
+      if (/["']/.test(crudo)) sospechas.push("trae comillas: en .env.local van sin ellas");
+      if (/\s/.test(crudo.trim())) sospechas.push("trae un espacio o un salto de línea en medio: se cortó al pegarlo");
+      if (/^[0-9]+$/.test(token)) sospechas.push("son puros dígitos: eso es el App ID, no un permiso");
+      if (/^[a-f0-9]{32}$/i.test(token)) sospechas.push("son 32 caracteres hexadecimales: eso es el App Secret, no un permiso");
+      if (/^EAA/.test(token)) sospechas.push("empieza con EAA: viene de la vía de Facebook y este sitio usa la de Instagram");
+      if (token.length < 50 && !sospechas.length) sospechas.push(`mide ${token.length} caracteres: un permiso de Instagram es mucho más largo`);
+
+      console.log("");
+      console.log("Instagram no dice que esté vencido: dice que no lo entiende.");
+      console.log("O sea que lo que está en INSTAGRAM_TOKEN no parece un permiso.");
+      console.log("");
+      console.log(`  largo: ${token.length} caracteres`);
+      console.log(`  empieza con: ${JSON.stringify(token.slice(0, 4))}`);
+      if (sospechas.length) {
+        console.log("");
+        for (const x of sospechas) console.log(`  · ${x}`);
+      }
+      console.log("");
+      console.log("Revisa primero que esté completo y sin comillas. Si de verdad es");
+      console.log("otra cosa, el bueno se saca así:");
+      console.log("  developers.facebook.com > tu app > Instagram >");
+      console.log("  API setup with Instagram business login > Generate token");
+      process.exit(1);
+    }
+
     console.log("");
-    console.log("Si ya se venció, renovar no lo arregla: hay que sacar uno nuevo en");
-    console.log("developers.facebook.com y pegarlo en Vercel y en .env.local.");
+    if (caduca) {
+      console.log("Si ya se venció, renovar no lo arregla: hay que sacar uno nuevo en");
+      console.log("developers.facebook.com y pegarlo en Vercel y en .env.local.");
+    } else {
+      // Un token de usuario de sistema no caduca, así que mandar a nadie a
+      // "sacar uno nuevo" sería mandarlo a repetir un trámite que no va a
+      // cambiar nada. Lo que falla aquí son los permisos de la app.
+      console.log("Este token no caduca, así que el problema no es la antigüedad:");
+      console.log("son los permisos de la app en el panel de Meta. Hay que revisar");
+      console.log("que la cuenta de Instagram esté asignada al portafolio de negocio");
+      console.log("y que la app tenga concedido instagram_basic.");
+    }
     process.exit(1);
+  }
+
+  if (!caduca) {
+    console.log("");
+    console.log("Este es un token de usuario de sistema: no caduca, así que no hay");
+    console.log("nada que renovar ni fecha que vigilar. Se queda como está.");
+    process.exit(0);
   }
 
   if (!reg?.expira) {

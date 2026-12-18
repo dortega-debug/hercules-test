@@ -1,5 +1,6 @@
 import Carril from "./Carril";
 import { tokenDeInstagram } from "@/lib/instagram-token";
+import { urlDeMedios } from "@/lib/instagram-api";
 
 // Las fotos de Instagram en vivo, arriba del pie de página en todo el sitio.
 //
@@ -12,11 +13,13 @@ import { tokenDeInstagram } from "@/lib/instagram-token";
 //      renovar el acceso solo. Tiene plan gratis.
 //
 //   B) La API de Instagram directo
-//      INSTAGRAM_TOKEN=IGQ...
+//      INSTAGRAM_TOKEN=...
 //      Se saca en developers.facebook.com, con la cuenta de Instagram en
-//      modo profesional. Ojo con esto: el permiso caduca cada 60 días y hay
-//      que renovarlo a mano, o el carrusel se queda vacío sin avisar. Por
-//      eso la opción A es mejor para un sitio que alguien más va a mantener.
+//      modo profesional. Sirven las dos clases de token que da Meta hoy, y
+//      cuál es se reconoce solo (ver lib/instagram-api.js):
+//        · EAA... de Unified login, el de las apps nuevas. NO caduca.
+//        · IGQ... de Instagram login, el de las apps viejas. Caduca a los
+//          60 días y hay que renovarlo, o el carrusel se vacía sin avisar.
 //
 // Las fotos se piden una vez por hora, no en cada visita.
 //
@@ -58,18 +61,25 @@ async function desdeInstagram() {
   // el bueno es el guardado, no el que se pegó a mano hace dos meses
   const token = await tokenDeInstagram();
   if (!token) return null;
-  const campos = "id,caption,media_type,media_url,permalink,thumbnail_url,username";
   try {
-    const res = await fetch(
-      `https://graph.instagram.com/me/media?fields=${campos}&limit=12&access_token=${token}`,
-      UNA_HORA,
-    );
+    // El host y la ruta dependen de qué clase de token sea. Con uno de
+    // Unified login además hay que averiguar antes el número de la cuenta,
+    // porque ahí "/me" es el usuario de sistema y no la cuenta.
+    const destino = await urlDeMedios(token, { opciones: UNA_HORA });
+    if (!destino.url) {
+      console.error(`[instagram] no se pudo resolver la cuenta: ${destino.motivo}`);
+      return null;
+    }
+
+    const res = await fetch(destino.url, UNA_HORA);
     if (!res.ok) {
-      // El caso típico: el permiso caducó (error 190)
       console.error(
         `[instagram] la API contestó ${res.status}. ` +
-          "Si es 400 o 401, lo más probable es que el permiso haya caducado. " +
-          "Revisa GET /api/instagram/refrescar para ver cuántos días le quedan.",
+          (destino.tipo === "instagram"
+            ? "Si es 400 o 401, lo más probable es que el permiso haya caducado. " +
+              "Revisa GET /api/instagram/refrescar para ver cuántos días le quedan."
+            : "Este token no caduca, así que revisa más bien los permisos de la app " +
+              "en el panel de Meta. Corre npm run instagram para el detalle."),
       );
       return null;
     }
@@ -83,7 +93,7 @@ async function desdeInstagram() {
         texto: (p.caption || "").split("\n")[0].slice(0, 120),
       }))
       .filter((p) => p.img);
-    const usuario = datos?.data?.[0]?.username;
+    const usuario = datos?.data?.[0]?.username || destino.usuario;
     return { posts, usuario: usuario ? `@${usuario}` : null };
   } catch (error) {
     console.error("[instagram] no se pudo leer la API:", error?.message || error);
