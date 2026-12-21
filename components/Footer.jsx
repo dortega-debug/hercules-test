@@ -63,7 +63,9 @@ export default function Footer({ lang, config, t }) {
   const arroba = arrobaDe(config.instagram);
 
   const ayuda = [
-    { texto: t.contacto, href: ruta(config.contacto, "/contacto") },
+    // Sin "Contacto": el teléfono, el WhatsApp y el correo ya están en su
+    // propia columna aquí al lado, así que el enlace mandaba a una página
+    // que repetía lo que el visitante ya estaba viendo.
     { texto: t.faq, href: ruta(config.faq, "/preguntas-frecuentes") },
     { texto: t.facturacion, href: ruta(config.facturacion, "/facturacion") },
     { texto: t.terminos, href: ruta(config.terminos, "/terminos-y-condiciones") },
