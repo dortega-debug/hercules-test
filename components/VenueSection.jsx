@@ -101,6 +101,10 @@ export default function VenueSection({ blok, columna = false, desfase = 0 }) {
     <FotosEnMarco
       fotos={paraMarco}
       t={t}
+      // Sin cambio automático: aquí la gente mira las fotos del lugar con
+      // calma y que se le vaya la que estaba viendo estorba. Se pasan
+      // deslizando o tocando los puntos.
+      espera={0}
       proporcion={proporcionFoto}
       sizes={medidas}
       desfase={desfase}

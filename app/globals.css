@@ -460,6 +460,19 @@ dd:not(:where(.text-center *, .etiqueta, .celda-tarjeta, .celda-tarjeta *, .cabe
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  /* Nunca más ancho que donde vive, y una palabra larguísima se parte
+     antes que desbordar.
+
+     "RESERVA FIESTA+HOSPEDAJE" en una ficha de evento a media pantalla se
+     salía de su columna y se montaba sobre la de al lado: "FIESTA+HOSPEDAJE"
+     es una sola palabra para el navegador, no hay espacio donde cortar, y
+     sin permiso para partirla el botón crece hasta donde haga falta.
+
+     Es "anywhere" y no "break-word" a propósito: solo el primero reduce el
+     ancho mínimo que el botón pide, que es lo que decide si cabe en una
+     rejilla. Con "break-word" partiría el texto pero seguiría empujando. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   min-height: 2.25rem;
   padding: 0.5rem 1.125rem;
   border: 1px solid transparent;

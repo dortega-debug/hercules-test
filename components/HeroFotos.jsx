@@ -53,8 +53,13 @@ export default function HeroFotos({
 
   // Cambio automático. Se reinicia cada vez que cambia la foto, así que
   // después de deslizar o de tocar un punto vuelve a esperar completo.
+  //
+  // Con espera=0 no se mueve sola: las fotos solo cambian si alguien
+  // desliza o toca un punto. Es lo que quieren en las galerías de venue,
+  // donde hay quince fotos y la gente las está mirando con calma; que se
+  // le vaya la que estaba viendo molesta más de lo que ayuda.
   useEffect(() => {
-    if (!varias || enUso || !arrancado) return;
+    if (!varias || enUso || !arrancado || !espera) return;
     const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), espera);
     return () => clearTimeout(id);
   }, [actual, varias, enUso, arrancado, fotos.length, espera]);
