@@ -63,6 +63,15 @@ export default function Hero({ blok }) {
 
   const fotos = desdeDiapositivas.length ? desdeDiapositivas : desdeFotosSueltas;
 
+  // Si la portada se armó con diapositivas, el texto lo pone cada una y una
+  // vacía se queda vacía. Si se armó con fotos sueltas, manda el texto
+  // general de la página.
+  //
+  // Se dice aquí y no se adivina allá: el pie de una foto suelta sale de su
+  // texto alternativo, así que desde dentro del carrusel "hay texto por
+  // foto" parecía cierto siempre, y el titular de la página desaparecía.
+  const textoPorFoto = desdeDiapositivas.length > 0;
+
   return (
     // Ocupa la pantalla menos la altura del menú fijo: 4rem en celular y
     // 4.5rem de laptop en adelante, que es cuando la barra crece para que
@@ -72,6 +81,7 @@ export default function Hero({ blok }) {
         fotos={fotos}
         t={textos[blok._idioma] || textos.es}
         texto={{ titulo: blok.title, porDefecto: blok.subtitle }}
+        textoPorFoto={textoPorFoto}
       />
       {/* Sombra solo detrás del título, lo justo para que se lea. La foto
           queda limpia en sus dos tercios de arriba. */}

@@ -9,7 +9,7 @@ import EnConstruccion from "@/components/EnConstruccion";
 
 // Red de seguridad: si el webhook de Storyblok no avisara que algo cambió,
 // la página se refresca sola cada hora. El guardado de verdad está en
-// lib/storyblok-datos.js.
+// lib/storyblok-datos.mjs.
 export const revalidate = 3600;
 
 function slugDe(params) {

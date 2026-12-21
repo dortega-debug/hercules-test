@@ -1,14 +1,14 @@
 // Por qué el sitio no ve las páginas.
 //
 // El diagnóstico normal arma la petición a mano. Este no: importa el MISMO
-// módulo que usa el sitio (lib/storyblok-datos.js) y le pide las páginas
+// módulo que usa el sitio (lib/storyblok-datos.mjs) y le pide las páginas
 // igual que se las pide la página de verdad. Si el diagnóstico dice que
 // todo está bien y el sitio no las ve, la diferencia está aquí en medio, y
 // esto la enseña.
 //
 // Uso:  npm run porque
 
-import { pedir, version, enBorrador } from "../lib/storyblok-datos.js";
+import { pedir, version, enBorrador } from "../lib/storyblok-datos.mjs";
 
 const PAGINAS = ["home", "venues", "cerveceria", "configuracion"];
 

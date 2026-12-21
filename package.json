@@ -20,10 +20,11 @@
     "robustez": "node scripts/robustez.mjs",
     "aplicar": "node --env-file=.env.local scripts/aplicar.mjs",
     "responsive": "node scripts/responsive.mjs",
-    "instagram": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/instagram.mjs",
-    "porque": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/porque.mjs",
-    "entorno": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/entorno.mjs",
-    "legales": "node --env-file=.env.local scripts/rellenar-legales.mjs"
+    "instagram": "node --env-file=.env.local scripts/instagram.mjs",
+    "porque": "node --env-file=.env.local scripts/porque.mjs",
+    "entorno": "node scripts/entorno.mjs",
+    "legales": "node --env-file=.env.local scripts/rellenar-legales.mjs",
+    "idiomas": "node --env-file=.env.local scripts/idiomas.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",

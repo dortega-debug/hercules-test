@@ -109,7 +109,12 @@ export default async function Layout({ children, params }) {
           <Nav lang={lang} menu={menu} t={textos[lang]} />
           <main id="contenido">
             {children}
-            <Instagram lang={lang} perfil={config.instagram} t={textos[lang]} />
+            <Instagram
+              lang={lang}
+              perfil={config.instagram}
+              proporcion={config.instagramRatio}
+              t={textos[lang]}
+            />
           </main>
           <Footer lang={lang} config={config} t={textos[lang]} />
         </div>

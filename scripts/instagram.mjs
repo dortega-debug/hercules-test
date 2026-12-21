@@ -16,7 +16,7 @@
 // Ese archivo NO lleva el permiso dentro, solo la fecha, y no va a git.
 
 import fs from "node:fs";
-import { comprobarToken, tipoDeToken } from "../lib/instagram-api.js";
+import { comprobarToken, tipoDeToken } from "../lib/instagram-api.mjs";
 import path from "node:path";
 
 const REGISTRO = path.join(process.cwd(), ".instagram.json");
@@ -38,8 +38,18 @@ const dias = (iso) => Math.floor((new Date(iso) - Date.now()) / DIA);
 if (!token) {
   console.log("Falta INSTAGRAM_TOKEN en .env.local.");
   console.log("");
-  console.log("Se saca en developers.facebook.com:");
-  console.log("  Tu app > Instagram > API setup with Instagram business login > Generate token");
+  console.log("Se saca en developers.facebook.com, en tu app, menú Instagram.");
+  console.log("Cuál de los dos aparece depende de cuándo se creó la app:");
+  console.log("");
+  console.log("  API setup with Unified login            apps de finales de oct/2026");
+  console.log("                                          en adelante. Da un token EAA...");
+  console.log("                                          que NO caduca. Pide que la cuenta");
+  console.log("                                          esté en un portafolio de negocio.");
+  console.log("");
+  console.log("  API setup with Instagram business login apps anteriores. Da un token");
+  console.log("                                          IGQ... que caduca a los 60 días.");
+  console.log("");
+  console.log("Los dos sirven: el sitio reconoce cuál es y le habla al servidor que toca.");
   process.exit(1);
 }
 

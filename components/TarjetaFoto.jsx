@@ -3,6 +3,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { enlace, foto, srcSet, estiloFoto } from "@/lib/utilidades";
 import { proporcionDe } from "@/lib/formato";
 import TextoLargo from "./TextoLargo";
+import FotosEnMarco from "./FotosEnMarco";
 
 // Tarjeta de foto con la información al pie.
 //
@@ -15,8 +16,8 @@ import TextoLargo from "./TextoLargo";
 // Todo campo es opcional. Sin texto queda una foto con título; sin foto,
 // una tarjeta de puro texto. En los dos casos se acomoda sola.
 const textos = {
-  es: { verMas: "Ver más", verMenos: "Ver menos" },
-  en: { verMas: "See more", verMenos: "See less" },
+  es: { verMas: "Ver más", verMenos: "Ver menos", foto: "Foto", fotos: "Fotos", anterior: "Anterior", siguiente: "Siguiente" },
+  en: { verMas: "See more", verMenos: "See less", foto: "Photo", fotos: "Photos", anterior: "Previous", siguiente: "Next" },
 };
 
 export default function TarjetaFoto({ blok }) {
@@ -24,7 +25,20 @@ export default function TarjetaFoto({ blok }) {
   const lang = blok._idioma || "es";
   const href = enlace(blok.link, lang);
   const fuera = href?.startsWith("http");
-  const conFoto = Boolean(blok.image?.filename);
+  // Una foto o varias. La galería usa el mismo motor que la portada y las
+  // fotos de venue, así que se comporta igual en todo el sitio en vez de
+  // ser una tercera versión parecida.
+  const sueltas = (blok.images || []).filter((f) => f?.filename);
+  const galeria = sueltas.length > 1;
+  const laFoto = blok.image?.filename ? blok.image : sueltas[0];
+  const conFoto = Boolean(laFoto?.filename) || galeria;
+
+  // Un desfase propio por tarjeta, sacado de su identificador. Sin esto,
+  // tres tarjetas en fila cambian de foto exactamente a la vez y la
+  // sección entera parpadea; escalonadas se lee mucho más tranquilo.
+  const desfase = ((blok._uid || "").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 3) * 900;
+
+  const proporcion = proporcionDe(blok.ratio, "aspect-[4/3]");
 
   const cuerpo = (
     <>
@@ -34,17 +48,32 @@ export default function TarjetaFoto({ blok }) {
         // lleva su propio marco. Así se lee como una pieza puesta dentro de
         // la tarjeta, no como una tarjeta que es una foto.
         <div className="p-[var(--espacio-tarjeta)] pb-0">
-          <div className={`pieza w-full bg-arena ${proporcionDe(blok.ratio, "aspect-[4/3]")}`}>
-            <img
-              src={foto(blok.image, 900)}
-              srcSet={srcSet(blok.image, [400, 700, 1000])}
+          {galeria ? (
+            <FotosEnMarco
+              fotos={sueltas.map((f) => ({
+                src: foto(f, 900),
+                srcSet: srcSet(f, [400, 700, 1000]),
+                alt: f.alt || "",
+                estilo: estiloFoto(f),
+              }))}
+              t={t}
+              proporcion={proporcion}
               sizes="(min-width: 1024px) 28vw, (min-width: 640px) 43vw, 72vw"
-              alt={blok.image.alt || ""}
-              style={estiloFoto(blok.image)}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/tarjeta:scale-[1.04] tactil:group-active/tarjeta:scale-[1.04]"
+              desfase={desfase}
             />
-          </div>
+          ) : (
+            <div className={`pieza w-full bg-arena ${proporcion}`}>
+              <img
+                src={foto(laFoto, 900)}
+                srcSet={srcSet(laFoto, [400, 700, 1000])}
+                sizes="(min-width: 1024px) 28vw, (min-width: 640px) 43vw, 72vw"
+                alt={laFoto.alt || ""}
+                style={estiloFoto(laFoto)}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out raton:group-hover/tarjeta:scale-[1.04] tactil:group-active/tarjeta:scale-[1.04]"
+              />
+            </div>
+          )}
         </div>
       )}
 

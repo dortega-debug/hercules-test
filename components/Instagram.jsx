@@ -1,6 +1,7 @@
 import Carril from "./Carril";
 import { tokenDeInstagram } from "@/lib/instagram-token";
 import { urlDeMedios } from "@/lib/instagram-api";
+import { proporcionDe } from "@/lib/formato";
 
 // Las fotos de Instagram en vivo, arriba del pie de página en todo el sitio.
 //
@@ -16,7 +17,7 @@ import { urlDeMedios } from "@/lib/instagram-api";
 //      INSTAGRAM_TOKEN=...
 //      Se saca en developers.facebook.com, con la cuenta de Instagram en
 //      modo profesional. Sirven las dos clases de token que da Meta hoy, y
-//      cuál es se reconoce solo (ver lib/instagram-api.js):
+//      cuál es se reconoce solo (ver lib/instagram-api.mjs):
 //        · EAA... de Unified login, el de las apps nuevas. NO caduca.
 //        · IGQ... de Instagram login, el de las apps viejas. Caduca a los
 //          60 días y hay que renovarlo, o el carrusel se vacía sin avisar.
@@ -101,7 +102,7 @@ async function desdeInstagram() {
   }
 }
 
-export default async function Instagram({ lang, perfil, t }) {
+export default async function Instagram({ lang, perfil, proporcion, t }) {
   const feed = (await desdeBehold()) || (await desdeInstagram());
   const posts = feed?.posts || [];
 
@@ -167,7 +168,17 @@ export default async function Instagram({ lang, perfil, t }) {
               src={p.img}
               alt={p.texto || "Publicación de Instagram"}
               loading="lazy"
-              className="pieza aspect-square w-full object-cover transition-opacity duration-300 group-hover:opacity-85"
+              // 4:5 por defecto, que es el vertical estándar de Instagram
+              // hoy. Antes estaba clavado a cuadrado, y eso recortaba por
+              // arriba y por abajo cada publicación vertical, que son casi
+              // todas: se perdía parte del cartel o de la lata.
+              //
+              // No se respeta la proporción real de cada foto porque la
+              // API no devuelve sus dimensiones; sin ellas, cada tarjeta
+              // mediría distinto y el carrusel quedaría dentado. Una
+              // proporción pareja, elegida desde Storyblok, es lo más
+              // cercano a "que se vean como en Instagram".
+              className={`pieza w-full object-cover transition-opacity duration-300 group-hover:opacity-85 ${proporcionDe(proporcion, "aspect-[4/5]")}`}
             />
           </a>
         ))}

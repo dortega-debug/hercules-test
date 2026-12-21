@@ -37,6 +37,7 @@ export default function HeroFotos({
   // viendo. El h1 sigue saliendo en el HTML inicial —los componentes de
   // cliente también se pintan en el servidor— así que Google lo lee igual.
   texto = null,
+  textoPorFoto = false,
 }) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
@@ -110,13 +111,25 @@ export default function HeroFotos({
 
   // El titular y el pie de la foto que se está viendo. La que no traiga
   // los suyos cae en los generales del bloque, que es como se veía antes.
-  const titulo = (texto && (fotos[actual]?.titulo || texto.titulo)) || "";
-  const leyenda = (texto && (fotos[actual]?.leyenda || texto.porDefecto)) || "";
+  // ¿Alguien escribió texto foto por foto? Si sí, manda eso y SOLO eso: una
+  // foto sin título propio sale pelona, sin heredar el de la página.
+  //
+  // Antes heredaba, y por eso no había manera de tener la primera foto con
+  // titular y las demás limpias: al dejarlas vacías reaparecía el texto
+  // general. Ahora vacío quiere decir vacío.
+  //
+  // El texto general sigue sirviendo para el caso de siempre: una portada
+  // sin diapositivas, donde las fotos solo se turnan de fondo.
+  const hayTextoPorFoto = textoPorFoto;
+  const deLaFoto = (campo, general) =>
+    (texto && (hayTextoPorFoto ? fotos[actual]?.[campo] : general)) || "";
+
+  const titulo = deLaFoto("titulo", texto?.titulo);
+  const leyenda = deLaFoto("leyenda", texto?.porDefecto);
 
   // Si ninguna foto tiene pie y el bloque tampoco, no se reserva espacio
   // para él: no tiene sentido dejar un hueco por algo que nunca se enseña.
-  const hayLeyendas =
-    Boolean(texto) && fotos.some((f) => f.leyenda) ? true : Boolean(texto?.porDefecto);
+  const hayLeyendas = Boolean(texto) && (hayTextoPorFoto ? fotos.some((f) => f.leyenda) : Boolean(texto?.porDefecto));
 
   return (
     <>
@@ -187,12 +200,14 @@ export default function HeroFotos({
                 // diferencia: justo el salto que se veía.
                 className="titulo-1 invisible col-start-1 row-start-1 max-w-[16ch] leading-none"
               >
-                {f.titulo || texto.titulo}
+                {hayTextoPorFoto ? f.titulo || "" : texto.titulo}
               </div>
             ))}
-            <h1 key={titulo} className="titulo-1 entra-suave col-start-1 row-start-1 max-w-[16ch]">
-              {titulo}
-            </h1>
+            {titulo && (
+              <h1 key={titulo} className="titulo-1 entra-suave col-start-1 row-start-1 max-w-[16ch]">
+                {titulo}
+              </h1>
+            )}
           </div>
 
           {hayLeyendas && (
@@ -203,7 +218,7 @@ export default function HeroFotos({
                   aria-hidden="true"
                   className="invisible col-start-1 row-start-1 max-w-[46ch] text-lg font-light"
                 >
-                  {f.leyenda || texto.porDefecto}
+                  {hayTextoPorFoto ? f.leyenda || "" : texto.porDefecto}
                 </p>
               ))}
               {leyenda && (

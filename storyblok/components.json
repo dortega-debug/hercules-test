@@ -140,6 +140,31 @@
         "type": "multilink",
         "pos": 15,
         "display_name": "Facturación (enlace a su página)"
+      },
+      "instagram_ratio": {
+        "type": "option",
+        "display_name": "Proporción de las fotos de Instagram",
+        "default_value": "",
+        "options": [
+          {
+            "name": "Vertical alta (4:5) — la de Instagram",
+            "value": ""
+          },
+          {
+            "name": "Cuadrada (1:1)",
+            "value": "cuadrada"
+          },
+          {
+            "name": "Vertical (3:4)",
+            "value": "vertical"
+          },
+          {
+            "name": "Horizontal (3:2)",
+            "value": "horizontal"
+          }
+        ],
+        "description": "Cómo se recortan las fotos del carrusel de Instagram, abajo de todas las páginas.",
+        "pos": 16
       }
     }
   },
@@ -988,6 +1013,12 @@
         "pos": 10,
         "display_name": "Disponible (si se desmarca, no aparece en el sitio)",
         "default_value": true
+      },
+      "shop": {
+        "type": "multilink",
+        "display_name": "Comprar (enlace propio)",
+        "description": "A dónde manda el botón Comprar de ESTA cerveza. Vacío usa el de la familia.",
+        "pos": 10
       },
       "ratio": {
         "type": "option",
@@ -2448,6 +2479,15 @@
           "images"
         ],
         "display_name": "Foto"
+      },
+      "images": {
+        "type": "multiasset",
+        "filetypes": [
+          "images"
+        ],
+        "display_name": "Galería (varias fotos)",
+        "description": "Con dos o más, la tarjeta las va pasando sola. Con una o ninguna usa la foto de arriba.",
+        "pos": null
       },
       "label": {
         "type": "text",
