@@ -1,5 +1,5 @@
 import { listarRutas } from "@/lib/contenido";
-import { idiomas } from "@/lib/i18n";
+import { idiomasActivos as idiomas } from "@/lib/i18n";
 import { sitio } from "@/lib/sitio";
 
 // El mapa del sitio para Google, en las dos versiones de cada página.

@@ -19,7 +19,6 @@ const textos = {
     verMas: "Ver más",
     anterior: "Anterior",
     siguiente: "Siguiente",
-    lasCervezas: "Las cervezas",
   },
   en: {
     estilo: "Style",
@@ -31,7 +30,6 @@ const textos = {
     verMas: "See more",
     anterior: "Previous",
     siguiente: "Next",
-    lasCervezas: "The beers",
   },
 };
 
@@ -180,13 +178,13 @@ export default async function FamiliaCervezas({ blok }) {
             cervezas={cervezas}
             textos={t}
             almacen={almacen}
-            cabecera={
-              conFranja ? (
-                <p className="etiqueta text-tenue">{t.lasCervezas}</p>
-              ) : (
-                cabecera
-              )
-            }
+            // Con franja de fotos arriba, el carrusel de cervezas va sin
+            // encabezado: solo sus flechas. Antes llevaba un "Las
+            // cervezas" que no decía nada —ya se ve que son cervezas— y
+            // repetía el nombre de la familia que está dos renglones
+            // arriba. Sin franja, el encabezado de la familia es el de
+            // este carrusel y sí hace falta.
+            cabecera={conFranja ? null : cabecera}
             bajoCabecera={conFranja ? null : descripcion}
           />
         </div>

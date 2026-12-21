@@ -9,10 +9,13 @@ function rutaEn(ruta, lang) {
   return `/${lang}${ruta.replace(/^\/(es|en)(?=\/|$)/, "")}`;
 }
 
-function SelectorIdioma({ ruta, lang, t }) {
+// Con un solo idioma encendido no hay nada que elegir: el selector se va
+// entero en vez de quedarse un "ES" suelto que no hace nada al picarlo.
+function SelectorIdioma({ ruta, lang, t, activos = idiomas }) {
+  if (activos.length < 2) return null;
   return (
     <ul aria-label={t.idioma} className="etiqueta flex gap-3">
-      {idiomas.map((l) => (
+      {activos.map((l) => (
         <li key={l}>
           <Link
             href={rutaEn(ruta, l)}
@@ -251,7 +254,7 @@ function EntradaCelular({ item, ruta, cerrar }) {
 // Menú fijo arriba, con el logo al centro.
 // Celular: ES/EN a la izquierda, logo al centro, menú hamburguesa a la derecha.
 // Laptop: enlaces a la izquierda, logo al centro, ES/EN a la derecha.
-export default function Nav({ lang, menu, t }) {
+export default function Nav({ lang, menu, t, activos }) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const barra = useRef(null);
@@ -313,7 +316,7 @@ export default function Nav({ lang, menu, t }) {
             </ul>
           </nav>
           <div className="xl:hidden">
-            <SelectorIdioma ruta={ruta} lang={lang} t={t} />
+            <SelectorIdioma ruta={ruta} lang={lang} t={t} activos={activos} />
           </div>
         </div>
 
@@ -335,7 +338,7 @@ export default function Nav({ lang, menu, t }) {
 
         <div>
           <div className="hidden xl:block">
-            <SelectorIdioma ruta={ruta} lang={lang} t={t} />
+            <SelectorIdioma ruta={ruta} lang={lang} t={t} activos={activos} />
           </div>
           <button
             type="button"

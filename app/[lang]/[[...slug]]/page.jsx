@@ -4,7 +4,7 @@ import { enBorrador } from "@/lib/storyblok-datos";
 import { cargarHistoria } from "@/lib/contenido";
 import { prepararEnlaces } from "@/lib/utilidades";
 import { notFound } from "next/navigation";
-import { esIdioma, idiomas, textos } from "@/lib/i18n";
+import { esIdioma, idiomas, idiomasActivos, textos } from "@/lib/i18n";
 import EnConstruccion from "@/components/EnConstruccion";
 
 // Red de seguridad: si el webhook de Storyblok no avisara que algo cambió,
@@ -63,7 +63,10 @@ export async function generateMetadata({ params, searchParams }) {
     // existe la misma en el otro idioma
     alternates: {
       canonical: `/${lang}${ruta}`,
-      languages: Object.fromEntries(idiomas.map((l) => [l, `/${l}${ruta}`])),
+      // Solo se anuncian los idiomas encendidos: si el inglés está apagado,
+      // decirle a Google que existe una versión en /en que redirige a /es
+      // es mandarlo a dar una vuelta para nada.
+      languages: Object.fromEntries(idiomasActivos.map((l) => [l, `/${l}${ruta}`])),
     },
     openGraph: {
       title: titulo,

@@ -34,7 +34,7 @@ import Instagram from "@/components/Instagram";
 import VolverArriba from "@/components/VolverArriba";
 import { cargarConfig } from "@/lib/contenido";
 import { enlace } from "@/lib/utilidades";
-import { esIdioma, idiomas, textos } from "@/lib/i18n";
+import { esIdioma, idiomas, idiomasActivos, textos } from "@/lib/i18n";
 import { sitio } from "@/lib/sitio";
 
 export function generateStaticParams() {
@@ -106,7 +106,7 @@ export default async function Layout({ children, params }) {
             separadas un poco de la orilla de la pantalla, que corren sin
             cortarse desde el menú hasta el pie de página. */}
         <div className="marco">
-          <Nav lang={lang} menu={menu} t={textos[lang]} />
+          <Nav lang={lang} menu={menu} t={textos[lang]} activos={idiomasActivos} />
           <main id="contenido">
             {children}
             <Instagram

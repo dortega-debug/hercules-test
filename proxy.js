@@ -2,12 +2,32 @@ import { NextResponse } from "next/server";
 
 const idiomas = ["es", "en"];
 
+// Los que están encendidos. Si alguien llega a /en con el inglés apagado
+// —un enlace viejo, un resultado de Google, alguien que lo escribió— se le
+// manda a la misma página en español en vez de enseñarle algo a medio
+// traducir. Es una redirección temporal (307): el día que se encienda el
+// inglés, esa dirección vuelve a ser la buena y nadie se quedó con la
+// permanente guardada en el navegador.
+const activos = (() => {
+  const puestos = (process.env.SITIO_IDIOMAS || "")
+    .split(",")
+    .map((x) => x.trim().toLowerCase())
+    .filter((x) => idiomas.includes(x));
+  return puestos.length ? puestos : idiomas;
+})();
+
 // Cada página vive bajo /es o /en. Si alguien entra sin idioma
 // (por ejemplo a "/" o "/hotel"), lo mandamos al que corresponde:
 // el último que eligió, o el de su navegador.
 export function proxy(request) {
   const { pathname } = request.nextUrl;
   const actual = idiomas.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+
+  if (actual && !activos.includes(actual)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(`/${actual}`, `/${activos[0]}`) || `/${activos[0]}`;
+    return NextResponse.redirect(url, 307);
+  }
 
   if (actual) {
     const respuesta = NextResponse.next();
@@ -19,7 +39,8 @@ export function proxy(request) {
 
   const guardado = request.cookies.get("idioma")?.value;
   const navegador = request.headers.get("accept-language")?.toLowerCase().startsWith("en") ? "en" : "es";
-  const lang = idiomas.includes(guardado) ? guardado : navegador;
+  const preferido = activos.includes(guardado) ? guardado : navegador;
+  const lang = activos.includes(preferido) ? preferido : activos[0];
 
   const url = request.nextUrl.clone();
   url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
