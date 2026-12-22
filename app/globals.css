@@ -771,9 +771,15 @@ footer .boton-secundario:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Los 2.5rem se quedan aunque ya no se vea el círculo: es el área que hay
+     que poder picar con el dedo sin fallar. Un ícono de 20 px suelto es un
+     blanco demasiado chico en un teléfono. */
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-crema) 40%, transparent);
+  /* Sin borde: antes cada logo iba encerrado en un aro, y con los logos
+     oficiales puestos se veía recargado —un círculo dentro de otro, en el
+     caso de Facebook—. El redondeo se queda solo para darle forma al velo
+     que aparece al pasar el cursor, abajo. */
   border-radius: 9999px;
   color: var(--color-crema);
   transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
@@ -784,11 +790,10 @@ footer .boton-secundario:focus-visible {
 }
 /* Al pasar el cursor NO se invierte, a diferencia de los demás botones:
    invertirlo obligaría a cambiarle el color al logo de Facebook, y sus
-   reglas de marca lo prohíben. En vez de eso se marca el borde y se pone
-   un velo tenue detrás. El logo se queda como su dueño lo publicó. */
+   reglas de marca lo prohíben. En vez de eso aparece un velo tenue DETRÁS
+   del logo. El logo no se toca: ni color, ni opacidad, ni tamaño. */
 @media (hover: hover) and (pointer: fine) {
   .boton-red:hover {
-    border-color: var(--color-crema);
     background-color: color-mix(in srgb, var(--color-crema) 14%, transparent);
   }
 }
