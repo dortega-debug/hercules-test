@@ -36,6 +36,7 @@ import { cargarConfig } from "@/lib/contenido";
 import { enlace } from "@/lib/utilidades";
 import { esIdioma, idiomas, idiomasActivos, textos } from "@/lib/i18n";
 import { sitio } from "@/lib/sitio";
+import { grafoDe, comoTexto } from "@/lib/datos-estructurados";
 
 export function generateStaticParams() {
   return idiomas.map((lang) => ({ lang }));
@@ -95,6 +96,14 @@ export default async function Layout({ children, params }) {
   return (
     <html lang={lang} className={`${texto.variable} ${titulos.variable}`}>
       <body>
+        {/* La ficha de identidad para Google: quién es la cervecería, dónde
+            está y cuáles son sus perfiles oficiales. No se ve en pantalla.
+            Ver lib/datos-estructurados.js. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: comoTexto(grafoDe(config, lang)) }}
+        />
+
         {/* Para quien navega con teclado: el primer tabulador ofrece saltarse
             el menú completo y caer directo en el contenido. Está escondido
             hasta que se le pone el foco. */}

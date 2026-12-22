@@ -17,6 +17,7 @@ export default function FotosEnMarco({
   sizes = "100vw",
   espera = 3000,
   desfase = 0,
+  soloEnFoco = false,
 }) {
   if (!fotos?.length) return null;
 
@@ -26,7 +27,15 @@ export default function FotosEnMarco({
     <div
       className={`pieza relative w-full touch-pan-y overflow-hidden bg-arena ${proporcion}`}
     >
-      <HeroFotos fotos={fotos} t={t} marco espera={espera} desfase={desfase} sizes={sizes} />
+      <HeroFotos
+        fotos={fotos}
+        t={t}
+        marco
+        espera={espera}
+        desfase={desfase}
+        soloEnFoco={soloEnFoco}
+        sizes={sizes}
+      />
 
       {/* Una sombra muy suave abajo: los puntos son color crema y sobre una
           foto clara desaparecían. Solo cubre el quinto de abajo, así que la

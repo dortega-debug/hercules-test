@@ -20,22 +20,89 @@
         {
           "_uid": "c3967ec7-3d8c-47e4-bd9e-78a4654966cc",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Dónde está la Compañía Cervecera Hércules?"
-        },
-        {
-          "_uid": "ee3aa6b2-edf6-4bf9-8169-5074ec742d38",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Cuál es la historia de la cervecería?"
+          "pregunta": "¿Dónde está la Compañía Cervecera Hércules?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Estamos ubicados en el histórico Barrio Hércules en Querétaro, México."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Con dirección en Av. Hércules Ote. #1, Col. Hércules, C.P. 76069."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "01785910-bcc1-42df-8eb7-e2aebf35571b",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Puedo visitar la fábrica?"
+          "pregunta": "¿Puedo visitar la fábrica?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sí, puedes visitarnos en el Jardín Hércules cualquier día, dentro de nuestros horarios de operación y sin reservación."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "423813ea-3970-4e00-a24c-04b60a971b07",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Ofrecen recorridos o tours?"
+          "pregunta": "¿Ofrecen recorridos o tours?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sí, para los recorridos de la cervecería es necesario reservar a través de "
+                  },
+                  {
+                    "type": "text",
+                    "text": "tours-guiados.cervecerahercules.mx",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://tours-guiados.cervecerahercules.mx/",
+                          "uuid": null,
+                          "anchor": null,
+                          "custom": {},
+                          "target": "_blank",
+                          "linktype": "url"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -48,27 +115,61 @@
         {
           "_uid": "ac96e23d-c09f-47d7-8abf-1049e2acebaf",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Dónde puedo comprar cerveza Hércules?"
+          "pregunta": "¿Dónde puedo comprar cerveza Hércules?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En cualquiera de nuestros venues en Querétaro y Ciudad de México. También encuentras nuestros estilos de línea en los establecimientos de Grupo La Comer, Fresko y City Market dentro de la República Mexicana. Así como en Grupo H-E-B en el Bajío."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "db7d43d0-99d1-40b2-90f6-f90240f519f4",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Hacen envíos a domicilio?"
-        },
-        {
-          "_uid": "d63721c7-c573-4392-a3dd-9510a63c7cdf",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Qué estilos de cerveza producen?"
-        },
-        {
-          "_uid": "e0c9f2a4-5a3f-4629-991b-ff4602a0c5a8",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Dónde puedo encontrar sus cervezas?"
-        },
-        {
-          "_uid": "67615d04-91d7-4f6c-8f94-a7c69bc112a9",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Tienen cervezas de temporada o ediciones especiales?"
+          "pregunta": "¿Hacen envíos a domicilio?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hacemos envíos a domicilio únicamente en Querétaro y Ciudad de México a través de "
+                  },
+                  {
+                    "type": "text",
+                    "text": "almacenhercules.mx",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://www.almacenhercules.mx",
+                          "uuid": null,
+                          "anchor": null,
+                          "custom": {},
+                          "target": "_blank",
+                          "linktype": "url"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -81,27 +182,148 @@
         {
           "_uid": "71ab8d33-e9dc-4a61-b8c0-7431906b27e0",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Dónde está el Jardín de Cerveza Hércules?"
+          "pregunta": "¿Dónde está el Jardín de Cerveza Hércules?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El Jardín se encuentra dentro de la Fábrica Hércules, donde también coexisten la Cervecería, el Salón Salvaje, el Hotel Hércules y la Taberna Hércules."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Con ubicación en Av. Hércules Ote. #1, Col. Hércules, C.P. 76069."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "7e80ca35-f358-431c-82a1-46fd597d598a",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Necesito reservación para visitar sus espacios?"
+          "pregunta": "¿Necesito reservación para visitar sus espacios?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No hacemos reservaciones en ninguno de nuestros venues."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "c2564992-0244-4c88-95c1-4dd74de5db45",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Puedo organizar un evento en sus instalaciones?"
+          "pregunta": "¿Puedo organizar un evento en sus instalaciones?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sí, es posible realizar algunos eventos. Para reuniones corporativas escribe a "
+                  },
+                  {
+                    "type": "text",
+                    "text": "eventos@jchercules.mx",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:eventos@jchercules.mx",
+                          "uuid": null,
+                          "anchor": null,
+                          "custom": {},
+                          "target": "_self",
+                          "linktype": "email"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ", y para eventos privados comunícate directamente con la gerencia de ventas del Hotel Hércules, con Claudia Sotelo: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "claudia.sotelo@hotelhercules.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:claudia.sotelo@hotelhercules.com",
+                          "uuid": null,
+                          "anchor": null,
+                          "custom": {},
+                          "target": "_self",
+                          "linktype": "email"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "699a9384-37fb-41a1-8d60-9f550681c7bc",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Dónde puedo consultar la cartelera de eventos?"
+          "pregunta": "¿Dónde puedo consultar la cartelera de eventos?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Aquí, en la sección de cartelera. También te invitamos a seguir la cuenta de Instagram de @salonsalvaje para enterarte de las actividades."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "5ce67b93-0e0b-4393-b9d6-d6ad336868bf",
           "component": "acordeon_item",
-          "pregunta": "⁠⁠¿Son pet friendly?"
+          "pregunta": "¿Son pet friendly?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "En la Fábrica Hércules no aceptamos mascotas (Jardín, Salón Salvaje, Taberna Hércules y Hotel Hércules). En nuestros demás venues sí somos pet friendly: Almacén Hércules, Tiendas Hércules, Lagerbar y Barra Hércules."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -112,57 +334,61 @@
       "title": "Sobre la tienda en línea",
       "items": [
         {
-          "_uid": "1e567298-1361-4da9-b98f-ef1b29cac794",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿A qué lugares hacen envíos?"
-        },
-        {
           "_uid": "9c08b91a-9592-4f7c-ac3d-d6852f14a533",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Cuánto cuesta el envío?"
+          "pregunta": "¿Cuánto cuesta el envío?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No tiene costo."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "5b3a375e-668d-48b9-ac38-30dd156e72bb",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Cuánto tarda en llegar mi pedido?"
-        },
-        {
-          "_uid": "cede3ce9-5cb3-40d5-a346-cce56a943f32",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Qué métodos de pago aceptan?"
+          "pregunta": "¿Cuánto tarda en llegar mi pedido?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "El envío es programado al día siguiente de realizar el pedido; también puedes elegir la fecha que te convenga."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "_uid": "c70e7f9f-f4f3-4dfd-9a6b-6494dc4f9321",
           "component": "acordeon_item",
-          "pregunta": "⁠¿Puedo cancelar o devolver mi pedido?"
-        }
-      ]
-    },
-    {
-      "_uid": "399b0255-5a24-4e92-bbb5-60ed5463d735",
-      "component": "acordeon",
-      "anchor": "sobre-el-hotel",
-      "title": "Sobre el hotel",
-      "items": [
-        {
-          "_uid": "8b336e27-b7f5-41a7-be0b-5b8d6084dfe7",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Cómo puedo reservar una habitación?"
-        },
-        {
-          "_uid": "5f869059-1380-40e2-94b0-ed85b0b6c6b6",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Cuáles son los horarios de entrada y salida?"
-        },
-        {
-          "_uid": "436fa417-00b3-4cc0-9ff4-4bce92e9fb4c",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿El hotel cuenta con estacionamiento?"
-        },
-        {
-          "_uid": "07b92a59-b672-4cdd-90ba-a4c8f000c71d",
-          "component": "acordeon_item",
-          "pregunta": "⁠¿Puedo visitar el hotel sin hospedarme?"
+          "pregunta": "¿Puedo cancelar o devolver mi pedido?",
+          "respuesta": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sí, es posible cancelar tu pedido mediante la cadena de correos que te llegarán una vez realizado, o bien puedes escribirnos directamente en nuestras redes sociales para poder ayudarte."
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     }

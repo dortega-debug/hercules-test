@@ -33,10 +33,6 @@ export default function TarjetaFoto({ blok }) {
   const laFoto = blok.image?.filename ? blok.image : sueltas[0];
   const conFoto = Boolean(laFoto?.filename) || galeria;
 
-  // Un desfase propio por tarjeta, sacado de su identificador. Sin esto,
-  // tres tarjetas en fila cambian de foto exactamente a la vez y la
-  // sección entera parpadea; escalonadas se lee mucho más tranquilo.
-  const desfase = ((blok._uid || "").split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 3) * 900;
 
   const proporcion = proporcionDe(blok.ratio, "aspect-[4/3]");
 
@@ -59,7 +55,12 @@ export default function TarjetaFoto({ blok }) {
               t={t}
               proporcion={proporcion}
               sizes="(min-width: 1024px) 28vw, (min-width: 640px) 43vw, 72vw"
-              desfase={desfase}
+              // Solo se mueve la tarjeta que se está mirando. Antes se
+              // movían todas, escalonadas para que no parpadearan a la vez,
+              // pero repartir el desorden no lo quita: con tres o cuatro
+              // galerías en la misma pantalla cambiando a destiempo, la
+              // sección entera se siente inquieta.
+              soloEnFoco
             />
           ) : (
             <div className={`pieza w-full bg-arena ${proporcion}`}>

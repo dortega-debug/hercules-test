@@ -91,8 +91,13 @@ function CorreoDirecto({ config, lang, t }) {
   return (
     <div>
       <p className="text-sm opacity-80">{t.boletinSinServicio}</p>
+      {/* El botón dice lo mismo tanto si el boletín está conectado como si
+          no: lo que la persona quiere es suscribirse, y le da igual si por
+          detrás eso es un formulario o un correo. Antes decía "Contacto",
+          que sonaba a otra cosa, o el correo entero, que como etiqueta de
+          botón se lee fatal. */}
       <a href={href} className="boton mt-3 [hyphens:none]">
-        {correo || t.contacto}
+        {t.suscribirme}
       </a>
     </div>
   );

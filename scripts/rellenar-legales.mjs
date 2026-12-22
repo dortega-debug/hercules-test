@@ -13,12 +13,15 @@
 //   3. Si solo tiene relleno, le pone el cuerpo nuevo (acordeones + texto)
 //   4. Si ya le habían puesto foto a la portada, la respeta
 //   5. La deja como BORRADOR: nadie ve nada hasta que ustedes publiquen
+//      (con --publicar la deja publicada de una vez)
 //
 // No sube ni cambia ninguna foto. No toca ninguna otra página.
 //
 // Uso:  npm run legales              (solo muestra lo que haría)
 //       npm run legales -- --si      (lo guarda, como borrador)
+//       npm run legales -- --si --publicar (lo guarda y lo publica)
 //       npm run legales -- --si --forzar   (pisa aunque haya texto propio)
+//       npm run legales -- --solo terminos,privacidad   (solo esas páginas)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -43,6 +46,18 @@ if (!TOKEN || !ESPACIO) {
 const HOST = process.env.STORYBLOK_MAPI_HOST || HOSTS[REGION] || HOSTS.eu;
 const guardar = process.argv.includes("--si");
 const forzar = process.argv.includes("--forzar");
+const publicar = process.argv.includes("--publicar");
+
+// Con qué páginas trabajar. Sin esto, cualquier operación es las tres o
+// ninguna, y no siempre conviene: reemplazar términos y privacidad es
+// cambiar relleno por el texto bueno, pero reemplazar preguntas frecuentes
+// cambia respuestas de ejemplo por nada, porque todavía no las tenemos.
+// Peor es dejar el acordeón vacío que dejarlo con un ejemplo que se nota.
+const solo = (() => {
+  const i = process.argv.indexOf("--solo");
+  if (i === -1 || !process.argv[i + 1]) return null;
+  return process.argv[i + 1].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+})();
 
 const PAGINAS = [
   { slug: "terminos-y-condiciones", nombre: "Términos y condiciones" },
@@ -124,8 +139,10 @@ function respaldar(slug, story) {
 
 async function main() {
   console.log(guardar ? "Guardando cambios.\n" : "Vista previa: no se va a guardar nada.\n");
+  let hechas = 0;
 
   for (const pagina of PAGINAS) {
+    if (solo && !solo.some((x) => pagina.slug.includes(x) || pagina.nombre.toLowerCase().includes(x))) continue;
     console.log(`${pagina.nombre}`);
 
     const archivo = `storyblok/paginas/${pagina.slug}.json`;
@@ -188,12 +205,29 @@ async function main() {
 
     await api("PUT", `/stories/${story.id}`, {
       story: { ...story, content: { ...story.content, body: cuerpoNuevo } },
-      publish: 0,
+      publish: publicar ? 1 : 0,
     });
-    console.log("   ✓ actualizada COMO BORRADOR\n");
+    console.log(publicar ? "   ✓ actualizada y PUBLICADA\n" : "   ✓ actualizada COMO BORRADOR\n");
+    hechas += 1;
   }
 
-  if (!guardar) console.log("Para guardarlo:  npm run legales -- --si");
+  if (!guardar) {
+    console.log("Para guardarlo:  npm run legales -- --si");
+    return;
+  }
+
+  // Guardar no es lo mismo que publicar, y esta es la confusión más fácil
+  // de tener: el sitio puede estar leyendo la versión publicada, y
+  // entonces un borrador guardado no se ve por ningún lado. Parece que el
+  // comando no hizo nada cuando sí lo hizo.
+  if (hechas && !publicar) {
+    console.log(`Listo: ${hechas} página(s) actualizadas, GUARDADAS COMO BORRADOR.`);
+    console.log("");
+    console.log("Si el sitio lee la versión publicada, todavía NO vas a ver nada.");
+    console.log("Dos caminos:");
+    console.log("  · revisarlas en Storyblok y darles Publicar a mano, o");
+    console.log("  · npm run legales -- --si --publicar");
+  }
 }
 
 main().catch((e) => {

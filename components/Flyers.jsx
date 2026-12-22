@@ -115,8 +115,21 @@ export default function Flyers({ eventos, t, cabecera, etiqueta, ratio }) {
                 ev.diaSemana && <p className="etiqueta">{ev.diaSemana}</p>
               )}
 
-              {ev.title && <h3 className="titulo-3 mt-3">{ev.title}</h3>}
-              {ev.place && <p className="etiqueta mt-2 text-tenue">{ev.place}</p>}
+              {/* Dos renglones reservados para el título y dos para el
+                  lugar, aunque solo ocupen uno.
+
+                  Sin esto, un evento de título corto y otro de título largo
+                  arrancan su lugar y su descripción a alturas distintas, y
+                  puestos uno al lado del otro en la cartelera se nota: todo
+                  baila. Medido con títulos reales, el lugar se movía 22 px
+                  de una ficha a otra.
+
+                  Es un mínimo, no un máximo: un título de tres renglones
+                  cabe igual y empuja lo de abajo, solo que entonces esa
+                  ficha sí quedará desalineada. Se prefiere eso a cortarle
+                  el nombre a un evento. */}
+              {ev.title && <h3 className="titulo-3 mt-3 min-h-[3lh] md:min-h-[2lh]">{ev.title}</h3>}
+              {ev.place && <p className="etiqueta mt-2 min-h-[2lh] text-tenue">{ev.place}</p>}
 
               <span className="mt-auto pt-5">
                 <span className="boton">{t.verMas}</span>

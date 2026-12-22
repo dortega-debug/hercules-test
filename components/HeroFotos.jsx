@@ -38,9 +38,20 @@ export default function HeroFotos({
   // cliente también se pintan en el servidor— así que Google lo lee igual.
   texto = null,
   textoPorFoto = false,
+  // Si es true, estas fotos solo se turnan mientras alguien está mirando
+  // ESTE carrusel: el cursor encima en escritorio, o la tarjeta ocupando la
+  // pantalla en celular.
+  //
+  // Es para las rejillas de tarjetas con galería. Cuando todas se turnan a
+  // la vez, tres o cuatro fotos cambiando a destiempo en la misma pantalla
+  // compiten entre sí y la sección entera parece inquieta. Escalonarlas no
+  // lo arregla: solo reparte el desorden.
+  soloEnFoco = false,
 }) {
   const [actual, setActual] = useState(0);
   const [enUso, setEnUso] = useState(false);
+  // Solo para los carruseles que piden "únicamente el que está en foco".
+  const [enFoco, setEnFoco] = useState(false);
   const [arrancado, setArrancado] = useState(desfase === 0);
   const varias = fotos.length > 1;
   const ancla = useRef(null);
@@ -59,18 +70,40 @@ export default function HeroFotos({
   // donde hay quince fotos y la gente las está mirando con calma; que se
   // le vaya la que estaba viendo molesta más de lo que ayuda.
   useEffect(() => {
-    if (!varias || enUso || !arrancado || !espera) return;
+    // Con soloEnFoco, el cursor encima enciende en vez de apagar: es el
+    // único que debe moverse. Sin él, manda la pausa de siempre.
+    if (!varias || !arrancado || !espera) return;
+    if (soloEnFoco ? !enFoco : enUso) return;
     const id = setTimeout(() => setActual((x) => (x + 1) % fotos.length), espera);
     return () => clearTimeout(id);
-  }, [actual, varias, enUso, arrancado, fotos.length, espera]);
+  }, [actual, varias, enUso, enFoco, soloEnFoco, arrancado, fotos.length, espera]);
+
+  // En celular no hay cursor, así que "en foco" es otra cosa: la tarjeta
+  // ocupando buena parte de la pantalla. Se mira con un observador en vez de
+  // con eventos de puntero, y como las tarjetas van apiladas, en la práctica
+  // solo una lo cumple a la vez. Que es justo lo que se busca: la que estás
+  // viendo se mueve, las demás esperan su turno.
+  useEffect(() => {
+    if (!soloEnFoco || !varias) return;
+    const zona = ancla.current?.parentElement;
+    if (!zona || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(hover: hover)").matches) return;
+
+    const observador = new IntersectionObserver(
+      ([entrada]) => setEnFoco(entrada.isIntersecting),
+      { threshold: 0.6 },
+    );
+    observador.observe(zona);
+    return () => observador.disconnect();
+  }, [soloEnFoco, varias]);
 
   // Se detiene mientras la portada está "en uso": cursor encima, dedo sobre
   // la foto o foco del teclado dentro. Al salir, sigue sola.
   useEffect(() => {
     const zona = ancla.current?.parentElement;
     if (!zona || !varias) return;
-    const entra = () => setEnUso(true);
-    const sale = () => setEnUso(false);
+    const entra = () => { setEnUso(true); setEnFoco(true); };
+    const sale = () => { setEnUso(false); setEnFoco(false); };
     const eventos = [
       ["pointerenter", entra],
       ["pointerleave", sale],
@@ -131,6 +164,22 @@ export default function HeroFotos({
 
   const titulo = deLaFoto("titulo", texto?.titulo);
   const leyenda = deLaFoto("leyenda", texto?.porDefecto);
+
+  // El texto se desvanece en vez de desaparecer de golpe.
+  //
+  // Con unas fotos con titular y otras sin él, quitar el elemento en cuanto
+  // la foto cambia hace que el texto se corte en seco mientras la imagen
+  // todavía se está fundiendo. Dos ritmos distintos a la vez, y se nota.
+  //
+  // Aquí se guarda el último texto que hubo y se sigue enseñando mientras
+  // se apaga. Así el texto se va al mismo ritmo que entra, y lo que se
+  // desvanece es lo que se estaba leyendo, no un hueco.
+  const [visto, setVisto] = useState({ titulo, leyenda });
+  const hayTexto = Boolean(titulo || leyenda);
+
+  useEffect(() => {
+    if (hayTexto) setVisto({ titulo, leyenda });
+  }, [titulo, leyenda, hayTexto]);
 
   // Si ninguna foto tiene pie y el bloque tampoco, no se reserva espacio
   // para él: no tiene sentido dejar un hueco por algo que nunca se enseña.
@@ -208,11 +257,15 @@ export default function HeroFotos({
                 {hayTextoPorFoto ? f.titulo || "" : texto.titulo}
               </div>
             ))}
-            {titulo && (
-              <h1 key={titulo} className="titulo-1 entra-suave col-start-1 row-start-1 max-w-[16ch]">
-                {titulo}
-              </h1>
-            )}
+            <h1
+              key={visto.titulo}
+              aria-hidden={!hayTexto}
+              className={`titulo-1 entra-suave col-start-1 row-start-1 max-w-[16ch] motion-safe:transition-opacity motion-safe:duration-[1200ms] ${
+                hayTexto ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {visto.titulo}
+            </h1>
           </div>
 
           {hayLeyendas && (
@@ -226,12 +279,15 @@ export default function HeroFotos({
                   {hayTextoPorFoto ? f.leyenda || "" : texto.porDefecto}
                 </p>
               ))}
-              {leyenda && (
+              {visto.leyenda && (
                 <p
-                  key={leyenda}
-                  className="entra-suave col-start-1 row-start-1 max-w-[46ch] text-lg font-light"
+                  key={visto.leyenda}
+                  aria-hidden={!hayTexto}
+                  className={`entra-suave col-start-1 row-start-1 max-w-[46ch] text-lg font-light motion-safe:transition-opacity motion-safe:duration-[1200ms] ${
+                    hayTexto ? "opacity-100" : "opacity-0"
+                  }`}
                 >
-                  {leyenda}
+                  {visto.leyenda}
                 </p>
               )}
             </div>

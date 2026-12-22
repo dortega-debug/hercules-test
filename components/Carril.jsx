@@ -1,5 +1,5 @@
 "use client";
-import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Children, useCallback, useEffect, useRef, useState } from "react";
 
 // Pista horizontal: en celular se desliza con el dedo, en laptop también con
 // las flechas. No se mueve sola; avanza solo cuando alguien la mueve.
@@ -42,14 +42,8 @@ export default function Carril({
   const pista = useRef(null);
   const [cabenTodos, setCabenTodos] = useState(false);
 
-  // Cuántas tarjetas se han pasado del principio al final
-  const [giro, setGiro] = useState(0);
-  // Lo que falta por hacer en cuanto el navegador dibuje el nuevo orden
-  const pendiente = useRef(null);
-
   const tarjetas = Children.toArray(children);
   const cuantas = tarjetas.length;
-  const enOrden = giro === 0 ? tarjetas : [...tarjetas.slice(giro), ...tarjetas.slice(0, giro)];
 
   // Si todo cabe en pantalla no hay nada que desplazar: las flechas estorban
   // y se esconden. Se vuelve a mirar al cambiar el tamaño de la ventana.
@@ -77,22 +71,6 @@ export default function Carril({
     return primera ? primera.getBoundingClientRect().width : el.clientWidth * 0.8;
   };
 
-  // Ya con el orden nuevo dibujado: primero se coloca el scroll donde estaba
-  // visualmente (sin animación, por eso "instant"), y hasta el fotograma
-  // siguiente se anima el paso. Si se hicieran juntos, el navegador junta
-  // los dos movimientos en uno y se vería el salto.
-  useLayoutEffect(() => {
-    const trabajo = pendiente.current;
-    const el = pista.current;
-    if (!trabajo || !el) return;
-    pendiente.current = null;
-
-    el.scrollTo({ left: trabajo.desde, behavior: "instant" });
-    requestAnimationFrame(() => {
-      el.scrollBy({ left: trabajo.direccion * trabajo.paso, behavior: "smooth" });
-    });
-  }, [giro]);
-
   const mover = useCallback(
     (direccion) => {
       const el = pista.current;
@@ -112,18 +90,23 @@ export default function Carril({
         return;
       }
 
-      // Hay que dar la vuelta. Con una sola tarjeta no hay a dónde.
+      // Se llegó al extremo: se vuelve al otro, deslizando.
+      //
+      // Antes esto fingía un carrusel infinito: movía la primera tarjeta al
+      // final en el DOM, recolocaba el scroll de un salto sin animación y
+      // animaba un paso, todo en tres fotogramas seguidos. Cuando sale bien
+      // es más bonito —no se ve el viaje de vuelta— pero depende de que los
+      // tres pasos ocurran en el orden previsto, y en un teléfono de verdad
+      // compiten con el scroll por inercia, con el ajuste por imán y con que
+      // React esté moviendo nodos al mismo tiempo. Ahí es donde se trababa y
+      // aparecía la pista en blanco.
+      //
+      // Esto no se puede romper igual: el DOM no cambia, el scroll nunca
+      // sale del contenido que existe, y es una sola orden al navegador en
+      // vez de tres pasos coordinados. Se ve el regreso al principio, que es
+      // menos vistoso pero siempre hace lo mismo.
       if (cuantas < 2) return;
-
-      pendiente.current = {
-        direccion,
-        paso,
-        // Avanzando, el contenido se recorre una tarjeta a la izquierda, así
-        // que el scroll tiene que bajar lo mismo para que se vea igual.
-        // Retrocediendo es al revés.
-        desde: direccion > 0 ? Math.max(0, fin - paso) : paso,
-      };
-      setGiro((g) => (g + (direccion > 0 ? 1 : cuantas - 1)) % cuantas);
+      el.scrollTo({ left: direccion > 0 ? 0 : fin, behavior: "smooth" });
     },
     [cuantas],
   );
@@ -184,7 +167,7 @@ export default function Carril({
           aire ? "mt-[var(--espacio-linea)]" : ""
         } ${anchos}`}
       >
-        {enOrden}
+        {tarjetas}
       </div>
     </div>
   );
