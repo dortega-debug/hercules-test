@@ -24,7 +24,10 @@
     "porque": "node --env-file=.env.local scripts/porque.mjs",
     "entorno": "node scripts/entorno.mjs",
     "legales": "node --env-file=.env.local scripts/rellenar-legales.mjs",
-    "idiomas": "node --env-file=.env.local scripts/idiomas.mjs"
+    "idiomas": "node --env-file=.env.local scripts/idiomas.mjs",
+    "traducir": "node --env-file=.env.local scripts/traducir.mjs",
+    "cervezas": "node --env-file=.env.local scripts/cervezas.mjs",
+    "publicar": "node --env-file=.env.local scripts/publicar.mjs"
   },
   "dependencies": {
     "@storyblok/react": "^7.3.1",

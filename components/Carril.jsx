@@ -112,36 +112,46 @@ export default function Carril({
     return copia.getBoundingClientRect().left - primera.getBoundingClientRect().left;
   };
 
-  // Deja el scroll dentro de la primera vuelta, sin animación. Invisible:
-  // en la posición de llegada se ve exactamente lo mismo que en la de salida.
-  const acomodar = useCallback((el) => {
-    const vuelta = vueltaDe(el);
-    if (vuelta > 0 && el.scrollLeft >= vuelta) {
-      el.scrollTo({ left: el.scrollLeft - vuelta, behavior: "instant" });
-      return true;
-    }
-    return false;
-    // vueltaDe solo depende de cuantas
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cuantas]);
+  // Posición equivalente dentro de la primera vuelta.
+  const dentroDeLaPrimera = (x, vuelta) => {
+    if (!(vuelta > 0)) return x;
+    let v = x;
+    while (v >= vuelta) v -= vuelta;
+    while (v < 0) v += vuelta;
+    return v;
+  };
 
   // Al deslizar con el dedo nadie llama a mover(), así que el reacomodo se
-  // hace al terminar el movimiento. Se espera a que se asiente para no cortar
-  // el scroll por inercia a media frenada.
+  // hace cuando el scroll se detiene. Se usa el evento "scrollend", que avisa
+  // exactamente en ese momento; donde no exista, un temporizador.
+  //
+  // El temporizador solo como respaldo porque se puede dejar sin comer: cada
+  // movimiento lo reinicia, así que durante un arrastre largo o una ráfaga de
+  // clics no llega a dispararse nunca.
   useEffect(() => {
     const el = pista.current;
     if (!el || !conBucle) return;
+    const acomodar = () => {
+      const vuelta = vueltaDe(el);
+      if (vuelta > 0 && el.scrollLeft >= vuelta) el.scrollLeft = el.scrollLeft - vuelta;
+    };
+    if ("onscrollend" in el) {
+      el.addEventListener("scrollend", acomodar);
+      return () => el.removeEventListener("scrollend", acomodar);
+    }
     let reloj;
     const alMover = () => {
       clearTimeout(reloj);
-      reloj = setTimeout(() => acomodar(el), 140);
+      reloj = setTimeout(acomodar, 140);
     };
     el.addEventListener("scroll", alMover, { passive: true });
     return () => {
       clearTimeout(reloj);
       el.removeEventListener("scroll", alMover);
     };
-  }, [conBucle, acomodar]);
+    // vueltaDe solo depende de cuantas
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conBucle, cuantas]);
 
   const mover = useCallback(
     (direccion) => {
@@ -149,28 +159,47 @@ export default function Carril({
       if (!el) return;
 
       const paso = pasoDe(el);
+      const vuelta = conBucle ? vueltaDe(el) : 0;
 
-      if (!conBucle) {
+      if (!(vuelta > 0)) {
         el.scrollBy({ left: direccion * paso, behavior: "smooth" });
         return;
       }
 
-      // Primero se acomoda, por si vienen clics muy seguidos y el scroll se
-      // fue más allá de una vuelta antes de que el temporizador alcanzara a
-      // corregir. Así cada flechazo arranca siempre desde la primera vuelta.
-      acomodar(el);
+      // ESTE ERA EL BUG, y vale la pena dejarlo escrito.
+      //
+      // Antes se hacía en dos tiempos: un salto instantáneo para volver a la
+      // primera vuelta y, acto seguido, un scrollBy suave. Con los clics
+      // espaciados funcionaba. Con clics seguidos no: el scrollBy anterior
+      // seguía animándose, y una animación en curso pisa el salto un instante
+      // después de hacerlo. El resultado es que la posición nunca volvía al
+      // principio y trepaba clic a clic hasta el final del carril, donde ya no
+      // hay a dónde avanzar. Desde fuera: los botones dejan de responder justo
+      // después de dar la vuelta. Medido: con seis tarjetas y clics cada 60 ms
+      // llegaba al 94% del tope; con dos o tres, al 100%.
+      //
+      // Ahora es en un solo tiempo:
+      //
+      //  - De dónde se parte se calcula UNA vez y no se vuelve a leer. Leer
+      //    scrollLeft a media animación da un valor que cambia bajo los pies.
+      //  - El salto se hace asignando scrollLeft, no con scrollTo. La
+      //    asignación corta en seco la animación en curso; scrollTo convive
+      //    con ella, que es justo lo que no se quería.
+      //  - El destino es absoluto, calculado desde ese punto de partida, no
+      //    relativo a donde el navegador crea que está.
+      let desde = dentroDeLaPrimera(el.scrollLeft, vuelta);
 
-      // Hacia atrás desde el principio no hay nada a la izquierda. Se salta
-      // de golpe al mismo punto de la segunda vuelta —que se ve igual— y
-      // desde ahí sí se puede retroceder deslizando.
-      if (direccion < 0 && el.scrollLeft <= 4) {
-        const vuelta = vueltaDe(el);
-        if (vuelta > 0) el.scrollTo({ left: vuelta, behavior: "instant" });
-      }
+      // Hacia atrás desde el principio no hay nada a la izquierda: se parte
+      // del mismo punto de la segunda vuelta, que se ve idéntico.
+      if (direccion < 0 && desde < paso) desde += vuelta;
 
-      el.scrollBy({ left: direccion * paso, behavior: "smooth" });
+      if (Math.abs(desde - el.scrollLeft) > 1) el.scrollLeft = desde;
+
+      el.scrollTo({ left: desde + direccion * paso, behavior: "smooth" });
     },
-    [conBucle, acomodar],
+    // pasoDe y vueltaDe solo dependen de cuantas
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [conBucle, cuantas],
   );
 
   const flecha = "boton boton-icono size-11 px-0";

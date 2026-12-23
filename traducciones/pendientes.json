@@ -1,0 +1,3642 @@
+{
+  "generado": "2026-12-23T14:33:30.889Z",
+  "espacio": "295556873693708",
+  "campos": [
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Ale británica, pálida y muy refrescante, elaborada con maltas de cebada y trigo así como lúpulos americanos e ingleses. Reconocida con la medalla de bronce en la categoría de English Ales en la World Beer Cup 2022.",
+      "en": "",
+      "_story": 253013204310489,
+      "pagina": "Caballo Blanco"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Saison de carácter fresco y moderno con las notas clásicas de la levadura belga, acompañadas por la expresiva tropicalidad de los lúpulos Simcoe, Nectaron y Mosaic. Sabrosa y seca, con un toque fresco.",
+      "en": "",
+      "_story": 253011088021962,
+      "pagina": "Terrícola"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza de trigo muy refrescante y tradicional elaborada con adjuntos locales como cáscara de naranja, semillas de cilantro, manzanilla y pimienta rosa. Acondicionada en lata. ",
+      "en": "",
+      "_story": 253011650009551,
+      "pagina": "Buen Chofer"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una explosión de lúpulo en el vaso. Con marcados aromas y sabores a mango, bayas y cítricos provenientes de la mezcla de lúpulo que utilizamos.",
+      "en": "",
+      "_story": 253010540022214,
+      "pagina": "HURACÁN"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una clásica West Coast IPA color dorada y alta en lúpulo. Bien amarga y con notas de pino, fresa, toronja y naranja.",
+      "en": "",
+      "_story": 253012526901718,
+      "pagina": "Portero Delantero"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Esta cerveza se caracteriza por ser sumamente oscura y con notas predominantemente tostadas que nos remiten al café y al chocolate oscuro. Cerveza robusta, compleja y elegante de origen irlandés, que ahora se siente 100% queretana.\n\nReconocida como la mejor Export Stout en la World Beer Cup 2024, la competencia de cerveza más grande, importante y reconocida del mundo.",
+      "en": "",
+      "_story": 253278695714142,
+      "pagina": "Pueblito"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza oscura de alto contenido alcohólico con notas a chocolate y café. Elaborada con maltas, lúpulos y levaduras del Reino Unido",
+      "en": "",
+      "_story": 253341014990098,
+      "pagina": "Lanzallamas"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza muy oscura con un amargor notable, mezcla de dos estilos: Porter e IPA. Elaborada con maltas y levaduras inglesas así como una mezcla de lúpulos americanos y alemanes. De sabor a café y pino y aromas a toffee y resina.",
+      "en": "",
+      "_story": 253276882405768,
+      "pagina": "Pie Grande"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza turbia y refrescante con 'dry hop' de lúpulo Citra y notas a frutas tropicales y cítricos. Con una textura cremosa gracias al centeno utilizado.",
+      "en": "",
+      "_story": 253276095953256,
+      "pagina": "Raymundo Centeno"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una Porter mexicana con una alta dosis de maíz de nuestra cosecha, maltas tostadas y una generosa cantidad de lúpulos clásicos del Nuevo Mundo. La combinación de estos ingredientes dan como resultado una cerveza compleja con notas a café, cacao y florales, pero muy fácil de beber.",
+      "en": "",
+      "_story": 253275408570667,
+      "pagina": "Mazorca Sónica"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza en la que utilizamos una generosa cantidad de avena y 75kg de flor de jamaica durante el hervor para obtener sabor, color y aroma. El resultado es una cerveza muy refrescante, ligera y con sutiles notas cítricas para calmar la sed y el calor del semidesierto queretano.",
+      "en": "",
+      "_story": 253336963236049,
+      "pagina": "Redshift"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza oscura, potente, con mucho cuerpo y compleja cuyo carácter añejo se acentúa con el paso del tiempo. Una explosión de notas a roble, chocolate, caramelo, coco, vainilla y café. 13 meses madurando en barricas donde antes hubo bourbon aportan a su complejidad junto a ricos aromas y sabores de ese destilado, sin dejar de lado el carácter maltoso y tostado de una Stout. ",
+      "en": "",
+      "_story": 253277241088430,
+      "pagina": "Mezzanine"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza bien oscura, con mucho carácter, potente y compleja a la que añadimos una generosa dosis de café de nuestros amigos de Alta Nota y cacao de Tacho Taller para después madurarla durante poco más de un año en barricas de Bourbon. El resultado es una cerveza con profundas y agradables notas a café, chocolate, vainilla, caramelo y Bourbon. Pensada para beberse a tragos cortos o compartir, y alargar la sobremesa. Manténgala refrigerada, no la guarde, consúmala bien fresca.",
+      "en": "",
+      "_story": 253337453105367,
+      "pagina": "Tumba Tumba"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza belga fuerte y compleja en la que destacan la riqueza de la malta, las notas a frutos oscuros y las notas especiadas. Nuestro tributo a la Dark Belgian Strong Ale por excelencia.",
+      "en": "",
+      "_story": 254764059513123,
+      "pagina": "Mexvleteren"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "subtitle"
+      ],
+      "bloque": "hero.subtitle",
+      "tipo": "texto",
+      "es": "Última actualización: 20/12/2026",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "intro"
+      ],
+      "bloque": "acordeon.intro",
+      "tipo": "texto",
+      "es": "En Compañía Cervecera Hércules nos importa la privacidad de quienes visitan nuestro sitio y utilizan nuestros servicios. Por eso, queremos explicarte qué información personal recopilamos, cómo la utilizamos y qué opciones tienes para mantener el control sobre ella. Este Aviso de Privacidad aplica a los datos personales que obtenemos a través de nuestro sitio web, tienda en línea, formularios de contacto, suscripción al newsletter y demás medios digitales relacionados con nuestros productos y servicios.",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "1. Responsable del tratamiento de datos personales",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "AMATEURS SA de CV, responsable de la operación de la Compañía Cervecera Hércules, con domicilio en Av. Hércules Ote. 1, Hércules, 76069, Santiago de Querétaro, Qro. es responsable del tratamiento y protección de los datos personales que recaba.",
+        "Para cualquier duda o solicitud relacionada con este Aviso de Privacidad, puedes comunicarte con nosotros a través del siguiente número:",
+        "+52 442 736 5219"
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "2. Datos personales que podemos recopilar",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Dependiendo del servicio que utilices o de la interacción que tengas con nuestro sitio, podemos recopilar las siguientes categorías de datos personales:",
+        "Datos de identificación:",
+        "Nombre y apellidos.",
+        "Fecha de nacimiento, cuando sea necesaria para verificar la mayoría de edad.",
+        "Identificación oficial, únicamente cuando resulte necesario para verificar la edad o cumplir con alguna obligación aplicable.",
+        "Datos de contacto:",
+        "Correo electrónico.",
+        "Número de teléfono.",
+        "Domicilio de entrega o facturación.",
+        "Datos relacionados con compras y servicios:",
+        "Productos adquiridos.",
+        "Historial de pedidos.",
+        "Información de facturación.",
+        "Datos necesarios para procesar pagos y entregas.",
+        "Información relacionada con reservaciones, hospedaje o solicitudes de servicios.",
+        "Datos de navegación y dispositivos:",
+        "Dirección IP.",
+        "Tipo de navegador y dispositivo.",
+        "Páginas visitadas y actividad dentro del sitio.",
+        "Preferencias de navegación.",
+        "Información recopilada mediante cookies y tecnologías similares.",
+        "Los datos financieros o patrimoniales que pudieran ser necesarios para procesar una compra serán tratados conforme a las disposiciones legales aplicables y a las medidas de seguridad correspondientes.",
+        "Compañía Cervecera Hércules no solicita datos personales sensibles como parte de las operaciones ordinarias de este sitio web."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "3. Finalidades del tratamiento de datos personales",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los datos personales que recopilamos podrán utilizarse para las siguientes finalidades:",
+        "Atender solicitudes de información y mensajes enviados a través de nuestros formularios de contacto.",
+        "Procesar compras realizadas en nuestra tienda en línea.",
+        "Gestionar pagos, facturación, envíos y entregas.",
+        "Dar seguimiento a pedidos y solicitudes de atención al cliente.",
+        "Gestionar reservaciones y solicitudes relacionadas con nuestros servicios de hospedaje, espacios y eventos, cuando corresponda.",
+        "Verificar la mayoría de edad cuando sea necesario para la adquisición o entrega de bebidas alcohólicas.",
+        "Cumplir con obligaciones legales y fiscales.",
+        "Atender aclaraciones, quejas y solicitudes relacionadas con nuestros productos y servicios.",
+        "Con tu consentimiento, podremos utilizar tus datos de contacto para:",
+        "Enviarte nuestro newsletter con información sobre nuevos lanzamientos, cervezas, eventos y noticias de Hércules.",
+        "Compartir promociones, novedades y comunicaciones comerciales.",
+        "Conocer tus preferencias y mejorar la información y experiencia que ofrecemos en nuestros canales digitales."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "4. Cookies y tecnologías de seguimiento",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Nuestro sitio web puede utilizar cookies y tecnologías similares para mejorar la experiencia de navegación, recordar preferencias, obtener estadísticas de uso y comprender cómo interactúan los visitantes con nuestros contenidos.",
+        "Estas tecnologías pueden recopilar información como dirección IP, tipo de dispositivo, navegador, páginas consultadas y tiempo de navegación.",
+        "Algunas cookies pueden ser necesarias para el funcionamiento del sitio, mientras que otras pueden utilizarse con fines estadísticos o de análisis.",
+        "Puedes configurar tu navegador para bloquear o eliminar cookies. Sin embargo, algunas funciones del sitio podrían no operar correctamente si deshabilitas determinadas tecnologías."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        4,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "5. Transferencia de datos personales",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        4,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Compañía Cervecera Hércules podrá compartir datos personales con terceros cuando sea necesario para cumplir con las finalidades descritas en este aviso o cuando exista una obligación legal.",
+        "Esto puede incluir:",
+        "Instituciones y plataformas de pago para procesar transacciones.",
+        "Empresas de mensajería y paquetería para realizar entregas.",
+        "Proveedores de servicios tecnológicos y alojamiento de información.",
+        "Plataformas de gestión de reservaciones y hospedaje, cuando corresponda.",
+        "Proveedores de herramientas de comunicación y envío de newsletters.",
+        "Autoridades competentes, cuando exista una obligación legal.",
+        "Cuando corresponda, estas transferencias se realizarán conforme a la legislación aplicable y a las condiciones informadas a las personas titulares.",
+        "Los proveedores que traten datos personales por cuenta de Hércules deberán utilizarlos únicamente para prestar los servicios contratados y conforme a las instrucciones y obligaciones de confidencialidad correspondientes."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        5,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "6. Medidas de seguridad",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        5,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Compañía Cervecera Hércules adopta medidas administrativas, técnicas y físicas para proteger los datos personales contra daño, pérdida, alteración, destrucción o acceso y uso no autorizado.",
+        "También procuramos que los proveedores que participan en el tratamiento de información cumplan con las medidas de seguridad y confidencialidad correspondientes."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        6,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "7. Conservación de los datos personales",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        6,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los datos personales serán conservados durante el tiempo necesario para cumplir con las finalidades para las que fueron recopilados y atender las obligaciones legales, fiscales, contractuales o administrativas correspondientes.",
+        "Una vez que los datos dejen de ser necesarios, se procederá a su eliminación o bloqueo, según corresponda conforme a la legislación aplicable."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        7,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "8. Cambios al Aviso de Privacidad",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        7,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Compañía Cervecera Hércules podrá actualizar este Aviso de Privacidad cuando existan cambios en sus operaciones, servicios, procesos de tratamiento de datos o disposiciones legales.",
+        "Las modificaciones estarán disponibles en esta misma sección del sitio web, indicando la fecha de su última actualización."
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        8,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "9. Contacto",
+      "en": "",
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        8,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Si tienes alguna duda sobre este Aviso de Privacidad o sobre el tratamiento de tus datos personales, puedes comunicarte con nosotros:",
+        "+52 442 736 5219"
+      ],
+      "en": [],
+      "_story": 252766062032742,
+      "pagina": "Aviso de privacidad"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza con sabores de malta y pan provenientes de la malta británica Maris Otter, misma que resalta con los aromas florales de los lúpulos ingleses utilizados. Compleja, ligeramente seca y muy fácil de beber.",
+      "en": "",
+      "_story": 253336234942672,
+      "pagina": "Spinning Jenny"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "A pesar de ser una ale, esta cerveza alemana de color ámbar está acondicionada a temperaturas de lager. Maltosa, limpia, suave y muy sabrosa. El nombre Altbier significa “cerveza vieja” y hace referencia al antiguo estilo de elaboración de cervezas ale que precede la domesticación de levaduras lager.",
+      "en": "",
+      "_story": 253340631617825,
+      "pagina": "La Viejota"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "subtitle"
+      ],
+      "bloque": "hero.subtitle",
+      "tipo": "texto",
+      "es": "Última actualización: 20/12/2026",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "intro"
+      ],
+      "bloque": "acordeon.intro",
+      "tipo": "texto",
+      "es": "Te damos la bienvenida al sitio web de la Compañía Cervecera Hércules. Al navegar por este sitio, consultar sus contenidos o utilizar sus servicios, aceptas los presentes Términos y Condiciones. Te recomendamos leerlos antes de realizar una compra, solicitar una reserva o utilizar cualquiera de los servicios disponibles.",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "1. Información general",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Este sitio web es operado por AMATEURS SA de CV con domicilio en Av. Hércules Ote. 1, Hercules, 76069 Santiago de Querétaro, Qro., en adelante “Compañía Cervecera Hércules” o “Hércules”.",
+        "A través de este sitio podrás conocer información sobre nuestra cervecería, consultar nuestros productos, realizar compras en línea, conocer nuestros espacios, consultar eventos y acceder a información sobre nuestros servicios de hospedaje."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "2. Uso del sitio web",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "El usuario se compromete a utilizar este sitio de manera responsable y conforme a la legislación aplicable.",
+        "No está permitido utilizarlo para actividades ilícitas, intentar acceder sin autorización a sus sistemas, alterar su funcionamiento o hacer un uso indebido de sus contenidos.",
+        "Hércules podrá actualizar, modificar o retirar contenidos del sitio cuando sea necesario, procurando mantener la información disponible y actualizada."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "3. Edad mínima",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "La compra de bebidas alcohólicas está restringida exclusivamente a personas mayores de 18 años.",
+        "Al realizar una compra de cerveza u otras bebidas alcohólicas, el usuario declara tener la edad legal requerida para adquirir estos productos.",
+        "Hércules podrá solicitar una identificación oficial para verificar la mayoría de edad, tanto durante el proceso de compra como al momento de la entrega.",
+        "No se realizarán ventas ni entregas de bebidas alcohólicas a menores de edad."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "4. Productos, precios y disponibilidad",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los productos y bebidas presentados en el sitio están sujetos a disponibilidad.",
+        "Las fotografías, descripciones y características de los productos tienen fines informativos. Podrán existir variaciones en la presentación, empaque o disponibilidad de determinadas ediciones, sin que esto implique un cambio en la naturaleza del producto adquirido.",
+        "Todos los precios se expresan en pesos mexicanos (MXN) e incluyen los impuestos aplicables, salvo que se indique expresamente lo contrario.",
+        "Los gastos adicionales, como costos de envío, deberán mostrarse antes de confirmar la compra.",
+        "Hércules se reserva el derecho de actualizar precios, presentaciones y disponibilidad. Los cambios no afectarán las compras que ya hayan sido confirmadas, salvo los casos previstos por la legislación aplicable."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        4,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "5. Compras y métodos de pago",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        4,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Las compras realizadas a través de la tienda en línea estarán sujetas a la disponibilidad de los productos y a la confirmación del pago.",
+        "Antes de finalizar una compra, el usuario podrá revisar los productos seleccionados, cantidades, precios, dirección de entrega y costos adicionales.",
+        "Los métodos de pago disponibles serán los que se indiquen en la plataforma al momento de realizar la operación.",
+        "Una vez confirmada la compra, el usuario recibirá una notificación con los detalles de su pedido.",
+        "En caso de detectar un error en el precio, inventario o información de un producto, Hércules se pondrá en contacto con el usuario para ofrecer una solución conforme a la legislación aplicable."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        5,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "6. Envíos y entregas",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        5,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los envíos estarán disponibles únicamente en las zonas y localidades habilitadas por la tienda en línea.",
+        "El costo y tiempo estimado de entrega se mostrarán durante el proceso de compra.",
+        "El usuario es responsable de proporcionar una dirección completa y correcta, así como un teléfono de contacto para facilitar la entrega.",
+        "En el caso de bebidas alcohólicas, la persona que reciba el pedido deberá acreditar ser mayor de 18 años mediante una identificación oficial vigente.",
+        "Si no es posible completar la entrega, se informará al usuario sobre las alternativas disponibles para resolver la situación."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        6,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "7. Cambios, devoluciones y cancelaciones",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        6,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Las solicitudes de cambios, devoluciones o cancelaciones deberán realizarse a través de nuestros canales oficiales de comunicación.",
+        "Las solicitudes serán atendidas conforme a las condiciones aplicables a cada producto o servicio y a los derechos que reconoce la legislación mexicana en materia de protección al consumidor.",
+        "En los casos en que la ley reconozca el derecho de revocar una compra, este podrá ejercerse dentro de los plazos y bajo las condiciones legalmente establecidos.",
+        "Los productos que presenten defectos, daños o diferencias respecto de lo adquirido podrán ser objeto de una reclamación.",
+        "La existencia de políticas particulares para determinados productos o servicios no limitará los derechos que correspondan al consumidor conforme a la ley."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        7,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "8. Promociones y descuentos",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        7,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Las promociones, descuentos y ofertas estarán sujetos a las condiciones particulares que se indiquen en cada caso.",
+        "Cuando corresponda, se especificarán su vigencia, productos participantes, restricciones y condiciones de aplicación.",
+        "Las promociones no serán acumulables, salvo que se indique expresamente lo contrario."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        8,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "9. Espacios, eventos y reservaciones",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        8,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "La información sobre nuestros espacios, establecimientos y eventos se publica con fines informativos y está sujeta a cambios.",
+        "Las condiciones de acceso, horarios, disponibilidad, reservaciones y contratación de servicios podrán variar dependiendo del establecimiento o evento.",
+        "Cuando se requiera una reservación o compra anticipada, se informarán las condiciones correspondientes antes de confirmar la operación.",
+        "La disponibilidad de espacios y servicios no está garantizada por el simple hecho de consultar este sitio."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        9,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "10. Servicios de hospedaje",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        9,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Las reservaciones de hospedaje estarán sujetas a disponibilidad y a las condiciones particulares del establecimiento.",
+        "Las tarifas, servicios incluidos, horarios de entrada y salida, políticas de cancelación y demás condiciones se comunicarán durante el proceso de reservación.",
+        "Una vez confirmada la reservación, el huésped deberá respetar las condiciones informadas por el establecimiento."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        10,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "11. Propiedad intelectual",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        10,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los textos, fotografías, imágenes, diseños, logotipos, marcas, videos y demás contenidos de este sitio son propiedad de Compañía Cervecera Hércules o se utilizan con las autorizaciones correspondientes.",
+        "Queda prohibida su reproducción, distribución, modificación o utilización con fines comerciales sin autorización previa por escrito de sus titulares."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        11,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "12. Responsabilidad del usuario",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        11,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "El usuario es responsable de la información que proporciona al utilizar el sitio, realizar compras o solicitar reservaciones.",
+        "Asimismo, se compromete a no utilizar los servicios disponibles para realizar actividades contrarias a la ley o que puedan afectar los derechos de terceros."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        12,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "13. Disponibilidad del sitio",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        12,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Hércules realizará esfuerzos razonables para mantener el sitio disponible y funcionando correctamente.",
+        "Sin embargo, no garantiza que el acceso sea ininterrumpido o que esté libre de errores, interrupciones o fallas técnicas ajenas a su control.",
+        "Esto no limita las responsabilidades que legalmente correspondan a Hércules frente a los usuarios y consumidores."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        13,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "14. Protección de datos personales",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        13,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los datos personales proporcionados por los usuarios serán tratados conforme a nuestro Aviso de Privacidad, disponible en este sitio web.",
+        "En dicho documento se detallan los datos que recopilamos, las finalidades de su tratamiento y los mecanismos para ejercer los derechos correspondientes."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        14,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "15. Modificaciones a los términos y condiciones",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        14,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Hércules podrá actualizar estos Términos y Condiciones cuando existan cambios en sus servicios, operaciones o disposiciones legales aplicables.",
+        "Las modificaciones se publicarán en esta misma sección, indicando la fecha de su última actualización."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        15,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "16. Legislación aplicable y contacto",
+      "en": "",
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        15,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Los presentes Términos y Condiciones se rigen por las leyes vigentes en los Estados Unidos Mexicanos.",
+        "Para cualquier duda, aclaración o solicitud relacionada con el uso del sitio, compras o servicios, puedes comunicarte con nosotros a través del siguiente número:",
+        "+52 442 736 5219",
+        "Lo anterior se entiende sin perjuicio de los derechos y mecanismos de protección que correspondan a los consumidores ante las autoridades competentes."
+      ],
+      "en": [],
+      "_story": 252766061053797,
+      "pagina": "Términos y condiciones"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager refrescante de origen alemán con notas a pan recién horneado. Elaborada con maltas y lúpulos alemanes. Sutilmente especiada y balanceada.",
+      "en": "",
+      "_story": 253349972474303,
+      "pagina": "Faro"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "title"
+      ],
+      "bloque": "acordeon.title",
+      "tipo": "texto",
+      "es": "Sobre Hércules",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Dónde está la Compañía Cervecera Hércules?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Estamos ubicados en el histórico Barrio Hércules en Querétaro, México.",
+        "Con dirección en Av. Hércules Ote. #1, Col. Hércules, C.P. 76069."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Puedo visitar la fábrica?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Sí, puedes visitarnos en el Jardín Hércules cualquier día, dentro de nuestros horarios de operación y sin reservación."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Ofrecen recorridos o tours?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Sí, para los recorridos de la cervecería es necesario reservar a través de ",
+        "tours-guiados.cervecerahercules.mx",
+        "."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "title"
+      ],
+      "bloque": "acordeon.title",
+      "tipo": "texto",
+      "es": "Sobre nuestras cervezas",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Dónde puedo comprar cerveza Hércules?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "En cualquiera de nuestros venues en Querétaro y Ciudad de México. También encuentras nuestros estilos de línea en los establecimientos de Grupo La Comer, Fresko y City Market dentro de la República Mexicana. Así como en Grupo H-E-B en el Bajío."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Hacen envíos a domicilio?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Hacemos envíos a domicilio únicamente en Querétaro y Ciudad de México a través de ",
+        "almacenhercules.mx",
+        "."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "title"
+      ],
+      "bloque": "acordeon.title",
+      "tipo": "texto",
+      "es": "Sobre nuestros espacios",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Dónde está el Jardín de Cerveza Hércules?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "El Jardín se encuentra dentro de la Fábrica Hércules, donde también coexisten la Cervecería, el Salón Salvaje, el Hotel Hércules y la Taberna Hércules.",
+        "Con ubicación en Av. Hércules Ote. #1, Col. Hércules, C.P. 76069."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Necesito reservación para visitar sus espacios?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "No hacemos reservaciones en ninguno de nuestros venues."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        2,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Puedo organizar un evento en sus instalaciones?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        2,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Sí, es posible realizar algunos eventos. Para reuniones corporativas escribe a ",
+        "eventos@jchercules.mx",
+        ", y para eventos privados comunícate directamente con la gerencia de ventas del Hotel Hércules, con Claudia Sotelo: ",
+        "claudia.sotelo@hotelhercules.com",
+        "."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        3,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Dónde puedo consultar la cartelera de eventos?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        3,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Aquí, en la sección de cartelera. También te invitamos a seguir la cuenta de Instagram de @salonsalvaje para enterarte de las actividades."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        4,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Son pet friendly?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        4,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "En la Fábrica Hércules no aceptamos mascotas (Jardín, Salón Salvaje, Taberna Hércules y Hotel Hércules). En nuestros demás venues sí somos pet friendly: Almacén Hércules, Tiendas Hércules, Lagerbar y Barra Hércules."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "title"
+      ],
+      "bloque": "acordeon.title",
+      "tipo": "texto",
+      "es": "Sobre la tienda en línea",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        0,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Cuánto cuesta el envío?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        0,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "No tiene costo."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        1,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Cuánto tarda en llegar mi pedido?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        1,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "El envío es programado al día siguiente de realizar el pedido; también puedes elegir la fecha que te convenga."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        2,
+        "pregunta"
+      ],
+      "bloque": "acordeon_item.pregunta",
+      "tipo": "texto",
+      "es": "¿Puedo cancelar o devolver mi pedido?",
+      "en": "",
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        2,
+        "respuesta"
+      ],
+      "bloque": "acordeon_item.respuesta",
+      "tipo": "richtext",
+      "es": [
+        "Sí, es posible cancelar tu pedido mediante la cadena de correos que te llegarán una vez realizado, o bien puedes escribirnos directamente en nuestras redes sociales para poder ayudarte."
+      ],
+      "en": [],
+      "_story": 252766060025700,
+      "pagina": "Preguntas frecuentes"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Nuestra interpretación de la Vienna Lager histórica y original de mediados del siglo XIX. Lager suave y fina, elaborada con 100% malta Viena que se expresa en sutiles y ricos sabores tostados y maltosos, sumándose una increíble tomabilidad y carácter refrescante.",
+      "en": "",
+      "_story": 253350395410886,
+      "pagina": "Astro"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager oscura y refrescante de origen alemán con un buen balance entre las maltas tostadas y el amargor moderado de los lúpulos utilizados.",
+      "en": "",
+      "_story": 253353371564522,
+      "pagina": "Máquina"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager dorada con delicados sabores de malta y un amargor pronunciado pero suave, floral y especiado del lúpulo. Elaborada con métodos tradicionales de Bohemia.",
+      "en": "",
+      "_story": 254748133853931,
+      "pagina": "República Aparatus"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager oscura, maltosa, rica y compleja con un moderado carácter tostado pero sin perder su frescura y tomabilidad.",
+      "en": "",
+      "_story": 253353007614436,
+      "pagina": "Martillo"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        0,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "21:00",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        0,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Taberna Hércules",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        0,
+        "link_label"
+      ],
+      "bloque": "evento.link_label",
+      "tipo": "texto",
+      "es": "Reserva habitación+fiesta",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        1,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        1,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        2,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        2,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Taberna Hércules",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        3,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "items",
+        3,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "6PM - 11PM",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        0,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "8PM",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        1,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Jardín Hércules",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "9PM",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "6 - 8PM",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        3,
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 251141159385613,
+      "pagina": "Cartelera"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager ámbar, maltosa, con sutiles notas dulces y una ligera presencia de lúpulo en segundo plano. Muy tomable y refrescante.",
+      "en": "",
+      "_story": 253352679954912,
+      "pagina": "HACHA"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "rows",
+        3,
+        "label"
+      ],
+      "bloque": "detail_row.label",
+      "tipo": "texto",
+      "es": "WhatsApp",
+      "en": "",
+      "_story": 247850302066101,
+      "pagina": "Contacto"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        0,
+        "title"
+      ],
+      "bloque": "card.title",
+      "tipo": "texto",
+      "es": "Hotel",
+      "en": "",
+      "_story": 247850302066101,
+      "pagina": "Contacto"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        2,
+        "title"
+      ],
+      "bloque": "card.title",
+      "tipo": "texto",
+      "es": "Tours",
+      "en": "",
+      "_story": 247850302066101,
+      "pagina": "Contacto"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Nuestra versión de una hellbier \"ligera\", que mantiene el cuerpo y el sabor de una lager pálida al estilo bávaro, pero aumenta notablemente su tomabilidad al reducir el alcohol y el amargor. Notas maltosas de pan tostado suave con un toque de acidez refrescante.",
+      "en": "",
+      "_story": 253350935243213,
+      "pagina": "Cervecita Alemana"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager alemana fuerte, rica, compleja y orientada a las maltas, pero fácil de beber a pesar de su contenido alcohólico. Una cerveza bávara de temporada invernal originalmente elaborada por los monjes de la orden de San Francisco de Paula, quienes la consideraban un alimento para el ayuno. ",
+      "en": "",
+      "_story": 253349624871356,
+      "pagina": "Guadaña"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "title"
+      ],
+      "bloque": "hero.title",
+      "tipo": "texto",
+      "es": "Tours",
+      "en": "",
+      "_story": 233673754763840,
+      "pagina": "tours"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager alemana pálida con una maltosidad refrescante y un amargor balanceado. Como una Helles grandota o una Festbier pequeñita. Las cervezas ‘export’ suelen llevar una carga extra de lúpulo y alcohol para aguantar los largos viajes que conlleva la exportación.\n",
+      "en": "",
+      "_story": 253349139134901,
+      "pagina": "Goldhüte"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Muy compleja, Agradablemente ácida pero en balance con las maltas y las notas salvajes. Con aromas a establo, cuero y tierra, típicos de este tipo de cervezas. De color dorado y ligeramente turbio que se va aclarando con el paso del tiempo. \n",
+      "en": "",
+      "_story": 252639365093171,
+      "pagina": "Debút, Blend 2020"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza maltosa, compleja, fácil de beber y con sabores dominados por la malta Munich, Pils y Caramunich respectivamente que se equilibran con un final seco y el amargor ligero de lúpulo noble alemán. Rathaus es una cerveza cálida, oscura y tradicional que reconforta por sus ricos sabores pero que no empalaga y que se antoja especialmente en esta temporada del año.",
+      "en": "",
+      "_story": 254762414521652,
+      "pagina": "Rathaus"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza de alta graduación alcohólica y elegante, en la que destacan intensamente los aromas y sabores del destilado, acompañados de sutiles notas a madera, vainilla y coco. Complementada por la fineza de las maltas y lúpulos británicos. ",
+      "en": "",
+      "_story": 253277954452377,
+      "pagina": "La Liquidator"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "De color dorado con un perfil de acidez muy placentero y balanceado, suaves notas de roble y vino, aromas a tierra, cuero y establo típicos de una fermentación salvaje, y un leve carácter de frutas maduras que evolucionará con el tiempo.\nLa mezcla de barricas de cerveza ‘joven’ y ‘vieja’ la equilibran, le da profundidad y la hace muy compleja al mismo tiempo que refrescante.",
+      "en": "",
+      "_story": 253003370833560,
+      "pagina": "Debut, Blend 2021"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza seca, compleja y muy espumosa hecha especialmente para brindar en esta época del año. De amargor medio, con sutiles notas a cítricos, resina y un buen balance entre el perfil del lúpulo y la uva. Elaborada con uva de nuestros amigos de la vinícola Freixenet en Querétaro. Unión perfecta entre el mundo del vino y la cerveza.",
+      "en": "",
+      "_story": 253014191004131,
+      "pagina": "Espumosa"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager pálida pero fuerte y compleja de origen alemán que combina la sabrosa y profunda maltosidad de una Doppelbock y lo refrescante de una Helles. Con notas muy presentes a hogaza recién horneada, miel y flores blancas que le valieron a este estilo tradicional ser bautizado en el pasado por los monjes paulinos como “pan líquido”.  De amargor medio pero placentero, bien balanceada y fácil de beber a pesar de su alta graduación alcohólica. Colaboración con nuestros amigos de Hood River, Oregón, pFriem Family Brewers.",
+      "en": "",
+      "_story": 254763319378205,
+      "pagina": "Pan"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager dorada muy fácil de beber elaborada especialmente para las celebraciones del Oktoberfest. Con ricos sabores a malta, notas a miel, una sutil presencia floral de los lúpulos nobles y un final seco y refrescante. Elaborada con métodos tradicionales de Baviera.",
+      "en": "",
+      "_story": 253355102763520,
+      "pagina": "Festbier"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una cerveza delicada y equilibrada ale llevada a condiciones de fermentación lager. Originaria de Colonia, Alemania, destaca por sus sutiles aromas y sabores afrutados, con notas de miel aportadas por la malta y un amargor medio. Su suavidad y limpieza evocan el carácter refrescante de las lagers tradicionales, haciéndola sumamente tomable.",
+      "en": "",
+      "_story": 253277551884736,
+      "pagina": "Omega"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza con gran variedad de notas a roble, manzana roja y pera acompañadas por una delicada acidez y un suave amargor. Cabe resaltar que estas notas se irán desarrollando a lo largo del tiempo por lo que vale la pena probarla ahora y probarla en unos meses o años. ",
+      "en": "",
+      "_story": 252636912109348,
+      "pagina": "Debút, Blend 2022"
+    },
+    {
+      "_ruta": [
+        "seo_title"
+      ],
+      "bloque": "page.seo_title",
+      "tipo": "texto",
+      "es": "Venues | Compañía Cervecera Hércules",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "title"
+      ],
+      "bloque": "text_block.title",
+      "tipo": "texto",
+      "es": "Visítanos en:",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "body"
+      ],
+      "bloque": "text_block.body",
+      "tipo": "richtext",
+      "es": [
+        "Visítanos en:"
+      ],
+      "en": [],
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "city"
+      ],
+      "bloque": "venue_section.city",
+      "tipo": "texto",
+      "es": "qro",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "Menú",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "MENÚ",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "text"
+      ],
+      "bloque": "venue_section.text",
+      "tipo": "texto",
+      "es": "Un salón de baile y eventos en donde tienen cabida diversas propuestas culturales. Este foro tiene una marcada identidad musical en la que sobresalen conciertos semanales con bandas de nicho mexicanas e internacionales, y DJs que como nosotros, aman el formato de vinilo.\n\nEntrada libre\n\nNo hacemos reservaciones, se asigna mesa conforme se vaya llegando.\n\nNo aceptamos mascotas.",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "button_label"
+      ],
+      "bloque": "venue_section.button_label",
+      "tipo": "texto",
+      "es": "CÓMO LLEGAR",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "SESIONES SALVAJES",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "rows",
+        0,
+        "label"
+      ],
+      "bloque": "detail_row.label",
+      "tipo": "texto",
+      "es": "HORARIO",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "rows",
+        0,
+        "value"
+      ],
+      "bloque": "detail_row.value",
+      "tipo": "texto",
+      "es": "L-M: 6-11pm\nJ: sujeto a evento\n V: 6pm-1am\nS: sujeto a evento\nD: Cerrado",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "rows",
+        1,
+        "label"
+      ],
+      "bloque": "detail_row.label",
+      "tipo": "texto",
+      "es": "DOMICILIO",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "rows",
+        1,
+        "value"
+      ],
+      "bloque": "detail_row.value",
+      "tipo": "texto",
+      "es": "Av. Hércules Ote. 1, Hercules, 76069 Santiago de Querétaro, Qro.",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "MENÚ",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        5,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "MENÚ",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "MENÚ CDMX",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        7,
+        "link_label"
+      ],
+      "bloque": "venue_section.link_label",
+      "tipo": "texto",
+      "es": "MENÚ",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        7,
+        "botones",
+        0,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "RESERVA",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "body",
+        7,
+        "botones",
+        1,
+        "label"
+      ],
+      "bloque": "boton.label",
+      "tipo": "texto",
+      "es": "INSTAGRAM",
+      "en": "",
+      "_story": 230779528837193,
+      "pagina": "Venues"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza oscura, ligeramente tostada y muy tomable. Uno de los estilos con mayor tradición en las festividades de San Patricio.",
+      "en": "",
+      "_story": 254695410568241,
+      "pagina": "Lucky Muchacho"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Nuestro homenaje a la cerveza que se servía en el Oktoberfest a finales del siglo XIX, antes de la popularidad de las cervezas pálidas. Lager cobriza y muy sabrosa con una profunda riqueza de malta que se expresa en sabores y aromas a pan tostado. Balanceada con lúpulos nobles alemanes que aportan un amargor sutil y elegante, con un final seco y alta tomabilidad. Elaborada con métodos tradicionales de Baviera. ",
+      "en": "",
+      "_story": 253354622794234,
+      "pagina": "Märzenbier"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Sumamente compleja, elegante, redonda y especial. Con acidez placentera y con notas a granja, tierra y madera. Con ricos aromas y sabores de malta, masa madre, miel y frutos, así como un final seco y refrescante.",
+      "en": "",
+      "_story": 253004196279979,
+      "pagina": "Debút, Blend 2024"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager hecha con arroz de Morelos y una generosa dosis de lúpulos alemanes y checos. Una cerveza extra amarga, de cuerpo ligero y extra refrescante cuyo sabor permanece e invita a pedir más.",
+      "en": "",
+      "_story": 252956668367399,
+      "pagina": "SUPERLAGER"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza con sabores de malta y pan provenientes de la malta británica Maris Otter, misma que resalta con los aromas florales de los lúpulos ingleses utilizados. Compleja, ligeramente seca y muy fácil de beber.",
+      "en": "",
+      "_story": 254694847507490,
+      "pagina": "Spinning Jenny"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Nuestra tercera cerveza para el Oktoberfest 2026. Una Pils alemana con amargor alto y definido, llena de matices herbales, especiados y cítricos aportados por los lúpulos nobles utilizados. Equilibrada gracias al perfil de la malta y la graduación alcohólica típica de las cervezas festivas. Aromática, con carácter y muy refrescante.",
+      "en": "",
+      "_story": 253355859347983,
+      "pagina": "Festpils"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Quinto blend de nuestra cerveza de fermentación espontánea por excelencia. Tremendamente refrescante, compleja, balanceada y elegante. De color dorado y carbonatación viva y natural, esta cerveza es placenteramente ácida, con notas a limón eureka, naranja, rosas y masa madre. Con el carácter profundo y rústico típico de la levadura salvaje y la larga fermentación en barrica. Final seco y muy refrescante.",
+      "en": "",
+      "_story": 252984998086791,
+      "pagina": "Debút, Blend 2025"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager color paja hecha con maíz mexicano y maltas alemanas. Cerveza ligera y muy refrescante.",
+      "en": "",
+      "_story": 252956615985959,
+      "pagina": "LAGERMAIZ"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "title"
+      ],
+      "bloque": "cta.title",
+      "tipo": "texto",
+      "es": "Cervecera Hercules",
+      "en": "",
+      "_story": 230779517802567,
+      "pagina": "Jardín de cerveza"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "text"
+      ],
+      "bloque": "cta.text",
+      "tipo": "texto",
+      "es": "hola somos cerveceria hercules",
+      "en": "",
+      "_story": 230779517802567,
+      "pagina": "Jardín de cerveza"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "button_label"
+      ],
+      "bloque": "cta.button_label",
+      "tipo": "texto",
+      "es": "conoce mas",
+      "en": "",
+      "_story": 230779517802567,
+      "pagina": "Jardín de cerveza"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza Ale maltosa, ligera, con sabores y aromas a toffee, caramelo suave, panqué y nueces. De amargor bajo, final seco y cuerpo cremoso.",
+      "en": "",
+      "_story": 254693118323366,
+      "pagina": "Noisy Bloke"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Ale británica, pálida y muy refrescante, elaborada con maltas de cebada y trigo así como lúpulos americanos e ingleses. Reconocida con la medalla de bronce en la categoría de English Ales en la World Beer Cup 2022.",
+      "en": "",
+      "_story": 254694300486498,
+      "pagina": "Caballo Blanco"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "La cerveza de trigo por excelencia. Una weissbier hecha con las viejas técnicas weizen: trigo, levadura y una tradición que lleva siglos haciendo las cosas de esta manera. Fresca, aromática y profundamente bávara.",
+      "en": "",
+      "_story": 254686536016592,
+      "pagina": "Weißbier"
+    },
+    {
+      "_ruta": [
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "NOCHE DISCO: DJ KATANA + KADRIAMOR & BADJ",
+      "en": "",
+      "_story": 253388235968250,
+      "pagina": "NOCHE DISCO: DJ KATANA + KADRIAMOR & BADJ"
+    },
+    {
+      "_ruta": [
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "8:00PM",
+      "en": "",
+      "_story": 253388235968250,
+      "pagina": "NOCHE DISCO: DJ KATANA + KADRIAMOR & BADJ"
+    },
+    {
+      "_ruta": [
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 253388235968250,
+      "pagina": "NOCHE DISCO: DJ KATANA + KADRIAMOR & BADJ"
+    },
+    {
+      "_ruta": [
+        "text"
+      ],
+      "bloque": "evento.text",
+      "tipo": "texto",
+      "es": "Virginia Castañeda es considerada la primera mujer DJ en México. Comenzó su trayectoria en 1978, a los 12 años, y se ha consolidado como una referente de la música disco, el High Energy y la cultura del vinilo en la vida nocturna de la Ciudad de México y el país.\n",
+      "en": "",
+      "_story": 253388235968250,
+      "pagina": "NOCHE DISCO: DJ KATANA + KADRIAMOR & BADJ"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza salvaje acondicionada en botella por seis meses. Con un marcado carácter ácido respaldado por las notas frutales aportadas por los capulines. Un estilo belga pero reinterpretado con el capulín, una cereza endémica de los montes de México y a la que se suman el maíz criollo así como las levaduras y microorganismos que proliferan en la cervecería y alrededores. ",
+      "en": "",
+      "_story": 252989668353251,
+      "pagina": "KUNG PRUNUS"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager pálida y compleja de gran cuerpo gracias al centeno que utilizamos. Elaborada con malta, lúpulo y levadura alemanes.",
+      "en": "",
+      "_story": 252956538284837,
+      "pagina": "HOMBRE PAJARO"
+    },
+    {
+      "_ruta": [
+        "seo_title"
+      ],
+      "bloque": "page.seo_title",
+      "tipo": "texto",
+      "es": "Hotel | Compañía Cervecera Hércules",
+      "en": "",
+      "_story": 230779502905414,
+      "pagina": "Hotel"
+    },
+    {
+      "_ruta": [
+        "body",
+        0,
+        "title"
+      ],
+      "bloque": "hero.title",
+      "tipo": "texto",
+      "es": "Hotel",
+      "en": "",
+      "_story": 230779502905414,
+      "pagina": "Hotel"
+    },
+    {
+      "_ruta": [
+        "body",
+        2,
+        "items",
+        1,
+        "title"
+      ],
+      "bloque": "card.title",
+      "tipo": "texto",
+      "es": "Suite",
+      "en": "",
+      "_story": 230779502905414,
+      "pagina": "Hotel"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una weissbier ligerita, fresca y fácil de beber, sin quitarle nada de su carácter. Trigo, levadura weizen y siglos de tradición en una cerveza aromática, fresca y profundamente ligada a una de las grandes tradiciones de Baviera. Para pedirse una y luego otra. ",
+      "en": "",
+      "_story": 254686102282913,
+      "pagina": "Leichtes Weißbier"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una cerveza de trigo potente y profunda, donde la fuerza de una bock se encuentra con la frescura, elegancia y expresividad de una weissbier. Intensa y compleja, sin recurrir a maltas tostadas: aquí el trigo lleva todo el protagonismo. ",
+      "en": "",
+      "_story": 254686887903983,
+      "pagina": "Weizenbock Hell"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "La versión más poderosa de nuestras cervezas de trigo bávaras. Mucho cuerpo, intensidad y profundidad, con la riqueza de una doppelbock y el carácter aromático y especiado de una weissbier. Una cerveza para ir descubriendo poco a poco. ",
+      "en": "",
+      "_story": 254687159395079,
+      "pagina": "Doppel Wezienbock"
+    },
+    {
+      "_ruta": [
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "francisco mariner & ronco dj set",
+      "en": "",
+      "_story": 253313093362362,
+      "pagina": "Francisco Mariner"
+    },
+    {
+      "_ruta": [
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "9:00PM",
+      "en": "",
+      "_story": 253313093362362,
+      "pagina": "Francisco Mariner"
+    },
+    {
+      "_ruta": [
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "TABERNA HÉRCULES",
+      "en": "",
+      "_story": 253313093362362,
+      "pagina": "Francisco Mariner"
+    },
+    {
+      "_ruta": [
+        "text"
+      ],
+      "bloque": "evento.text",
+      "tipo": "texto",
+      "es": "Músico independiente mexicano que trabaja bajo un enfoque Do It Yourself (DIY), combinando rock indie, blues rock, slide guitar y tintes folk/acústicos.",
+      "en": "",
+      "_story": 253313093362362,
+      "pagina": "Francisco Mariner"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Ale oscura, a base de maltas y lúpulos ingleses. Presencia marcada de notas tostadas de café y cacao; equilibrada y refrescante.",
+      "en": "",
+      "_story": 252956476885795,
+      "pagina": "MACANUDA"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager ámbar, sabrosa y maltosa, pero bien balanceada. Con notas a pan tostado, pretzel, galleta y caramelo; pero a su vez, increíblemente refrescante, extra tomable y con un final semiseco que invita al siguiente trago. Elaborada con métodos tradicionales de Bavaria durante el invierno, pensada para disfrutarse en primavera.",
+      "en": "",
+      "_story": 253352343329241,
+      "pagina": "Maibock"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Inspirada en el estilo de las West Coast IPA de los años 2000. Una Red IPA de carácter maltoso y color rojizo. Amarga, y muy aromática. Dryhoppeada con una mezcla de lúpulos frutales y tropicales.",
+      "en": "",
+      "_story": 253017880970805,
+      "pagina": "Diablo Colorado"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Muy lupulosa, expresiva, cítrica y tropical con notas de naranja, cáscara de toronja, piña y un ligeramente resinosa. Los lúpulos Citra, Cryo Amarillo, Nelson Sauvin y Simcoe, aportan intensidad y frescura, mientras que la levadura salvaje y la barrica suman notas de cuero, paja, madera añeja y frutos amarillos maduros. Balanceada y compleja, de final seco, buena carbonatación y muy refrescante.",
+      "en": "",
+      "_story": 252991293190225,
+      "pagina": "METROPOLIS"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Nuestra IPA de cabecera. Una explosión de lúpulos que se expresan en aromas y sabores cítricos y frutales como toronja, naranja, maracuyá y guayaba. Cerveza de amargor pronunciado pero agradable al paladar, refrescante y fácil de beber.",
+      "en": "",
+      "_story": 252956435995425,
+      "pagina": "SUPER LUPE"
+    },
+    {
+      "_ruta": [
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "Fiesta de fin de año",
+      "en": "",
+      "_story": 252769997031494,
+      "pagina": "Fiesta de fin de año"
+    },
+    {
+      "_ruta": [
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "9:00pm a 3:00am",
+      "en": "",
+      "_story": 252769997031494,
+      "pagina": "Fiesta de fin de año"
+    },
+    {
+      "_ruta": [
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Taberna Hércules",
+      "en": "",
+      "_story": 252769997031494,
+      "pagina": "Fiesta de fin de año"
+    },
+    {
+      "_ruta": [
+        "text"
+      ],
+      "bloque": "evento.text",
+      "tipo": "texto",
+      "es": "Despedimos el año en la Taberna y el Patio de los Olivos con cervecita, música en vivo, baile, brindis, ¡fiesta!",
+      "en": "",
+      "_story": 252769997031494,
+      "pagina": "Fiesta de fin de año"
+    },
+    {
+      "_ruta": [
+        "link_label"
+      ],
+      "bloque": "evento.link_label",
+      "tipo": "texto",
+      "es": "RESERVA FIESTA+HOSPEDAJE",
+      "en": "",
+      "_story": 252769997031494,
+      "pagina": "Fiesta de fin de año"
+    },
+    {
+      "_ruta": [
+        "menu",
+        0,
+        "children",
+        1,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Cervezas",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        0,
+        "children",
+        3,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Tours",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Venues",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        0,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Querétaro",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        1,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Jardín Hércules",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        2,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Taberna Hércules",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        3,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        4,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Almacén Hércules",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        5,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Tienda de Cerveza Hércules",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        8,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Lagerbar",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        1,
+        "children",
+        9,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Tienda de Cerveza Hércules",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "menu",
+        2,
+        "label"
+      ],
+      "bloque": "nav_link.label",
+      "tipo": "texto",
+      "es": "Hotel",
+      "en": "",
+      "_story": 230779430357059,
+      "pagina": "Configuración del sitio"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Bebida elaborada con jitomates fermentados, tomates verdes fermentados, chiles jalapeños fermentados, cítricos y sal de mar. Ligeramente carbonatada. Sin alcohol y sin azúcar añadida. Sabroso, picoso, saladito, refrescante, hidratante y ‘recuperante’. Ideal para cualquier ocasión, para beber solito o mezclado con cerveza, mezcal, o lo que se le antoje. Pruébelo, ¡sabe raro!",
+      "en": "",
+      "_story": 254699473457505,
+      "pagina": "Supertónico"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una clásica y tradicional ale inglesa. Ligera, muy sabrosa, fácil de beber y con un justo balance de maltas y lúpulos.",
+      "en": "",
+      "_story": 254692726499974,
+      "pagina": "Hooligan"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager pálida alemana, compleja y sorprendentemente fácil de beber pese a su alta graduación. De carácter lupuloso y floral, pero bien equilibrada con las sutiles notas a granos, miel y pan de las maltas. Elaborada con métodos tradicionales de Bavaria durante el invierno para refrescar durante el inicio de la primavera, cuando el sol ya no da tregua.",
+      "en": "",
+      "_story": 253351560067540,
+      "pagina": "Hellerbock"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza oscura, fuerte y seca, con notas marcadas a caramelo y pasas. Elaborada con maltas alemanas, lúpulos nobles y levadura belga que le aporta sutiles sabores a manzana y plátano muy típicos de esta fermentación.",
+      "en": "",
+      "_story": 253016774747690,
+      "pagina": "Faulero"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza ligeramente turbia, amarga y extra refrescante con un buena carga de lúpulos cítricos y tropicales. Ideal para beber en cualquier ocasión. ",
+      "en": "",
+      "_story": 252956346284830,
+      "pagina": "RÁFAGA"
+    },
+    {
+      "_ruta": [
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "Hidrogenesse",
+      "en": "",
+      "_story": 252767498442607,
+      "pagina": "hidrogenesse"
+    },
+    {
+      "_ruta": [
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "8:00pm",
+      "en": "",
+      "_story": 252767498442607,
+      "pagina": "hidrogenesse"
+    },
+    {
+      "_ruta": [
+        "place"
+      ],
+      "bloque": "evento.place",
+      "tipo": "texto",
+      "es": "Salón Salvaje",
+      "en": "",
+      "_story": 252767498442607,
+      "pagina": "hidrogenesse"
+    },
+    {
+      "_ruta": [
+        "text"
+      ],
+      "bloque": "evento.text",
+      "tipo": "texto",
+      "es": "Grupo de electropop español formado en Barcelona en 1996 por Carlos Ballesteros (voz) y Genís Segarra (teclados).",
+      "en": "",
+      "_story": 252767498442607,
+      "pagina": "hidrogenesse"
+    },
+    {
+      "_ruta": [
+        "link_label"
+      ],
+      "bloque": "evento.link_label",
+      "tipo": "texto",
+      "es": "ver mas",
+      "en": "",
+      "_story": 252767498442607,
+      "pagina": "hidrogenesse"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "items",
+        0,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "items",
+        1,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "items",
+        2,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "items",
+        3,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "CDMX/QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "items",
+        4,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "CDMX",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "groups",
+        0,
+        "items",
+        0,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "body",
+        6,
+        "groups",
+        0,
+        "items",
+        1,
+        "city"
+      ],
+      "bloque": "logo_item.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 230779425355842,
+      "pagina": "Cervecería"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Sidra natural elaborada con manzanas silvestres y de pequeños huertos. Seca, refrescante, de carbo- natación (natural) casi imperceptible y acidez brillante pero balanceada. Con aromas frutales y florales acompañados de sutiles notas salvajes provenientes de la fermentación espontánea. Nuestro primer lote y acercamiento a esta bebida con mucha tradición e historia, pensada para escanciarse y beberse al tras tras.\n",
+      "en": "",
+      "_story": 254696121723965,
+      "pagina": "Sidra Maravilla"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza color ámbar oscuro enfocada en las notas a pan y caramelo provenientes de la malta. De baja graduación alcohólica y con un ligero amargor solo para soportar las notas mencionadas.",
+      "en": "",
+      "_story": 254688386651048,
+      "pagina": "Tres Chelines"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza muy oscura moderadamente fuerte, seca y con notorios sabores tostados. Originalmente elaborada para aguantar largos viajes.",
+      "en": "",
+      "_story": 253015747869809,
+      "pagina": "Extra Sabrosa"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Una colaboración con Schneeeule Berlin que recupera uno de los estilos históricos más emblemáticos de Alemania y lo reinterpreta con ingredientes mexicanos. Elaborada con abundante trigo, fermentación mixta, Brettanomyces, lactobacilos cultivados en casa y una mezcla de pimienta rosa, pimienta negra, pimienta gorda, enebro y hojas de laurel. Agradablemente ácida, especiada, bien carbonatada y muy refrescante, con notas a miel, pan blanco y un final seco, vibrante y de gran complejidad.",
+      "en": "",
+      "_story": 252988845859989,
+      "pagina": "AZTECA WEISSE"
+    },
+    {
+      "_ruta": [
+        "body",
+        1,
+        "items",
+        2,
+        "name"
+      ],
+      "bloque": "mosaic_tile.name",
+      "tipo": "texto",
+      "es": "Hotel",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        0,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        1,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        2,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        3,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        4,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        5,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "QRO",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        6,
+        "name"
+      ],
+      "bloque": "mosaic_tile.name",
+      "tipo": "texto",
+      "es": "Lagerbar",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        6,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "CDMX",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        3,
+        "items",
+        7,
+        "city"
+      ],
+      "bloque": "mosaic_tile.city",
+      "tipo": "texto",
+      "es": "CDMX",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        1,
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "HIDROGENESSE",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        1,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        2,
+        "title"
+      ],
+      "bloque": "evento.title",
+      "tipo": "texto",
+      "es": "FRANCISCO MARINER & RONCO DJ SET",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        2,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        4,
+        "items",
+        3,
+        "time"
+      ],
+      "bloque": "evento.time",
+      "tipo": "texto",
+      "es": "20:00",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "body",
+        5,
+        "placeholder"
+      ],
+      "bloque": "newsletter.placeholder",
+      "tipo": "texto",
+      "es": "tu@correo.com",
+      "en": "",
+      "_story": 225310352071163,
+      "pagina": "Home"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Ale británica de sesión muy fácil de beber, de baja graduación alcohólica y refrescante pero con los ricos sabores de las maltas inglesas. ",
+      "en": "",
+      "_story": 254693650393810,
+      "pagina": "Proper Chinwag"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Un blend de cuatro barricas que reúne la complejidad salvaje del Brett, sutiles notas de madera y una acidez agradable que acentúa su frescura. Con una carbonatación viva y un perfil más seco que nunca, destaca por su carácter refrescante y una complejidad que convive con una gran facilidad para beberla. Ideal para quienes disfrutan de un buen vinito natural y de las fermentaciones que siguen su propio camino.",
+      "en": "",
+      "_story": 252987348905811,
+      "pagina": "La Madrugada"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Lager dorada con delicados sabores de malta y un amargor pronunciado pero suave, floral y especiado del lúpulo. Elaborada con métodos tradicionales de Bohemia.",
+      "en": "",
+      "_story": 252954762345225,
+      "pagina": "República"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Cerveza belga de alta graduación alcohólica refermentada con una generosa cantidad de miel de abeja. Una explosión de aromas y sabores con un final seco que la hace muy fácil de tomar.",
+      "en": "",
+      "_story": 253279163309932,
+      "pagina": "Honey Monk"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Segundo lote de nuestra cerveza salvaje en la que mezclamos Pilsner joven con Pilsner madurada en toneles de madera durante 12 meses y posteriormente refermentamos con levadura Brett de la casa. El resultado es una cerveza compleja, de amargor ligero y sorprendentemente bebible en la cual se perciben sabores y aromas especiados y cítricos acompañados de notas 'funky' que nos recuerdan a cuero, granja y madera. ",
+      "en": "",
+      "_story": 253007752140200,
+      "pagina": "Brettpública"
+    },
+    {
+      "_ruta": [
+        "description"
+      ],
+      "bloque": "cerveza.description",
+      "tipo": "texto",
+      "es": "Blend de cerveza de fermentación espontánea y fermentación mixta. Refermentada con orujo (cáscara) de uva Shiraz y Gewürztraminer de nuestros amigos de Bodegas de Cote en Querétaro. Una cerveza de color rojo profundo y brillante, con una acidez muy agradable y notas que unen al mundo de la cerveza con el mundo del vino.",
+      "en": "",
+      "_story": 253006570771766,
+      "pagina": "Va a llover"
+    }
+  ]
+}
